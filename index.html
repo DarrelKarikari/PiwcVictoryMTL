@@ -2,30 +2,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f5">
-  <meta name="description" content="PIWC Victory Montreal. Fuel the fire and walk in victory.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#182B49">
+<meta name="description" content="PIWC Victory Montréal — Feel the fire and walk in victory.">
+<title>PIWC Victory Montréal</title>
 
-  <title>PIWC Victory Montreal</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-
-/* ==========================================
-   GLOBAL
-========================================== */
+/* ====================================
+   BRAND COLORS AND GLOBAL STYLES
+==================================== */
 
 :root {
-  --paper: #f7f7f5;
-  --black: #101010;
-  --white: #ffffff;
-  --grey: #777777;
-  --line: #10101035;
+  --paper: #F8F7F4;
+  --royal: #182B49;
+  --ember: #B84A32;
+  --gold: #D4B66A;
+  --white: #FFFFFF;
+  --line: rgba(24,43,73,.18);
   --display: "Barlow Condensed", Impact, sans-serif;
   --body: "DM Sans", Arial, sans-serif;
 }
@@ -41,9 +39,9 @@ html {
 }
 
 body {
-  font-family: var(--body);
   background: var(--paper);
-  color: var(--black);
+  color: var(--royal);
+  font-family: var(--body);
   overflow-x: hidden;
 }
 
@@ -61,25 +59,16 @@ button {
   cursor: pointer;
 }
 
-a:focus-visible,
-button:focus-visible,
-summary:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 5px;
-}
-
-h1,
-h2,
-h3 {
+h1, h2, h3 {
   font-family: var(--display);
   font-weight: 900;
-  line-height: .88;
   text-transform: uppercase;
+  line-height: .88;
 }
 
 .container {
   width: min(1450px, 92%);
-  margin: 0 auto;
+  margin: auto;
 }
 
 .small-label {
@@ -96,8 +85,8 @@ h3 {
 
 .display {
   font-size: clamp(70px, 12vw, 190px);
-  letter-spacing: -.025em;
   line-height: .85;
+  letter-spacing: -.025em;
 }
 
 .center {
@@ -106,21 +95,28 @@ h3 {
 
 .paper-texture {
   background-color: var(--paper);
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.11'/%3E%3C/svg%3E");
 }
 
-/* ==========================================
-   HEADER
-========================================== */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* ====================================
+   HEADER AND LOGO
+==================================== */
 
 .header {
   position: fixed;
+  z-index: 100;
   top: 0;
   left: 0;
   width: 100%;
   height: 85px;
-  z-index: 100;
-  background: rgba(247, 247, 245, .94);
+  background: rgba(248,247,244,.97);
+  border-bottom: 1px solid rgba(24,43,73,.06);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -128,26 +124,34 @@ h3 {
 .header-inner {
   height: 100%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
 }
 
 .logo {
-  font-size: clamp(16px, 2.1vw, 27px);
-  font-weight: 800;
-  letter-spacing: -.07em;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo-mark {
+  width: clamp(116px, 12vw, 165px);
+  height: 74px;
+  padding: 4px 10px;
+  object-fit: contain;
+  display: block;
+  background: #06080d;
+  border-radius: 3px;
 }
 
 .menu-button {
+  border: 0;
   background: none;
-  border: none;
-  color: var(--black);
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 12px;
-  position: relative;
-  z-index: 120;
+  color: var(--royal);
 }
 
 .menu-word {
@@ -157,17 +161,17 @@ h3 {
 }
 
 .hamburger {
-  width: 27px;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  width: 27px;
 }
 
 .hamburger span {
   width: 100%;
   height: 2px;
-  background: currentColor;
   display: block;
+  background: currentColor;
   transition: transform .3s;
 }
 
@@ -179,22 +183,22 @@ h3 {
   transform: translateY(-4px) rotate(-45deg);
 }
 
-/* ==========================================
-   FULL-SCREEN MENU
-========================================== */
+/* ====================================
+   FULL SCREEN NAVIGATION
+==================================== */
 
 .menu-overlay {
   position: fixed;
   inset: 0;
   z-index: 90;
-  background: var(--paper);
   display: grid;
   place-items: center;
   padding: 105px 20px 30px;
-  overflow-y: auto;
+  background: var(--paper);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  overflow-y: auto;
   transition: opacity .35s, visibility .35s;
 }
 
@@ -212,21 +216,21 @@ h3 {
 
 .menu-list a {
   font-family: var(--display);
-  font-weight: 900;
   font-size: clamp(40px, 7.5vw, 100px);
-  line-height: .94;
+  font-weight: 900;
   text-transform: uppercase;
-  transition: color .25s, transform .25s;
+  line-height: .94;
+  color: var(--royal);
+  transition: color .25s;
 }
 
 .menu-list a:hover {
-  color: #777;
-  transform: translateX(8px);
+  color: var(--ember);
 }
 
-/* ==========================================
-   MOVING HOMEPAGE
-========================================== */
+/* ====================================
+   ANIMATED HOMEPAGE
+==================================== */
 
 .hero-scroll {
   height: 175svh;
@@ -241,8 +245,8 @@ h3 {
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden;
   padding-top: 85px;
+  overflow: hidden;
 }
 
 .hero-inner {
@@ -251,14 +255,13 @@ h3 {
 }
 
 .hero-kicker {
-  margin-bottom: 30px;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: .14em;
+  margin-bottom: 30px;
+  color: var(--ember);
   opacity: calc(1 - var(--hero-p, 0));
-  transform: translateY(
-    calc(var(--hero-p, 0) * -40px)
-  );
+  transform: translateY(calc(var(--hero-p, 0) * -40px));
 }
 
 .hero-title {
@@ -266,36 +269,31 @@ h3 {
   line-height: .78;
   letter-spacing: -.025em;
   margin-bottom: 50px;
+  color: var(--royal);
 }
 
 .hero-line {
   display: block;
   white-space: nowrap;
-  will-change: transform;
 }
 
 .hero-line:nth-child(1) {
-  transform:
-    translateX(calc(var(--hero-p, 0) * -14vw))
-    translateY(calc(var(--hero-p, 0) * -23px));
+  transform: translateX(calc(var(--hero-p, 0) * -14vw));
 }
 
 .hero-line:nth-child(2) {
-  transform:
-    translateX(calc(var(--hero-p, 0) * 12vw))
-    translateY(calc(var(--hero-p, 0) * -8px));
+  color: var(--ember);
+  transform: translateX(calc(var(--hero-p, 0) * 12vw));
 }
 
 .hero-line:nth-child(3) {
-  transform:
-    translateX(calc(var(--hero-p, 0) * -8vw))
-    translateY(calc(var(--hero-p, 0) * 8px));
+  transform: translateX(calc(var(--hero-p, 0) * -8vw));
 }
 
 .hero-line:nth-child(4) {
-  transform:
-    translateX(calc(var(--hero-p, 0) * 13vw))
-    translateY(calc(var(--hero-p, 0) * 25px));
+  color: var(--gold);
+  -webkit-text-stroke: 1px var(--royal);
+  transform: translateX(calc(var(--hero-p, 0) * 13vw));
 }
 
 .hero-bottom {
@@ -304,8 +302,8 @@ h3 {
   align-items: center;
   gap: 20px 45px;
   flex-wrap: wrap;
-  border: none;
   padding-top: 24px;
+  border: 0;
   opacity: calc(1 - var(--hero-p, 0) * .9);
 }
 
@@ -316,33 +314,38 @@ h3 {
   font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
-  transition: transform .25s;
+  color: var(--royal);
+  transition: transform .25s, color .25s;
 }
 
 .bracket-link::before {
   content: "(";
+  color: var(--gold);
   font-size: 20px;
 }
 
 .bracket-link::after {
   content: ")";
+  color: var(--gold);
   font-size: 20px;
 }
 
 .bracket-link:hover {
   transform: translateY(-4px);
+  color: var(--ember);
 }
 
 .scroll-indicator {
   margin-top: 45px;
   font-size: 10px;
   letter-spacing: .15em;
+  color: var(--royal);
   opacity: calc(1 - var(--hero-p, 0));
 }
 
-/* ==========================================
-   PINNED CHURCH STORY
-========================================== */
+/* ====================================
+   THREE-PART CHURCH STORY
+==================================== */
 
 .story {
   height: 360svh;
@@ -354,17 +357,17 @@ h3 {
   top: 0;
   height: 100svh;
   min-height: 500px;
-  background: var(--black);
-  color: white;
+  background: var(--royal);
+  color: var(--white);
   display: grid;
   place-items: center;
   overflow: hidden;
 }
 
 .story-content {
-  position: relative;
   width: 94%;
   height: 70%;
+  position: relative;
   display: grid;
   place-items: center;
 }
@@ -377,10 +380,8 @@ h3 {
   align-items: center;
   justify-content: center;
   text-align: center;
-  pointer-events: none;
   opacity: 0;
-  transform: translateY(90px) scale(.92);
-  will-change: transform, opacity;
+  pointer-events: none;
 }
 
 .story-frame h2 {
@@ -398,35 +399,35 @@ h3 {
 
 .outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px white;
+  -webkit-text-stroke: 1.5px var(--gold);
 }
 
 .story-counter {
   position: absolute;
-  bottom: 40px;
   left: 4%;
+  bottom: 40px;
   font-size: 12px;
 }
 
 .story-progress {
   position: absolute;
-  bottom: 43px;
   right: 4%;
+  bottom: 43px;
   width: 120px;
   height: 2px;
-  background: #ffffff40;
+  background: rgba(212,182,106,.28);
 }
 
 .story-progress span {
   display: block;
   width: calc(var(--story-p, 0) * 100%);
   height: 100%;
-  background: white;
+  background: var(--gold);
 }
 
-/* ==========================================
+/* ====================================
    ABOUT
-========================================== */
+==================================== */
 
 .intro {
   min-height: 100svh;
@@ -441,19 +442,19 @@ h3 {
 
 .intro-copy {
   max-width: 680px;
-  margin: 0 auto;
-  color: #555;
+  margin: auto;
+  color: rgba(24,43,73,.77);
   font-size: clamp(17px, 2vw, 22px);
   line-height: 1.75;
 }
 
-/* ==========================================
-   JOHN 8:29 — STATIC SCRIPTURE SECTION
-========================================== */
+/* ====================================
+   JOHN 8:29 — STATIC SCRIPTURE
+==================================== */
 
 .scripture-section {
   min-height: 100svh;
-  background: var(--black);
+  background: var(--royal);
   color: var(--white);
   display: flex;
   align-items: center;
@@ -463,32 +464,29 @@ h3 {
 
 .scripture-content {
   width: min(1200px, 100%);
-  margin: 0 auto;
+  margin: auto;
   text-align: center;
 }
 
 .scripture-content .small-label {
-  color: #bcbcbc;
+  color: var(--gold);
 }
 
 .scripture-content h2 {
   font-size: clamp(38px, 6.5vw, 100px);
   line-height: .95;
-  letter-spacing: -.015em;
   margin: 40px 0;
 }
 
 .scripture-line {
   display: block;
-  opacity: 1;
-  transform: none;
 }
 
 .scripture-reference {
-  color: #bcbcbc;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .15em;
+  color: var(--gold);
 }
 
 .scripture-translation-link {
@@ -496,14 +494,15 @@ h3 {
   margin-top: 25px;
   font-size: 12px;
   font-weight: 700;
+  text-transform: uppercase;
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-transform: uppercase;
+  color: var(--gold);
 }
 
-/* ==========================================
+/* ====================================
    SECTION HEADINGS
-========================================== */
+==================================== */
 
 .section-heading {
   text-align: center;
@@ -514,13 +513,9 @@ h3 {
   margin-top: 20px;
 }
 
-/* ==========================================
+/* ====================================
    MINISTRIES
-========================================== */
-
-.ministries {
-  background: var(--paper);
-}
+==================================== */
 
 .ministry-list {
   max-width: 1200px;
@@ -539,11 +534,10 @@ h3 {
   list-style: none;
   cursor: pointer;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 36px 15px;
+  align-items: center;
   gap: 20px;
-  transition: padding .3s, background .3s;
+  padding: 36px 15px;
 }
 
 .ministry-item summary::-webkit-details-marker {
@@ -551,15 +545,14 @@ h3 {
 }
 
 .ministry-item summary:hover {
-  padding-left: 35px;
-  background: #eeeeec;
+  background: rgba(24,43,73,.055);
 }
 
 .ministry-item h3 {
   font-size: clamp(38px, 6.8vw, 100px);
 }
 
-.ministry-item .plus {
+.plus {
   font-size: 35px;
   transition: transform .25s;
 }
@@ -572,16 +565,16 @@ h3 {
   max-width: 660px;
   padding: 0 20px 35px;
   font-size: 17px;
-  color: #555;
   line-height: 1.8;
+  color: rgba(24,43,73,.77);
 }
 
-/* ==========================================
+/* ====================================
    LEADERSHIP
-========================================== */
+==================================== */
 
 .leadership {
-  background: #e9e9e7;
+  background: #ECEDEB;
 }
 
 .leaders {
@@ -607,17 +600,21 @@ h3 {
 
 .leader p {
   align-self: center;
-  color: #666;
+  color: rgba(24,43,73,.77);
 }
 
-/* ==========================================
+/* ====================================
    EVENTS
-========================================== */
+==================================== */
 
 .events {
-  background: var(--black);
-  color: white;
+  background: var(--royal);
+  color: var(--white);
   text-align: center;
+}
+
+.events .small-label {
+  color: var(--gold);
 }
 
 .events h2 {
@@ -628,8 +625,8 @@ h3 {
   max-width: 900px;
   margin: auto;
   padding: 50px 0;
-  border-top: 1px solid #ffffff80;
-  border-bottom: 1px solid #ffffff80;
+  border-top: 1px solid rgba(212,182,106,.48);
+  border-bottom: 1px solid rgba(212,182,106,.48);
 }
 
 .event-info h3 {
@@ -638,18 +635,14 @@ h3 {
 }
 
 .event-info p {
-  color: #ccc;
+  color: rgba(255,255,255,.82);
   font-size: 17px;
   line-height: 1.8;
 }
 
-/* ==========================================
+/* ====================================
    MEDIA
-========================================== */
-
-.media {
-  background: var(--paper);
-}
+==================================== */
 
 .media-list {
   max-width: 1150px;
@@ -675,16 +668,16 @@ h3 {
 .media-row p {
   max-width: 420px;
   align-self: center;
-  color: #666;
+  color: rgba(24,43,73,.77);
   line-height: 1.8;
 }
 
-/* ==========================================
+/* ====================================
    GIVING
-========================================== */
+==================================== */
 
 .giving {
-  background: white;
+  background: var(--paper);
   text-align: center;
 }
 
@@ -706,14 +699,18 @@ h3 {
   overflow-wrap: anywhere;
 }
 
-/* ==========================================
+/* ====================================
    CONTACT
-========================================== */
+==================================== */
 
 .contact {
-  background: var(--black);
-  color: white;
+  background: var(--royal);
+  color: var(--white);
   text-align: center;
+}
+
+.contact .small-label {
+  color: var(--gold);
 }
 
 .contact h2 {
@@ -725,7 +722,7 @@ h3 {
   grid-template-columns: repeat(3, 1fr);
   gap: 35px;
   padding-top: 40px;
-  border-top: 1px solid #ffffff70;
+  border-top: 1px solid rgba(212,182,106,.4);
 }
 
 .contact-grid h3 {
@@ -734,25 +731,24 @@ h3 {
 }
 
 .contact-grid p {
-  color: #bbb;
+  color: rgba(255,255,255,.82);
   line-height: 1.8;
 }
 
-/* ==========================================
+/* ====================================
    FOOTER
-========================================== */
+==================================== */
 
 footer {
-  background: #080808;
-  color: white;
+  background: var(--royal);
+  color: var(--white);
   padding: 55px 0;
 }
 
 .footer-top {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 50px;
-  row-gap: 40px;
+  gap: 40px 50px;
   margin-bottom: 65px;
 }
 
@@ -763,11 +759,10 @@ footer {
 }
 
 .footer-top .small-label {
-  font-family: var(--body);
+  color: var(--gold);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .14em;
-  text-transform: uppercase;
   margin: 0 0 30px;
 }
 
@@ -781,12 +776,8 @@ footer {
   margin: 0 0 16px;
 }
 
-.footer-top a {
-  transition: opacity .25s;
-}
-
 .footer-top a:hover {
-  opacity: .65;
+  color: var(--gold);
 }
 
 .footer-brand {
@@ -795,13 +786,13 @@ footer {
   font-size: clamp(70px, 16vw, 270px);
   line-height: .8;
   text-align: center;
-  overflow-wrap: anywhere;
+  color: var(--gold);
 }
 
 .footer-bottom {
   margin-top: 60px;
   padding-top: 20px;
-  border-top: none;
+  border: 0;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -809,16 +800,16 @@ footer {
   font-size: 11px;
 }
 
-/* ==========================================
-   REVERSIBLE SCROLL REVEALS
-========================================== */
+/* ====================================
+   REVEAL ANIMATIONS
+==================================== */
 
 .reveal {
   opacity: 0;
   transform: translateY(70px);
   transition:
-    opacity .8s cubic-bezier(.2, .7, .2, 1),
-    transform .8s cubic-bezier(.2, .7, .2, 1);
+    opacity .8s ease,
+    transform .8s ease;
 }
 
 .reveal.visible {
@@ -826,9 +817,9 @@ footer {
   transform: translateY(0);
 }
 
-/* ==========================================
-   RESPONSIVE DESIGN
-========================================== */
+/* ====================================
+   TABLET
+==================================== */
 
 @media (max-width: 850px) {
   .section {
@@ -858,38 +849,50 @@ footer {
   }
 }
 
-@media (max-width: 650px) {
-  .footer-top {
-    grid-template-columns: 1fr;
-    row-gap: 35px;
-  }
-}
+/* ====================================
+   MOBILE OPTIMIZATION
+==================================== */
 
-@media (max-width: 520px) {
+@media (max-width: 650px) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .header {
     height: 72px;
+    background: var(--paper);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
-  .logo {
-    font-size: 15px;
+  .logo-mark {
+    width: 118px;
+    height: 60px;
+    padding: 4px 8px;
   }
 
   .menu-word {
     display: none;
   }
 
+  .hero-scroll {
+    height: 125svh;
+  }
+
   .hero-sticky {
+    height: 100svh;
+    min-height: 0;
     padding-top: 72px;
-    min-height: 470px;
   }
 
   .hero-title {
-    font-size: clamp(56px, 14vw, 90px);
+    font-size: clamp(55px, 13vw, 85px);
     margin-bottom: 35px;
   }
 
   .hero-kicker {
     font-size: 10px;
+    transform: none;
   }
 
   .hero-bottom {
@@ -900,17 +903,42 @@ footer {
     font-size: 10px;
   }
 
-  .display,
-  .intro h2 {
-    font-size: clamp(58px, 14vw, 95px);
+  .hero-line:nth-child(1) {
+    transform: translateX(calc(var(--hero-p, 0) * -3.5vw));
   }
 
-  .story-frame h2 {
-    font-size: clamp(62px, 14vw, 100px);
+  .hero-line:nth-child(2) {
+    transform: translateX(calc(var(--hero-p, 0) * 3vw));
+  }
+
+  .hero-line:nth-child(3) {
+    transform: translateX(calc(var(--hero-p, 0) * -2.5vw));
+  }
+
+  .hero-line:nth-child(4) {
+    -webkit-text-stroke: .6px var(--royal);
+    transform: translateX(calc(var(--hero-p, 0) * 3.5vw));
+  }
+
+  .story {
+    height: 215svh;
+  }
+
+  .story-sticky {
+    min-height: 0;
   }
 
   .story-content {
     height: 65%;
+  }
+
+  .story-frame h2 {
+    font-size: clamp(54px, 12vw, 95px);
+  }
+
+  .display,
+  .intro h2 {
+    font-size: clamp(58px, 14vw, 95px);
   }
 
   .scripture-section {
@@ -919,11 +947,6 @@ footer {
 
   .scripture-content h2 {
     font-size: clamp(32px, 8vw, 55px);
-    line-height: .98;
-  }
-
-  .scripture-reference {
-    font-size: 10px;
   }
 
   .ministry-item h3 {
@@ -934,23 +957,39 @@ footer {
     margin-bottom: 50px;
   }
 
+  .footer-top {
+    grid-template-columns: 1fr;
+    row-gap: 35px;
+  }
+
   .footer-brand {
     font-size: clamp(65px, 17vw, 120px);
   }
+
+  .reveal {
+    transform: translateY(20px);
+    transition:
+      opacity .45s ease-out,
+      transform .45s ease-out;
+  }
 }
+
+/* ====================================
+   REDUCED MOTION
+==================================== */
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
+    scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;
-    scroll-behavior: auto !important;
   }
 
   .reveal {
-    opacity: 1;
-    transform: none;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -959,15 +998,20 @@ footer {
 
 <body>
 
-<!-- ==========================================
-     HEADER
-========================================== -->
+<!-- HEADER -->
 
 <header class="header">
   <div class="container header-inner">
 
-    <a href="#home" class="logo">
-      PIWC VICTORY MONTREAL
+    <a class="logo" href="#home"
+       aria-label="PIWC Victory Montréal home">
+      <img
+        class="logo-mark"
+        src="piwc-logo.png"
+        alt="PIWC Montréal skyline logo"
+        width="165"
+        height="74"
+      >
     </a>
 
     <button
@@ -977,10 +1021,7 @@ footer {
       aria-expanded="false"
       aria-controls="menuOverlay"
     >
-      <span class="menu-word" id="menuWord">
-        MENU
-      </span>
-
+      <span class="menu-word" id="menuWord">MENU</span>
       <span class="hamburger" aria-hidden="true">
         <span></span>
         <span></span>
@@ -990,15 +1031,10 @@ footer {
   </div>
 </header>
 
-<!-- ==========================================
-     FULL-SCREEN MENU
-========================================== -->
+<!-- FULL SCREEN MENU -->
 
-<nav
-  class="menu-overlay"
-  id="menuOverlay"
-  aria-label="Main navigation"
->
+<nav class="menu-overlay" id="menuOverlay"
+     aria-label="Main navigation" inert>
   <div class="menu-list">
     <a href="#home">HOME</a>
     <a href="#about">ABOUT</a>
@@ -1013,41 +1049,33 @@ footer {
 
 <main>
 
-<!-- ==========================================
-     MOVING HOMEPAGE
-========================================== -->
+<!-- HOMEPAGE -->
 
 <section class="hero-scroll paper-texture" id="home">
-
   <div class="hero-sticky">
-
     <div class="container hero-inner">
 
       <p class="hero-kicker">
-        WELCOME TO PIWC VICTORY MONTREAL
+        WELCOME TO PIWC VICTORY MONTRÉAL
       </p>
 
       <h1 class="hero-title">
-        <span class="hero-line">FUEL THE</span>
+        <span class="hero-line">FEEL THE</span>
         <span class="hero-line">FIRE.</span>
         <span class="hero-line">WALK IN</span>
         <span class="hero-line">VICTORY.</span>
       </h1>
 
       <div class="hero-bottom">
-
-        <a href="#contact" class="bracket-link">
+        <a class="bracket-link" href="#contact">
           PLAN YOUR VISIT
         </a>
-
-        <a href="#ministries" class="bracket-link">
+        <a class="bracket-link" href="#ministries">
           GET CONNECTED
         </a>
-
-        <a href="#media" class="bracket-link">
+        <a class="bracket-link" href="#media">
           WATCH SERMONS
         </a>
-
       </div>
 
       <p class="scroll-indicator">
@@ -1056,40 +1084,33 @@ footer {
 
     </div>
   </div>
-
 </section>
 
-<!-- ==========================================
-     CHURCH STORY
-========================================== -->
+<!-- CHURCH STORY -->
 
-<section class="story" id="story">
-
+<section class="story">
   <div class="story-sticky">
 
     <div class="story-content">
 
-      <div class="story-frame" data-step="0">
+      <div class="story-frame">
         <p>01 / OUR FAITH</p>
-
         <h2>
           MORE THAN<br>
           A <span class="outline">CHURCH.</span>
         </h2>
       </div>
 
-      <div class="story-frame" data-step="1">
+      <div class="story-frame">
         <p>02 / OUR COMMUNITY</p>
-
         <h2>
           WE ARE<br>
           <span class="outline">FAMILY.</span>
         </h2>
       </div>
 
-      <div class="story-frame" data-step="2">
+      <div class="story-frame">
         <p>03 / OUR PURPOSE</p>
-
         <h2>
           WALK IN<br>
           <span class="outline">VICTORY.</span>
@@ -1107,20 +1128,14 @@ footer {
     </div>
 
   </div>
-
 </section>
 
-<!-- ==========================================
-     ABOUT
-========================================== -->
+<!-- ABOUT -->
 
 <section class="section intro paper-texture" id="about">
-
   <div class="container center">
 
-    <p class="small-label reveal">
-      WHO WE ARE
-    </p>
+    <p class="small-label reveal">WHO WE ARE</p>
 
     <h2 class="reveal">
       ONE FAITH.<br>
@@ -1129,84 +1144,70 @@ footer {
     </h2>
 
     <p class="intro-copy reveal">
-      Welcome to PIWC Victory Montreal.
+      Welcome to PIWC Victory Montréal.
       A community united by faith, growing together
       in Christ, and walking in victory.
     </p>
 
   </div>
-
 </section>
 
-<!-- ==========================================
-     JOHN 8:29 — STATIC SCRIPTURE
-========================================== -->
+<!-- JOHN 8:29 -->
 
-<section
-  class="scripture-section"
-  id="scripture"
-  aria-label="John chapter 8 verse 29"
->
-
+<section class="scripture-section" id="scripture">
   <div class="scripture-content">
 
     <p class="small-label">
-      THEME SCRIPTURE
+      THE WORD OF GOD / JOHN 8:29
     </p>
-
-    <!-- Paraphrase of John 8:29 -->
 
     <h2>
       <span class="scripture-line">
-        THE ONE WHO SENT ME
+        THE FATHER WHO SENT ME
       </span>
-
       <span class="scripture-line">
-        IS WITH ME.
+        REMAINS WITH ME.
       </span>
-
       <span class="scripture-line">
-        HE HAS NOT ABANDONED ME.
+        I AM NOT ALONE,
       </span>
-
       <span class="scripture-line">
-        I ALWAYS DO
+        BECAUSE MY ACTIONS
       </span>
-
       <span class="scripture-line">
-        WHAT PLEASES HIM.
+        HONOR HIM.
       </span>
     </h2>
 
     <p class="scripture-reference">
-      JOHN 8:29 - NLT
+      JOHN 8:29 — PARAPHRASE
     </p>
 
-
+    <a
+      class="scripture-translation-link"
+      href="https://www.biblegateway.com/passage/?search=John%208%3A29&amp;version=NLT"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      READ JOHN 8:29 IN THE NLT
+    </a>
 
   </div>
-
 </section>
 
-<!-- ==========================================
-     MINISTRIES
-========================================== -->
+<!-- MINISTRIES -->
 
 <section class="section ministries" id="ministries">
-
   <div class="container">
 
     <div class="section-heading">
-
       <p class="small-label reveal">
         01 / OUR MINISTRIES
       </p>
-
       <h2 class="display reveal">
         FIND YOUR<br>
         COMMUNITY.
       </h2>
-
     </div>
 
     <div class="ministry-list">
@@ -1216,7 +1217,6 @@ footer {
           <h3>MEN'S MINISTRY</h3>
           <span class="plus">+</span>
         </summary>
-
         <p class="ministry-description">
           A place for men to grow in faith,
           develop leadership, and encourage one another.
@@ -1228,7 +1228,6 @@ footer {
           <h3>YOUTH MINISTRY</h3>
           <span class="plus">+</span>
         </summary>
-
         <p class="ministry-description">
           Connecting and equipping the next generation
           to grow in faith and discover their purpose.
@@ -1240,7 +1239,6 @@ footer {
           <h3>WOMEN'S MINISTRY</h3>
           <span class="plus">+</span>
         </summary>
-
         <p class="ministry-description">
           Building a community of women through
           fellowship, encouragement, and spiritual growth.
@@ -1252,7 +1250,6 @@ footer {
           <h3>CHILDREN'S MINISTRY</h3>
           <span class="plus">+</span>
         </summary>
-
         <p class="ministry-description">
           Providing a welcoming environment where
           children can learn and grow in their faith.
@@ -1260,30 +1257,21 @@ footer {
       </details>
 
     </div>
-
   </div>
-
 </section>
 
-<!-- ==========================================
-     LEADERSHIP
-========================================== -->
+<!-- LEADERSHIP -->
 
 <section class="section leadership" id="leadership">
-
   <div class="container">
 
     <div class="section-heading">
-
       <p class="small-label reveal">
         02 / LEADERSHIP
       </p>
-
       <h2 class="display reveal">
-        CALLED<br>
-        TO SERVE.
+        CALLED<br>TO SERVE.
       </h2>
-
     </div>
 
     <div class="leaders">
@@ -1314,17 +1302,12 @@ footer {
       </div>
 
     </div>
-
   </div>
-
 </section>
 
-<!-- ==========================================
-     EVENTS
-========================================== -->
+<!-- EVENTS -->
 
 <section class="section events" id="events">
-
   <div class="container">
 
     <p class="small-label reveal">
@@ -1332,83 +1315,61 @@ footer {
     </p>
 
     <h2 class="display reveal">
-      DON'T MISS<br>
-      A MOMENT.
+      DON'T MISS<br>A MOMENT.
     </h2>
 
     <div class="event-info reveal">
-
       <h3>UPCOMING EVENTS.</h3>
-
       <p>
-        Find out what's happening at PIWC Victory Montreal.
+        Find out what's happening at PIWC Victory Montréal.
         Upcoming events and church announcements
         will be published here.
       </p>
-
     </div>
 
   </div>
-
 </section>
 
-<!-- ==========================================
-     MEDIA
-========================================== -->
+<!-- MEDIA -->
 
 <section class="section media" id="media">
-
   <div class="container">
 
     <div class="section-heading">
-
       <p class="small-label reveal">
         04 / CHURCH MEDIA
       </p>
-
       <h2 class="display reveal">
         THE WORD.<br>
         OUR MOMENTS.
       </h2>
-
     </div>
 
     <div class="media-list">
 
       <div class="media-row reveal">
-
         <h3>WATCH SERMONS.</h3>
-
         <p>
           Watch church messages and worship services.
           YouTube sermon videos will be added here.
         </p>
-
       </div>
 
       <div class="media-row reveal">
-
         <h3>PHOTO GALLERY.</h3>
-
         <p>
           Discover special moments from our church
           gatherings and events. Coming soon.
         </p>
-
       </div>
 
     </div>
-
   </div>
-
 </section>
 
-<!-- ==========================================
-     GIVING
-========================================== -->
+<!-- GIVING -->
 
 <section class="section giving" id="giving">
-
   <div class="container">
 
     <p class="small-label reveal">
@@ -1416,37 +1377,25 @@ footer {
     </p>
 
     <h2 class="display reveal">
-      GIVE WITH<br>
-      PURPOSE.
+      GIVE WITH<br>PURPOSE.
     </h2>
 
     <p class="reveal">
       Thank you for supporting the mission and ministry
-      of PIWC Victory Montreal.
+      of PIWC Victory Montréal.
     </p>
 
     <div class="giving-details reveal">
-
-      <p class="small-label">
-        INTERAC E-TRANSFER
-      </p>
-
-      <p>
-        Official giving email coming soon.
-      </p>
-
+      <p class="small-label">INTERAC E-TRANSFER</p>
+      <p>Official giving email coming soon.</p>
     </div>
 
   </div>
-
 </section>
 
-<!-- ==========================================
-     CONTACT
-========================================== -->
+<!-- CONTACT -->
 
 <section class="section contact" id="contact">
-
   <div class="container">
 
     <p class="small-label reveal">
@@ -1454,99 +1403,69 @@ footer {
     </p>
 
     <h2 class="display reveal">
-      COME AS<br>
-      YOU ARE.
+      COME AS<br>YOU ARE.
     </h2>
 
     <div class="contact-grid">
 
       <div class="reveal">
-
         <h3>VISIT US.</h3>
-
         <p>
-          Montreal, Quebec<br>
+          Montréal, Québec<br>
           Official address coming soon.
         </p>
-
       </div>
 
       <div class="reveal">
-
         <h3>JOIN US.</h3>
-
         <p>
           Service days and times<br>
           coming soon.
         </p>
-
       </div>
 
       <div class="reveal">
-
         <h3>CONNECT.</h3>
-
         <p>
           Phone, email and WhatsApp<br>
           coming soon.
         </p>
-
       </div>
 
     </div>
-
   </div>
-
 </section>
 
 </main>
 
-<!-- ==========================================
-     FOOTER
-========================================== -->
+<!-- FOOTER -->
 
 <footer>
-
   <div class="container">
 
     <div class="footer-top">
 
       <div>
-
-        <p class="small-label">
-          QUICK LINKS
-        </p>
-
+        <p class="small-label">QUICK LINKS</p>
         <a href="#about">About Us</a>
         <a href="#ministries">Ministries</a>
         <a href="#leadership">Leadership</a>
         <a href="#giving">Give</a>
-
       </div>
 
       <div>
-
-        <p class="small-label">
-          CONNECT
-        </p>
-
+        <p class="small-label">CONNECT</p>
         <a href="#contact">Plan Your Visit</a>
         <a href="#events">Events</a>
         <a href="#media">Media</a>
         <a href="#contact">Contact</a>
-
       </div>
 
       <div>
-
-        <p class="small-label">
-          SOCIALS
-        </p>
-
+        <p class="small-label">SOCIALS</p>
         <p>Instagram — coming soon</p>
         <p>Facebook — coming soon</p>
         <p>YouTube — coming soon</p>
-
       </div>
 
     </div>
@@ -1556,34 +1475,19 @@ footer {
     </div>
 
     <div class="footer-bottom">
-
-      <span>
-        PIWC VICTORY MONTREAL
-      </span>
-
-      <span>
-        FUEL THE FIRE AND WALK IN VICTORY.
-      </span>
-
-      <span>
-        © <span id="year"></span>
-      </span>
-
+      <span>PIWC VICTORY MONTRÉAL</span>
+      <span>FEEL THE FIRE AND WALK IN VICTORY.</span>
+      <span>© <span id="year"></span></span>
     </div>
 
   </div>
-
 </footer>
-
-<!-- ==========================================
-     JAVASCRIPT
-========================================== -->
 
 <script>
 
-/* ==========================================
+/* ====================================
    MENU
-========================================== */
+==================================== */
 
 const menuButton =
   document.getElementById("menuButton");
@@ -1594,19 +1498,11 @@ const menuOverlay =
 const menuWord =
   document.getElementById("menuWord");
 
-menuOverlay.setAttribute("inert", "");
-
 function setMenu(open) {
-
   menuOverlay.classList.toggle("open", open);
+  document.body.classList.toggle("menu-open", open);
 
-  document.body.classList.toggle(
-    "menu-open",
-    open
-  );
-
-  menuWord.textContent =
-    open ? "CLOSE" : "MENU";
+  menuWord.textContent = open ? "CLOSE" : "MENU";
 
   menuButton.setAttribute(
     "aria-expanded",
@@ -1623,89 +1519,60 @@ function setMenu(open) {
   } else {
     menuOverlay.setAttribute("inert", "");
   }
-
 }
 
 menuButton.addEventListener("click", () => {
-
-  const currentlyOpen =
-    menuOverlay.classList.contains("open");
-
-  setMenu(!currentlyOpen);
-
+  setMenu(!menuOverlay.classList.contains("open"));
 });
 
 menuOverlay.querySelectorAll("a").forEach(link => {
-
-  link.addEventListener("click", () => {
-    setMenu(false);
-  });
-
+  link.addEventListener("click", () => setMenu(false));
 });
 
 document.addEventListener("keydown", event => {
-
   if (event.key === "Escape") {
     setMenu(false);
   }
-
 });
 
-/* ==========================================
-   GENERAL SCROLL REVEAL
-========================================== */
+/* ====================================
+   SECTION REVEALS
+==================================== */
 
 const reduceMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
-const revealElements =
-  document.querySelectorAll(".reveal");
+const reveals = document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window && !reduceMotion) {
 
   const observer = new IntersectionObserver(entries => {
-
     entries.forEach(entry => {
-
-      if (entry.isIntersecting) {
-
-        entry.target.classList.add("visible");
-
-      } else {
-
-        entry.target.classList.remove("visible");
-
-      }
-
+      entry.target.classList.toggle(
+        "visible",
+        entry.isIntersecting
+      );
     });
-
   }, {
-    threshold: 0.08,
+    threshold: .08,
     rootMargin: "0px 0px -25px 0px"
   });
 
-  revealElements.forEach(element => {
-    observer.observe(element);
-  });
+  reveals.forEach(element => observer.observe(element));
 
 } else {
-
-  revealElements.forEach(element => {
+  reveals.forEach(element => {
     element.classList.add("visible");
   });
-
 }
 
-/* ==========================================
-   SCROLL HELPERS
-========================================== */
+/* ====================================
+   SCROLL ANIMATIONS
+==================================== */
 
-const hero =
-  document.querySelector(".hero-scroll");
-
-const story =
-  document.querySelector(".story");
+const hero = document.querySelector(".hero-scroll");
+const story = document.querySelector(".story");
 
 const frames = [
   ...document.querySelectorAll(".story-frame")
@@ -1715,77 +1582,59 @@ const storyCounter =
   document.getElementById("storyCounter");
 
 function clamp(value, min = 0, max = 1) {
-
-  return Math.max(
-    min,
-    Math.min(max, value)
-  );
-
+  return Math.max(min, Math.min(max, value));
 }
 
-function getProgress(element) {
+function progressOf(element) {
+  const rect = element.getBoundingClientRect();
 
-  const rect =
-    element.getBoundingClientRect();
-
-  const travel = Math.max(
+  const distance = Math.max(
     1,
     element.offsetHeight - window.innerHeight
   );
 
-  return clamp(-rect.top / travel);
-
+  return clamp(-rect.top / distance);
 }
 
-/* ==========================================
-   CHURCH STORY ANIMATION
-========================================== */
-
-function animateStory(progress) {
+function animateStory(progress, mobile) {
 
   frames.forEach((frame, index) => {
 
-    const sceneCenter =
-      (index + 0.5) / frames.length;
-
-    const distance =
-      Math.abs(progress - sceneCenter);
+    const center = (index + .5) / frames.length;
+    const distance = Math.abs(progress - center);
 
     const opacity = clamp(
-      1 - distance / 0.22
+      1 - distance / (mobile ? .31 : .22)
     );
 
     const movement = clamp(
-      (sceneCenter - progress) * 320,
-      -90,
-      90
+      (center - progress) * (mobile ? 105 : 320),
+      mobile ? -32 : -90,
+      mobile ? 32 : 90
     );
 
-    const scale =
-      0.94 + opacity * 0.06;
+    const scale = mobile ? 1 : .94 + opacity * .06;
 
-    frame.style.opacity =
-      opacity.toFixed(3);
+    frame.style.opacity = opacity.toFixed(3);
 
     frame.style.transform =
-      `translateY(${movement.toFixed(1)}px) ` +
+      `translate3d(0,${movement.toFixed(1)}px,0) ` +
       `scale(${scale.toFixed(3)})`;
 
   });
 
-  const currentStep = Math.min(
+  const step = Math.min(
     3,
     Math.floor(progress * 3) + 1
   );
 
   storyCounter.textContent =
-    `${String(currentStep).padStart(2, "0")} / 03`;
-
+    `${String(step).padStart(2, "0")} / 03`;
 }
 
-/* ==========================================
-   UPDATE SCROLL ANIMATIONS
-========================================== */
+/* ====================================
+   SCROLL UPDATE ENGINE
+==================================== */
 
 let ticking = false;
 
@@ -1793,82 +1642,70 @@ function updateScrollAnimations() {
 
   if (reduceMotion) {
 
-    hero.style.setProperty(
-      "--hero-p",
-      0
-    );
-
-    story.style.setProperty(
-      "--story-p",
-      0
-    );
+    hero.style.setProperty("--hero-p", 0);
+    story.style.setProperty("--story-p", 0);
 
     frames.forEach((frame, index) => {
-
-      frame.style.opacity =
-        index === 0 ? 1 : 0;
-
+      frame.style.opacity = index === 0 ? 1 : 0;
       frame.style.transform = "none";
-
     });
 
     return;
   }
 
-  /* Moving homepage typography */
+  const mobile = window.innerWidth <= 650;
 
-  const heroProgress = getProgress(hero);
+  const heroRect = hero.getBoundingClientRect();
 
-  hero.style.setProperty(
-    "--hero-p",
-    heroProgress.toFixed(4)
-  );
+  if (
+    heroRect.bottom >= 0 &&
+    heroRect.top <= window.innerHeight
+  ) {
+    hero.style.setProperty(
+      "--hero-p",
+      progressOf(hero).toFixed(4)
+    );
+  }
 
-  /* Pinned church story */
+  const storyRect = story.getBoundingClientRect();
 
-  const storyProgress = getProgress(story);
+  if (
+    storyRect.bottom >= 0 &&
+    storyRect.top <= window.innerHeight
+  ) {
+    const progress = progressOf(story);
 
-  story.style.setProperty(
-    "--story-p",
-    storyProgress.toFixed(4)
-  );
+    story.style.setProperty(
+      "--story-p",
+      progress.toFixed(4)
+    );
 
-  animateStory(storyProgress);
-
+    animateStory(progress, mobile);
+  }
 }
 
-function requestScrollUpdate() {
-
+function requestUpdate() {
   if (ticking) return;
 
   ticking = true;
 
   requestAnimationFrame(() => {
-
     updateScrollAnimations();
-
     ticking = false;
-
   });
-
 }
 
 window.addEventListener(
   "scroll",
-  requestScrollUpdate,
+  requestUpdate,
   { passive: true }
 );
 
-window.addEventListener(
-  "resize",
-  requestScrollUpdate
-);
+window.addEventListener("resize", requestUpdate);
 
 updateScrollAnimations();
 
-/* ==========================================
-   COPYRIGHT YEAR
-========================================== */
+/* COPYRIGHT */
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
