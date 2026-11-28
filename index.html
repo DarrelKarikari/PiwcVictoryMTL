@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#182B49">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="PIWC Victory Montréal — Feel the fire and walk in victory.">
 <title>PIWC Victory Montréal</title>
 
@@ -13,17 +13,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-/* ====================================
-   BRAND COLORS AND GLOBAL STYLES
-==================================== */
-
+/* ========================================
+   GLOBAL / BRAND
+======================================== */
 :root {
-  --paper: #F8F7F4;
-  --royal: #182B49;
-  --ember: #B84A32;
-  --gold: #D4B66A;
+  --paper: #FBFAF7;
   --white: #FFFFFF;
-  --line: rgba(24,43,73,.18);
+  --navy: #162844;
+  --gold: #C9A85F;
+  --muted: #6F7887;
+  --line: rgba(22,40,68,.12);
   --display: "Barlow Condensed", Impact, sans-serif;
   --body: "DM Sans", Arial, sans-serif;
 }
@@ -39,9 +38,9 @@ html {
 }
 
 body {
-  background: var(--paper);
-  color: var(--royal);
   font-family: var(--body);
+  color: var(--navy);
+  background: var(--paper);
   overflow-x: hidden;
 }
 
@@ -62,8 +61,8 @@ button {
 h1, h2, h3 {
   font-family: var(--display);
   font-weight: 900;
-  text-transform: uppercase;
   line-height: .88;
+  text-transform: uppercase;
 }
 
 .container {
@@ -71,16 +70,16 @@ h1, h2, h3 {
   margin: auto;
 }
 
+.section {
+  padding: 125px 0;
+  scroll-margin-top: 85px;
+}
+
 .small-label {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .14em;
   text-transform: uppercase;
-}
-
-.section {
-  padding: 125px 0;
-  scroll-margin-top: 85px;
 }
 
 .display {
@@ -93,10 +92,6 @@ h1, h2, h3 {
   text-align: center;
 }
 
-.paper-texture {
-  background-color: var(--paper);
-}
-
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
@@ -104,10 +99,9 @@ summary:focus-visible {
   outline-offset: 4px;
 }
 
-/* ====================================
-   HEADER AND LOGO
-==================================== */
-
+/* ========================================
+   HEADER
+======================================== */
 .header {
   position: fixed;
   z-index: 100;
@@ -115,17 +109,17 @@ summary:focus-visible {
   left: 0;
   width: 100%;
   height: 85px;
-  background: rgba(248,247,244,.97);
-  border-bottom: 1px solid rgba(24,43,73,.06);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255,255,255,.97);
+  border-bottom: 1px solid rgba(22,40,68,.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .header-inner {
   height: 100%;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
 }
 
 .logo {
@@ -135,23 +129,24 @@ summary:focus-visible {
 }
 
 .logo-mark {
-  width: clamp(116px, 12vw, 165px);
-  height: 74px;
-  padding: 4px 10px;
-  object-fit: contain;
   display: block;
-  background: #06080d;
-  border-radius: 3px;
+  width: clamp(116px,12vw,165px);
+  height: 74px;
+  object-fit: contain;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
 }
 
 .menu-button {
-  border: 0;
+  border: none;
   background: none;
+  color: var(--navy);
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 12px;
-  color: var(--royal);
 }
 
 .menu-word {
@@ -168,9 +163,8 @@ summary:focus-visible {
 }
 
 .hamburger span {
-  width: 100%;
   height: 2px;
-  display: block;
+  width: 100%;
   background: currentColor;
   transition: transform .3s;
 }
@@ -183,10 +177,9 @@ summary:focus-visible {
   transform: translateY(-4px) rotate(-45deg);
 }
 
-/* ====================================
-   FULL SCREEN NAVIGATION
-==================================== */
-
+/* ========================================
+   FULL-SCREEN MENU
+======================================== */
 .menu-overlay {
   position: fixed;
   inset: 0;
@@ -216,22 +209,19 @@ summary:focus-visible {
 
 .menu-list a {
   font-family: var(--display);
-  font-size: clamp(40px, 7.5vw, 100px);
+  font-size: clamp(40px,7.5vw,100px);
   font-weight: 900;
-  text-transform: uppercase;
   line-height: .94;
-  color: var(--royal);
-  transition: color .25s;
+  text-transform: uppercase;
 }
 
 .menu-list a:hover {
-  color: var(--ember);
+  color: var(--gold);
 }
 
-/* ====================================
-   ANIMATED HOMEPAGE
-==================================== */
-
+/* ========================================
+   HOMEPAGE
+======================================== */
 .hero-scroll {
   height: 175svh;
   position: relative;
@@ -243,8 +233,8 @@ summary:focus-visible {
   height: 100svh;
   min-height: 540px;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   padding-top: 85px;
   overflow: hidden;
 }
@@ -259,17 +249,16 @@ summary:focus-visible {
   font-weight: 800;
   letter-spacing: .14em;
   margin-bottom: 30px;
-  color: var(--ember);
-  opacity: calc(1 - var(--hero-p, 0));
-  transform: translateY(calc(var(--hero-p, 0) * -40px));
+  color: var(--muted);
+  opacity: calc(1 - var(--hero-p,0));
 }
 
 .hero-title {
-  font-size: clamp(75px, 13.7vw, 215px);
+  font-size: clamp(75px,13.7vw,215px);
   line-height: .78;
   letter-spacing: -.025em;
   margin-bottom: 50px;
-  color: var(--royal);
+  color: var(--navy);
 }
 
 .hero-line {
@@ -278,22 +267,20 @@ summary:focus-visible {
 }
 
 .hero-line:nth-child(1) {
-  transform: translateX(calc(var(--hero-p, 0) * -14vw));
+  transform: translateX(calc(var(--hero-p,0) * -14vw));
 }
 
 .hero-line:nth-child(2) {
-  color: var(--ember);
-  transform: translateX(calc(var(--hero-p, 0) * 12vw));
+  transform: translateX(calc(var(--hero-p,0) * 12vw));
 }
 
 .hero-line:nth-child(3) {
-  transform: translateX(calc(var(--hero-p, 0) * -8vw));
+  transform: translateX(calc(var(--hero-p,0) * -8vw));
 }
 
 .hero-line:nth-child(4) {
   color: var(--gold);
-  -webkit-text-stroke: 1px var(--royal);
-  transform: translateX(calc(var(--hero-p, 0) * 13vw));
+  transform: translateX(calc(var(--hero-p,0) * 13vw));
 }
 
 .hero-bottom {
@@ -302,9 +289,7 @@ summary:focus-visible {
   align-items: center;
   gap: 20px 45px;
   flex-wrap: wrap;
-  padding-top: 24px;
-  border: 0;
-  opacity: calc(1 - var(--hero-p, 0) * .9);
+  opacity: calc(1 - var(--hero-p,0) * .9);
 }
 
 .bracket-link {
@@ -314,39 +299,39 @@ summary:focus-visible {
   font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
-  color: var(--royal);
   transition: transform .25s, color .25s;
 }
 
 .bracket-link::before {
   content: "(";
-  color: var(--gold);
-  font-size: 20px;
 }
 
 .bracket-link::after {
   content: ")";
+}
+
+.bracket-link::before,
+.bracket-link::after {
   color: var(--gold);
   font-size: 20px;
 }
 
 .bracket-link:hover {
   transform: translateY(-4px);
-  color: var(--ember);
+  color: var(--gold);
 }
 
 .scroll-indicator {
   margin-top: 45px;
   font-size: 10px;
   letter-spacing: .15em;
-  color: var(--royal);
-  opacity: calc(1 - var(--hero-p, 0));
+  color: var(--muted);
+  opacity: calc(1 - var(--hero-p,0));
 }
 
-/* ====================================
-   THREE-PART CHURCH STORY
-==================================== */
-
+/* ========================================
+   THREE-PART STORY
+======================================== */
 .story {
   height: 360svh;
   position: relative;
@@ -357,7 +342,7 @@ summary:focus-visible {
   top: 0;
   height: 100svh;
   min-height: 500px;
-  background: var(--royal);
+  background: var(--navy);
   color: var(--white);
   display: grid;
   place-items: center;
@@ -368,8 +353,6 @@ summary:focus-visible {
   width: 94%;
   height: 70%;
   position: relative;
-  display: grid;
-  place-items: center;
 }
 
 .story-frame {
@@ -385,7 +368,7 @@ summary:focus-visible {
 }
 
 .story-frame h2 {
-  font-size: clamp(72px, 13vw, 205px);
+  font-size: clamp(72px,13vw,205px);
   line-height: .82;
   letter-spacing: -.02em;
 }
@@ -415,20 +398,19 @@ summary:focus-visible {
   bottom: 43px;
   width: 120px;
   height: 2px;
-  background: rgba(212,182,106,.28);
+  background: rgba(201,168,95,.22);
 }
 
 .story-progress span {
   display: block;
-  width: calc(var(--story-p, 0) * 100%);
+  width: calc(var(--story-p,0) * 100%);
   height: 100%;
   background: var(--gold);
 }
 
-/* ====================================
+/* ========================================
    ABOUT
-==================================== */
-
+======================================== */
 .intro {
   min-height: 100svh;
   display: grid;
@@ -436,25 +418,24 @@ summary:focus-visible {
 }
 
 .intro h2 {
-  font-size: clamp(70px, 12vw, 190px);
+  font-size: clamp(70px,12vw,190px);
   margin: 35px 0;
 }
 
 .intro-copy {
   max-width: 680px;
   margin: auto;
-  color: rgba(24,43,73,.77);
-  font-size: clamp(17px, 2vw, 22px);
+  color: var(--muted);
+  font-size: clamp(17px,2vw,22px);
   line-height: 1.75;
 }
 
-/* ====================================
-   JOHN 8:29 — STATIC SCRIPTURE
-==================================== */
-
+/* ========================================
+   JOHN 8:29 — STATIC
+======================================== */
 .scripture-section {
   min-height: 100svh;
-  background: var(--royal);
+  background: var(--navy);
   color: var(--white);
   display: flex;
   align-items: center;
@@ -463,17 +444,18 @@ summary:focus-visible {
 }
 
 .scripture-content {
-  width: min(1200px, 100%);
+  width: min(1200px,100%);
   margin: auto;
   text-align: center;
 }
 
-.scripture-content .small-label {
+.scripture-content .small-label,
+.scripture-reference {
   color: var(--gold);
 }
 
 .scripture-content h2 {
-  font-size: clamp(38px, 6.5vw, 100px);
+  font-size: clamp(38px,6.5vw,100px);
   line-height: .95;
   margin: 40px 0;
 }
@@ -486,7 +468,6 @@ summary:focus-visible {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .15em;
-  color: var(--gold);
 }
 
 .scripture-translation-link {
@@ -500,10 +481,9 @@ summary:focus-visible {
   color: var(--gold);
 }
 
-/* ====================================
+/* ========================================
    SECTION HEADINGS
-==================================== */
-
+======================================== */
 .section-heading {
   text-align: center;
   margin-bottom: 80px;
@@ -513,10 +493,9 @@ summary:focus-visible {
   margin-top: 20px;
 }
 
-/* ====================================
+/* ========================================
    MINISTRIES
-==================================== */
-
+======================================== */
 .ministry-list {
   max-width: 1200px;
   margin: auto;
@@ -545,11 +524,11 @@ summary:focus-visible {
 }
 
 .ministry-item summary:hover {
-  background: rgba(24,43,73,.055);
+  background: rgba(22,40,68,.04);
 }
 
 .ministry-item h3 {
-  font-size: clamp(38px, 6.8vw, 100px);
+  font-size: clamp(38px,6.8vw,100px);
 }
 
 .plus {
@@ -566,15 +545,14 @@ summary:focus-visible {
   padding: 0 20px 35px;
   font-size: 17px;
   line-height: 1.8;
-  color: rgba(24,43,73,.77);
+  color: var(--muted);
 }
 
-/* ====================================
+/* ========================================
    LEADERSHIP
-==================================== */
-
+======================================== */
 .leadership {
-  background: #ECEDEB;
+  background: #F2F1EE;
 }
 
 .leaders {
@@ -595,20 +573,19 @@ summary:focus-visible {
 }
 
 .leader h3 {
-  font-size: clamp(35px, 5vw, 75px);
+  font-size: clamp(35px,5vw,75px);
 }
 
 .leader p {
   align-self: center;
-  color: rgba(24,43,73,.77);
+  color: var(--muted);
 }
 
-/* ====================================
+/* ========================================
    EVENTS
-==================================== */
-
+======================================== */
 .events {
-  background: var(--royal);
+  background: var(--navy);
   color: var(--white);
   text-align: center;
 }
@@ -625,25 +602,24 @@ summary:focus-visible {
   max-width: 900px;
   margin: auto;
   padding: 50px 0;
-  border-top: 1px solid rgba(212,182,106,.48);
-  border-bottom: 1px solid rgba(212,182,106,.48);
+  border-top: 1px solid rgba(201,168,95,.35);
+  border-bottom: 1px solid rgba(201,168,95,.35);
 }
 
 .event-info h3 {
-  font-size: clamp(45px, 8vw, 110px);
+  font-size: clamp(45px,8vw,110px);
   margin-bottom: 22px;
 }
 
 .event-info p {
-  color: rgba(255,255,255,.82);
+  color: #D8DCE3;
   font-size: 17px;
   line-height: 1.8;
 }
 
-/* ====================================
+/* ========================================
    MEDIA
-==================================== */
-
+======================================== */
 .media-list {
   max-width: 1150px;
   margin: auto;
@@ -662,22 +638,20 @@ summary:focus-visible {
 }
 
 .media-row h3 {
-  font-size: clamp(45px, 7vw, 110px);
+  font-size: clamp(45px,7vw,110px);
 }
 
 .media-row p {
   max-width: 420px;
   align-self: center;
-  color: rgba(24,43,73,.77);
+  color: var(--muted);
   line-height: 1.8;
 }
 
-/* ====================================
+/* ========================================
    GIVING
-==================================== */
-
+======================================== */
 .giving {
-  background: var(--paper);
   text-align: center;
 }
 
@@ -699,12 +673,11 @@ summary:focus-visible {
   overflow-wrap: anywhere;
 }
 
-/* ====================================
+/* ========================================
    CONTACT
-==================================== */
-
+======================================== */
 .contact {
-  background: var(--royal);
+  background: var(--navy);
   color: var(--white);
   text-align: center;
 }
@@ -719,35 +692,34 @@ summary:focus-visible {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 35px;
   padding-top: 40px;
-  border-top: 1px solid rgba(212,182,106,.4);
+  border-top: 1px solid rgba(201,168,95,.35);
 }
 
 .contact-grid h3 {
-  font-size: clamp(33px, 4vw, 55px);
+  font-size: clamp(33px,4vw,55px);
   margin-bottom: 20px;
 }
 
 .contact-grid p {
-  color: rgba(255,255,255,.82);
+  color: #D8DCE3;
   line-height: 1.8;
 }
 
-/* ====================================
+/* ========================================
    FOOTER
-==================================== */
-
+======================================== */
 footer {
-  background: var(--royal);
+  background: var(--navy);
   color: var(--white);
   padding: 55px 0;
 }
 
 .footer-top {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 40px 50px;
   margin-bottom: 65px;
 }
@@ -759,16 +731,15 @@ footer {
 }
 
 .footer-top .small-label {
-  color: var(--gold);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .14em;
+  color: var(--gold);
   margin: 0 0 30px;
 }
 
 .footer-top a,
 .footer-top > div > p:not(.small-label) {
-  font-family: var(--body);
   font-size: 12px;
   font-weight: 400;
   line-height: 1.6;
@@ -783,33 +754,61 @@ footer {
 .footer-brand {
   font-family: var(--display);
   font-weight: 900;
-  font-size: clamp(70px, 16vw, 270px);
+  font-size: clamp(70px,16vw,270px);
   line-height: .8;
   text-align: center;
-  color: var(--gold);
+  color: var(--white);
 }
+
+/* CENTERED THREE-COLUMN BOTTOM FOOTER */
 
 .footer-bottom {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  align-items: center;
+  gap: 20px;
+  min-height: 65px;
   margin-top: 60px;
   padding-top: 20px;
-  border: 0;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
   font-size: 11px;
+  text-align: center;
 }
 
-/* ====================================
-   REVEAL ANIMATIONS
-==================================== */
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  line-height: 0;
+}
 
+.footer-logo img {
+  display: block;
+  width: 130px;
+  height: 80px;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.footer-bottom > span {
+  justify-self: center;
+}
+
+/* ========================================
+   REVEAL ANIMATIONS
+======================================== */
 .reveal {
   opacity: 0;
   transform: translateY(70px);
-  transition:
-    opacity .8s ease,
-    transform .8s ease;
+  transition: opacity .8s ease, transform .8s ease;
 }
 
 .reveal.visible {
@@ -817,17 +816,16 @@ footer {
   transform: translateY(0);
 }
 
-/* ====================================
+/* ========================================
    TABLET
-==================================== */
-
-@media (max-width: 850px) {
+======================================== */
+@media (max-width:850px) {
   .section {
     padding: 95px 0;
   }
 
   .hero-title {
-    font-size: clamp(67px, 14vw, 125px);
+    font-size: clamp(67px,14vw,125px);
   }
 
   .contact-grid {
@@ -845,22 +843,21 @@ footer {
   }
 
   .scripture-content h2 {
-    font-size: clamp(35px, 7vw, 66px);
+    font-size: clamp(35px,7vw,66px);
   }
 }
 
-/* ====================================
-   MOBILE OPTIMIZATION
-==================================== */
-
-@media (max-width: 650px) {
+/* ========================================
+   MOBILE
+======================================== */
+@media (max-width:650px) {
   html {
     scroll-behavior: auto;
   }
 
   .header {
     height: 72px;
-    background: var(--paper);
+    background: var(--white);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -868,7 +865,6 @@ footer {
   .logo-mark {
     width: 118px;
     height: 60px;
-    padding: 4px 8px;
   }
 
   .menu-word {
@@ -886,13 +882,12 @@ footer {
   }
 
   .hero-title {
-    font-size: clamp(55px, 13vw, 85px);
+    font-size: clamp(55px,13vw,85px);
     margin-bottom: 35px;
   }
 
   .hero-kicker {
     font-size: 10px;
-    transform: none;
   }
 
   .hero-bottom {
@@ -904,20 +899,19 @@ footer {
   }
 
   .hero-line:nth-child(1) {
-    transform: translateX(calc(var(--hero-p, 0) * -3.5vw));
+    transform: translateX(calc(var(--hero-p,0) * -3.5vw));
   }
 
   .hero-line:nth-child(2) {
-    transform: translateX(calc(var(--hero-p, 0) * 3vw));
+    transform: translateX(calc(var(--hero-p,0) * 3vw));
   }
 
   .hero-line:nth-child(3) {
-    transform: translateX(calc(var(--hero-p, 0) * -2.5vw));
+    transform: translateX(calc(var(--hero-p,0) * -2.5vw));
   }
 
   .hero-line:nth-child(4) {
-    -webkit-text-stroke: .6px var(--royal);
-    transform: translateX(calc(var(--hero-p, 0) * 3.5vw));
+    transform: translateX(calc(var(--hero-p,0) * 3.5vw));
   }
 
   .story {
@@ -933,12 +927,12 @@ footer {
   }
 
   .story-frame h2 {
-    font-size: clamp(54px, 12vw, 95px);
+    font-size: clamp(54px,12vw,95px);
   }
 
   .display,
   .intro h2 {
-    font-size: clamp(58px, 14vw, 95px);
+    font-size: clamp(58px,14vw,95px);
   }
 
   .scripture-section {
@@ -946,11 +940,11 @@ footer {
   }
 
   .scripture-content h2 {
-    font-size: clamp(32px, 8vw, 55px);
+    font-size: clamp(32px,8vw,55px);
   }
 
   .ministry-item h3 {
-    font-size: clamp(34px, 9vw, 65px);
+    font-size: clamp(34px,9vw,65px);
   }
 
   .section-heading {
@@ -963,7 +957,18 @@ footer {
   }
 
   .footer-brand {
-    font-size: clamp(65px, 17vw, 120px);
+    font-size: clamp(65px,17vw,120px);
+  }
+
+  .footer-bottom {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 22px;
+  }
+
+  .footer-logo img {
+    width: 95px;
+    height: 55px;
   }
 
   .reveal {
@@ -974,14 +979,11 @@ footer {
   }
 }
 
-/* ====================================
+/* ========================================
    REDUCED MOTION
-==================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+======================================== */
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
     scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;
@@ -999,28 +1001,26 @@ footer {
 <body>
 
 <!-- HEADER -->
-
 <header class="header">
   <div class="container header-inner">
 
     <a class="logo" href="#home"
        aria-label="PIWC Victory Montréal home">
       <img
-        class="logo-mark"
         src="piwc-logo.png"
+        class="logo-mark"
         alt="PIWC Montréal skyline logo"
         width="165"
         height="74"
       >
     </a>
 
-    <button
-      class="menu-button"
-      id="menuButton"
-      aria-label="Open navigation"
-      aria-expanded="false"
-      aria-controls="menuOverlay"
-    >
+    <button class="menu-button"
+            id="menuButton"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="menuOverlay">
+
       <span class="menu-word" id="menuWord">MENU</span>
       <span class="hamburger" aria-hidden="true">
         <span></span>
@@ -1031,10 +1031,10 @@ footer {
   </div>
 </header>
 
-<!-- FULL SCREEN MENU -->
-
+<!-- FULL-SCREEN NAVIGATION -->
 <nav class="menu-overlay" id="menuOverlay"
      aria-label="Main navigation" inert>
+
   <div class="menu-list">
     <a href="#home">HOME</a>
     <a href="#about">ABOUT</a>
@@ -1045,14 +1045,15 @@ footer {
     <a href="#giving">GIVING</a>
     <a href="#contact">CONTACT</a>
   </div>
+
 </nav>
 
 <main>
 
 <!-- HOMEPAGE -->
-
-<section class="hero-scroll paper-texture" id="home">
+<section class="hero-scroll" id="home">
   <div class="hero-sticky">
+
     <div class="container hero-inner">
 
       <p class="hero-kicker">
@@ -1070,9 +1071,11 @@ footer {
         <a class="bracket-link" href="#contact">
           PLAN YOUR VISIT
         </a>
+
         <a class="bracket-link" href="#ministries">
           GET CONNECTED
         </a>
+
         <a class="bracket-link" href="#media">
           WATCH SERMONS
         </a>
@@ -1083,11 +1086,11 @@ footer {
       </p>
 
     </div>
+
   </div>
 </section>
 
-<!-- CHURCH STORY -->
-
+<!-- THREE-PART STORY -->
 <section class="story">
   <div class="story-sticky">
 
@@ -1131,11 +1134,12 @@ footer {
 </section>
 
 <!-- ABOUT -->
-
-<section class="section intro paper-texture" id="about">
+<section class="section intro" id="about">
   <div class="container center">
 
-    <p class="small-label reveal">WHO WE ARE</p>
+    <p class="small-label reveal">
+      WHO WE ARE
+    </p>
 
     <h2 class="reveal">
       ONE FAITH.<br>
@@ -1145,15 +1149,15 @@ footer {
 
     <p class="intro-copy reveal">
       Welcome to PIWC Victory Montréal.
-      A community united by faith, growing together
-      in Christ, and walking in victory.
+      A community united by faith,
+      growing together in Christ,
+      and walking in victory.
     </p>
 
   </div>
 </section>
 
 <!-- JOHN 8:29 -->
-
 <section class="scripture-section" id="scripture">
   <div class="scripture-content">
 
@@ -1196,8 +1200,7 @@ footer {
 </section>
 
 <!-- MINISTRIES -->
-
-<section class="section ministries" id="ministries">
+<section class="section" id="ministries">
   <div class="container">
 
     <div class="section-heading">
@@ -1240,8 +1243,8 @@ footer {
           <span class="plus">+</span>
         </summary>
         <p class="ministry-description">
-          Building a community of women through
-          fellowship, encouragement, and spiritual growth.
+          Building a community of women through fellowship,
+          encouragement, and spiritual growth.
         </p>
       </details>
 
@@ -1251,8 +1254,8 @@ footer {
           <span class="plus">+</span>
         </summary>
         <p class="ministry-description">
-          Providing a welcoming environment where
-          children can learn and grow in their faith.
+          Providing a welcoming environment where children
+          can learn and grow in their faith.
         </p>
       </details>
 
@@ -1261,7 +1264,6 @@ footer {
 </section>
 
 <!-- LEADERSHIP -->
-
 <section class="section leadership" id="leadership">
   <div class="container">
 
@@ -1269,8 +1271,10 @@ footer {
       <p class="small-label reveal">
         02 / LEADERSHIP
       </p>
+
       <h2 class="display reveal">
-        CALLED<br>TO SERVE.
+        CALLED<br>
+        TO SERVE.
       </h2>
     </div>
 
@@ -1306,7 +1310,6 @@ footer {
 </section>
 
 <!-- EVENTS -->
-
 <section class="section events" id="events">
   <div class="container">
 
@@ -1315,7 +1318,8 @@ footer {
     </p>
 
     <h2 class="display reveal">
-      DON'T MISS<br>A MOMENT.
+      DON'T MISS<br>
+      A MOMENT.
     </h2>
 
     <div class="event-info reveal">
@@ -1331,14 +1335,14 @@ footer {
 </section>
 
 <!-- MEDIA -->
-
-<section class="section media" id="media">
+<section class="section" id="media">
   <div class="container">
 
     <div class="section-heading">
       <p class="small-label reveal">
         04 / CHURCH MEDIA
       </p>
+
       <h2 class="display reveal">
         THE WORD.<br>
         OUR MOMENTS.
@@ -1368,7 +1372,6 @@ footer {
 </section>
 
 <!-- GIVING -->
-
 <section class="section giving" id="giving">
   <div class="container">
 
@@ -1377,24 +1380,28 @@ footer {
     </p>
 
     <h2 class="display reveal">
-      GIVE WITH<br>PURPOSE.
+      GIVE WITH<br>
+      PURPOSE.
     </h2>
 
     <p class="reveal">
-      Thank you for supporting the mission and ministry
-      of PIWC Victory Montréal.
+      Thank you for supporting the mission
+      and ministry of PIWC Victory Montréal.
     </p>
 
     <div class="giving-details reveal">
-      <p class="small-label">INTERAC E-TRANSFER</p>
-      <p>Official giving email coming soon.</p>
+      <p class="small-label">
+        INTERAC E-TRANSFER
+      </p>
+      <p>
+        Official giving email coming soon.
+      </p>
     </div>
 
   </div>
 </section>
 
 <!-- CONTACT -->
-
 <section class="section contact" id="contact">
   <div class="container">
 
@@ -1403,7 +1410,8 @@ footer {
     </p>
 
     <h2 class="display reveal">
-      COME AS<br>YOU ARE.
+      COME AS<br>
+      YOU ARE.
     </h2>
 
     <div class="contact-grid">
@@ -1433,13 +1441,13 @@ footer {
       </div>
 
     </div>
+
   </div>
 </section>
 
 </main>
 
 <!-- FOOTER -->
-
 <footer>
   <div class="container">
 
@@ -1474,21 +1482,40 @@ footer {
       VICTORY.
     </div>
 
+    <!-- CENTERED FOOTER -->
     <div class="footer-bottom">
-      <span>PIWC VICTORY MONTRÉAL</span>
-      <span>FEEL THE FIRE AND WALK IN VICTORY.</span>
-      <span>© <span id="year"></span></span>
+
+      <a
+        class="footer-logo"
+        href="#home"
+        aria-label="PIWC Victory Montréal home"
+      >
+        <img
+          src="piwc-logo.png"
+          alt="PIWC Montréal logo"
+          width="110"
+          height="65"
+          loading="lazy"
+        >
+      </a>
+
+      <span>
+        FEEL THE FIRE AND WALK IN VICTORY.
+      </span>
+
+      <span>
+        © <span id="year"></span>
+      </span>
+
     </div>
 
   </div>
 </footer>
 
 <script>
-
-/* ====================================
-   MENU
-==================================== */
-
+/* ========================================
+   NAVIGATION
+======================================== */
 const menuButton =
   document.getElementById("menuButton");
 
@@ -1499,8 +1526,8 @@ const menuWord =
   document.getElementById("menuWord");
 
 function setMenu(open) {
-  menuOverlay.classList.toggle("open", open);
-  document.body.classList.toggle("menu-open", open);
+  menuOverlay.classList.toggle("open",open);
+  document.body.classList.toggle("menu-open",open);
 
   menuWord.textContent = open ? "CLOSE" : "MENU";
 
@@ -1517,28 +1544,27 @@ function setMenu(open) {
   if (open) {
     menuOverlay.removeAttribute("inert");
   } else {
-    menuOverlay.setAttribute("inert", "");
+    menuOverlay.setAttribute("inert","");
   }
 }
 
-menuButton.addEventListener("click", () => {
+menuButton.addEventListener("click",() => {
   setMenu(!menuOverlay.classList.contains("open"));
 });
 
 menuOverlay.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => setMenu(false));
+  link.addEventListener("click",() => setMenu(false));
 });
 
-document.addEventListener("keydown", event => {
+document.addEventListener("keydown",event => {
   if (event.key === "Escape") {
     setMenu(false);
   }
 });
 
-/* ====================================
+/* ========================================
    SECTION REVEALS
-==================================== */
-
+======================================== */
 const reduceMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
@@ -1546,7 +1572,6 @@ const reduceMotion = window.matchMedia(
 const reveals = document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window && !reduceMotion) {
-
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       entry.target.classList.toggle(
@@ -1554,112 +1579,91 @@ if ("IntersectionObserver" in window && !reduceMotion) {
         entry.isIntersecting
       );
     });
-  }, {
-    threshold: .08,
-    rootMargin: "0px 0px -25px 0px"
+  },{
+    threshold:.08,
+    rootMargin:"0px 0px -25px 0px"
   });
 
-  reveals.forEach(element => observer.observe(element));
-
+  reveals.forEach(el => observer.observe(el));
 } else {
-  reveals.forEach(element => {
-    element.classList.add("visible");
-  });
+  reveals.forEach(el => el.classList.add("visible"));
 }
 
-/* ====================================
+/* ========================================
    SCROLL ANIMATIONS
-==================================== */
-
+======================================== */
 const hero = document.querySelector(".hero-scroll");
 const story = document.querySelector(".story");
+const frames = [...document.querySelectorAll(".story-frame")];
+const storyCounter = document.getElementById("storyCounter");
 
-const frames = [
-  ...document.querySelectorAll(".story-frame")
-];
-
-const storyCounter =
-  document.getElementById("storyCounter");
-
-function clamp(value, min = 0, max = 1) {
-  return Math.max(min, Math.min(max, value));
+function clamp(value,min=0,max=1) {
+  return Math.max(min,Math.min(max,value));
 }
 
 function progressOf(element) {
   const rect = element.getBoundingClientRect();
-
   const distance = Math.max(
     1,
-    element.offsetHeight - window.innerHeight
+    element.offsetHeight-window.innerHeight
   );
-
-  return clamp(-rect.top / distance);
+  return clamp(-rect.top/distance);
 }
 
-function animateStory(progress, mobile) {
-
-  frames.forEach((frame, index) => {
-
-    const center = (index + .5) / frames.length;
-    const distance = Math.abs(progress - center);
+function animateStory(progress,mobile) {
+  frames.forEach((frame,index) => {
+    const center = (index+.5)/frames.length;
+    const distance = Math.abs(progress-center);
 
     const opacity = clamp(
-      1 - distance / (mobile ? .31 : .22)
+      1-distance/(mobile ? .31 : .22)
     );
 
     const movement = clamp(
-      (center - progress) * (mobile ? 105 : 320),
+      (center-progress)*(mobile ? 105 : 320),
       mobile ? -32 : -90,
       mobile ? 32 : 90
     );
 
-    const scale = mobile ? 1 : .94 + opacity * .06;
+    const scale = mobile ? 1 : .94+opacity*.06;
 
     frame.style.opacity = opacity.toFixed(3);
 
     frame.style.transform =
-      `translate3d(0,${movement.toFixed(1)}px,0) ` +
+      `translate3d(0,${movement.toFixed(1)}px,0) `+
       `scale(${scale.toFixed(3)})`;
-
   });
 
   const step = Math.min(
     3,
-    Math.floor(progress * 3) + 1
+    Math.floor(progress*3)+1
   );
 
   storyCounter.textContent =
-    `${String(step).padStart(2, "0")} / 03`;
+    `${String(step).padStart(2,"0")} / 03`;
 }
-
-/* ====================================
-   SCROLL UPDATE ENGINE
-==================================== */
 
 let ticking = false;
 
 function updateScrollAnimations() {
-
   if (reduceMotion) {
+    hero.style.setProperty("--hero-p",0);
+    story.style.setProperty("--story-p",0);
 
-    hero.style.setProperty("--hero-p", 0);
-    story.style.setProperty("--story-p", 0);
-
-    frames.forEach((frame, index) => {
-      frame.style.opacity = index === 0 ? 1 : 0;
+    frames.forEach((frame,index) => {
+      frame.style.opacity = index===0 ? 1 : 0;
       frame.style.transform = "none";
     });
-
     return;
   }
 
-  const mobile = window.innerWidth <= 650;
+  const mobile = window.innerWidth<=650;
 
   const heroRect = hero.getBoundingClientRect();
 
   if (
-    heroRect.bottom >= 0 &&
-    heroRect.top <= window.innerHeight
+    heroRect.bottom>=0 &&
+    heroRect.top<=window.innerHeight
   ) {
     hero.style.setProperty(
       "--hero-p",
@@ -1670,8 +1674,8 @@ function updateScrollAnimations() {
   const storyRect = story.getBoundingClientRect();
 
   if (
-    storyRect.bottom >= 0 &&
-    storyRect.top <= window.innerHeight
+    storyRect.bottom>=0 &&
+    storyRect.top<=window.innerHeight
   ) {
     const progress = progressOf(story);
 
@@ -1680,7 +1684,7 @@ function updateScrollAnimations() {
       progress.toFixed(4)
     );
 
-    animateStory(progress, mobile);
+    animateStory(progress,mobile);
   }
 }
 
@@ -1698,18 +1702,16 @@ function requestUpdate() {
 window.addEventListener(
   "scroll",
   requestUpdate,
-  { passive: true }
+  {passive:true}
 );
 
-window.addEventListener("resize", requestUpdate);
+window.addEventListener("resize",requestUpdate);
 
 updateScrollAnimations();
 
 /* COPYRIGHT */
-
 document.getElementById("year").textContent =
   new Date().getFullYear();
-
 </script>
 
 </body>
