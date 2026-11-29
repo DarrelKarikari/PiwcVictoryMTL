@@ -13,7 +13,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-
 /* ========================================
    GLOBAL
 ======================================== */
@@ -738,7 +737,7 @@ summary:focus-visible {
 }
 
 /* ========================================
-   NEW: SIDE-BY-SIDE SERMON PLAYER
+   SIDE-BY-SIDE SERMON PLAYER
 ======================================== */
 
 .media-sermons {
@@ -810,6 +809,19 @@ summary:focus-visible {
   padding-top: 35px;
   border-top: 1px solid var(--line);
   overflow-wrap: anywhere;
+}
+
+/* ========================================
+   INTERAC E-TRANSFER LOGO — ADDED
+======================================== */
+
+.interac-logo {
+  display: block;
+  width: 155px;
+  max-width: 70%;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 25px;
 }
 
 /* ========================================
@@ -1295,7 +1307,6 @@ footer {
 
 <section class="hero-scroll" id="home">
   <div class="hero-sticky">
-
     <div class="container hero-inner">
 
       <p class="hero-kicker">
@@ -1673,10 +1684,8 @@ footer {
           <p
             class="youtube-caption"
             id="youtubeCaption">
-
             New videos appear automatically
             when published on YouTube.
-
           </p>
 
         </div>
@@ -1701,7 +1710,7 @@ footer {
 </section>
 
 <!-- ========================================
-     GIVING
+     GIVING — INTERAC LOGO ADDED
 ======================================== -->
 
 <section class="section giving" id="giving">
@@ -1723,12 +1732,18 @@ footer {
 
     <div class="giving-details reveal">
 
+      <img
+        src="etransfer.png"
+        alt="Interac e-Transfer"
+        class="interac-logo"
+        loading="lazy">
+
       <p class="small-label">
         INTERAC E-TRANSFER
       </p>
 
       <p>
-      E-mail: montrealpiwc@gmail.com
+        E-mail: montrealpiwc@gmail.com
       </p>
 
     </div>
@@ -1955,35 +1970,25 @@ function setMenu(open) {
   );
 
   if (open) {
-
     menuOverlay.removeAttribute("inert");
-
   } else {
-
     menuOverlay.setAttribute("inert","");
-
   }
 
 }
 
 menuButton.addEventListener("click",() => {
-
   setMenu(!menuOverlay.classList.contains("open"));
-
 });
 
 menuOverlay.querySelectorAll("a").forEach(link => {
-
   link.addEventListener("click",() => setMenu(false));
-
 });
 
 document.addEventListener("keydown",event => {
-
   if (event.key === "Escape") {
     setMenu(false);
   }
-
 });
 
 /* ========================================
@@ -2043,9 +2048,7 @@ const storyCounter =
   document.getElementById("storyCounter");
 
 function clamp(value,min=0,max=1) {
-
   return Math.max(min,Math.min(max,value));
-
 }
 
 function progressOf(element) {
@@ -2118,12 +2121,8 @@ function updateScrollAnimations() {
     story.style.setProperty("--story-p",0);
 
     frames.forEach((frame,index) => {
-
-      frame.style.opacity =
-        index===0 ? 1 : 0;
-
+      frame.style.opacity = index===0 ? 1 : 0;
       frame.style.transform = "none";
-
     });
 
     return;
@@ -2156,8 +2155,7 @@ function updateScrollAnimations() {
     storyRect.top<=window.innerHeight
   ) {
 
-    const progress =
-      progressOf(story);
+    const progress = progressOf(story);
 
     story.style.setProperty(
       "--story-p",
@@ -2177,11 +2175,8 @@ function requestUpdate() {
   ticking = true;
 
   requestAnimationFrame(() => {
-
     updateScrollAnimations();
-
     ticking = false;
-
   });
 
 }
@@ -2249,9 +2244,7 @@ async function updateYouTube() {
     });
 
     if (!response.ok) {
-
       throw new Error("YouTube service unavailable");
-
     }
 
     const data = await response.json();
@@ -2260,9 +2253,7 @@ async function updateYouTube() {
       !data.videoId ||
       !/^[a-zA-Z0-9_-]{11}$/.test(data.videoId)
     ) {
-
       throw new Error("Invalid YouTube video");
-
     }
 
     youtubeState.textContent =
