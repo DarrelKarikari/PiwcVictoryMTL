@@ -1183,9 +1183,20 @@ footer {
     font-size: clamp(45px,11vw,75px);
   }
 
+  /* ========================================
+     MOBILE-ONLY FOOTER SEPARATOR FIX
+     Matches the VISIT US line
+  ======================================== */
+
+  footer {
+    border-top: none;
+  }
+
   .footer-top {
     grid-template-columns: 1fr;
     row-gap: 35px;
+    border-top: 1px solid rgba(201,168,95,.35);
+    padding-top: 40px;
   }
 
   .footer-brand {
