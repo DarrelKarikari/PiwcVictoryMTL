@@ -263,8 +263,9 @@ summary:focus-visible {
   opacity: calc(1 - var(--hero-p,0));
 }
 
+/* DESKTOP HERO SIZE FIX */
 .hero-title {
-  font-size: clamp(75px,13.7vw,215px);
+  font-size: clamp(75px, min(11vw, 17vh), 175px);
   line-height: .78;
   letter-spacing: -.025em;
   color: var(--navy);
@@ -293,13 +294,14 @@ summary:focus-visible {
   transform: translateX(calc(var(--hero-p,0) * 13vw));
 }
 
+/* KEEP THE THREE HOMEPAGE LINKS VISIBLE */
 .hero-bottom {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   gap: 20px 45px;
-  opacity: calc(1 - var(--hero-p,0) * .9);
+  opacity: 1;
 }
 
 .bracket-link {
@@ -898,7 +900,6 @@ footer {
   color: var(--white);
   padding: 55px 0;
   border-top: 1px solid rgba(201,168,95,.35);
-
 }
 
 .footer-top {
