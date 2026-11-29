@@ -895,11 +895,11 @@ summary:focus-visible {
    FOOTER
 ======================================== */
 
+/* No separator line on desktop */
 footer {
   background: var(--navy);
   color: var(--white);
   padding: 55px 0;
-  border-top: 1px solid rgba(201,168,95,.35);
 }
 
 .footer-top {
@@ -1184,13 +1184,9 @@ footer {
   }
 
   /* ========================================
-     MOBILE-ONLY FOOTER SEPARATOR FIX
-     Matches the VISIT US line
+     MOBILE-ONLY FOOTER SEPARATOR
+     Same style and width as VISIT US
   ======================================== */
-
-  footer {
-    border-top: none;
-  }
 
   .footer-top {
     grid-template-columns: 1fr;
