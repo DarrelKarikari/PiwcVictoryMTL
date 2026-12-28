@@ -9,6 +9,11 @@
 
 <link rel="preload" as="image" href="NVSN7177.webp">
 <link rel="preload" as="image" href="NVSN7190.webp">
+<link rel="preload" as="image" href="NVSN6513.webp">
+<link rel="preload" as="image" href="NVSN6540.webp">
+<link rel="preload" as="image" href="NVSN6412-Edit.webp">
+<link rel="preload" as="image" href="NVSN6585.webp">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -29,7 +34,6 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
@@ -74,7 +78,7 @@ summary:focus-visible {
   outline-offset: 4px;
 }
 
-/* Header and navigation */
+/* Header */
 
 .header {
   position: fixed;
@@ -221,7 +225,7 @@ summary:focus-visible {
 }
 
 .hero-title {
-  font-size: clamp(75px, min(11vw,17vh),175px);
+  font-size: clamp(75px,min(11vw,17vh),175px);
   line-height: .78;
   letter-spacing: -.025em;
   color: var(--navy);
@@ -366,7 +370,7 @@ summary:focus-visible {
   background: var(--gold);
 }
 
-/* About and scripture */
+/* About and Scripture */
 
 .intro {
   min-height: 100svh;
@@ -498,6 +502,14 @@ summary:focus-visible {
 
 .pastoral-profile { min-width: 0; }
 
+.presiding-team {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+}
+
+.presiding-team .pastoral-profile {
+  grid-column: 2 / span 2;
+}
+
 .pastoral-portrait {
   position: relative;
   aspect-ratio: 4 / 5;
@@ -518,6 +530,41 @@ summary:focus-visible {
   transition: transform .65s cubic-bezier(.34,1.56,.64,1);
 }
 
+.presiding-team .pastoral-portrait,
+.deacon-team .pastoral-portrait {
+  aspect-ratio: 1365 / 2048;
+  clip-path: none;
+  overflow: visible;
+}
+
+.presiding-team .pastoral-portrait img,
+.deacon-team .pastoral-portrait img {
+  width: 100%;
+  height: auto;
+  top: 0;
+}
+
+.presiding-team .justice-portrait img {
+  width: 105.5%;
+  top: -5.5%;
+}
+
+.deacon-team .solomon-portrait img {
+  width: 110%;
+  top: -10%;
+}
+
+.deacon-team .kwame-portrait img {
+  width: 102.3%;
+  top: -2.3%;
+}
+
+.leader.pastoral-leader:has(.presiding-team),
+.leader.pastoral-leader:has(.deacon-team),
+.leader.pastoral-leader:has(.deaconess-team) {
+  gap: 0;
+}
+
 @media (hover: hover) {
   .pastoral-profile:hover .pastoral-portrait img {
     transform: translate(-50%,-10px) scale(1.035);
@@ -535,13 +582,52 @@ summary:focus-visible {
 }
 
 .pastoral-profile figcaption {
-  margin-top: 22px;
+  margin-top: 14px;
   font-family: var(--display);
-  font-size: clamp(25px,3.5vw,42px);
+  font-size: clamp(20px,3.2vw,38px);
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.1;
   text-transform: uppercase;
   color: var(--navy);
+  text-align: center;
+}
+
+.presiding-team .pastoral-profile figcaption {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 40px);
+}
+
+/* Deaconesses */
+
+.deaconess-team {
+  --portrait-gap: 35px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  column-gap: var(--portrait-gap);
+  row-gap: 40px;
+}
+
+.deaconess-team .pastoral-profile {
+  flex: 0 0 calc((100% - var(--portrait-gap) - var(--portrait-gap)) / 3);
+  min-width: 0;
+}
+
+.deaconess-team .pastoral-portrait {
+  aspect-ratio: 1365 / 2048;
+  clip-path: none;
+  overflow: visible;
+}
+
+.deaconess-team .pastoral-portrait img {
+  width: var(--portrait-width,100%);
+  top: var(--portrait-top,0%);
+  height: auto;
 }
 
 /* Events */
@@ -574,7 +660,7 @@ summary:focus-visible {
   line-height: 1.8;
 }
 
-/* Media and YouTube */
+/* Media */
 
 .media-list { max-width: 1150px; margin: auto; }
 
@@ -1009,9 +1095,25 @@ footer {
     clip-path: inset(-35% 0 0 0 round 0 0 16px 16px);
   }
 
+  .presiding-team .pastoral-portrait,
+  .deacon-team .pastoral-portrait,
+  .deaconess-team .pastoral-portrait {
+    clip-path: none;
+  }
+
   .pastoral-profile figcaption {
     font-size: clamp(20px,5.5vw,30px);
     margin-top: 15px;
+  }
+
+  .deaconess-team {
+    --portrait-gap: 20px;
+    column-gap: var(--portrait-gap);
+    row-gap: 30px;
+  }
+
+  .deaconess-team .pastoral-profile {
+    flex-basis: calc((100% - var(--portrait-gap)) / 2);
   }
 
   .youtube-status {
@@ -1080,12 +1182,14 @@ footer {
   <div class="container header-inner">
 
     <a class="logo" href="#home" aria-label="PIWC Victory Montréal home">
-      <img src="top-logo1.png" class="logo-mark"
+      <img src="top-logo1.png"
+        class="logo-mark"
         alt="Church of Pentecost and PIWC Victory Montréal combined logo"
         width="320" height="95">
     </a>
 
-    <button class="menu-button" id="menuButton"
+    <button class="menu-button"
+      id="menuButton"
       aria-label="Open navigation"
       aria-expanded="false"
       aria-controls="menuOverlay">
@@ -1287,10 +1391,8 @@ footer {
             <div class="pastoral-portrait">
               <img src="NVSN7177.webp"
                 alt="Pastor Yaw Osei"
-                width="1365"
-                height="2048"
-                loading="eager"
-                decoding="async">
+                width="1365" height="2048"
+                loading="eager" decoding="async">
             </div>
             <figcaption>Pastor Yaw Osei</figcaption>
           </figure>
@@ -1299,10 +1401,8 @@ footer {
             <div class="pastoral-portrait">
               <img src="NVSN7190.webp"
                 alt="Mrs. Theresa Osei"
-                width="1365"
-                height="2048"
-                loading="eager"
-                decoding="async">
+                width="1365" height="2048"
+                loading="eager" decoding="async">
             </div>
             <figcaption>Mrs. Theresa Osei</figcaption>
           </figure>
@@ -1311,24 +1411,183 @@ footer {
 
       </div>
 
-      <div class="leader reveal">
+      <div class="leader pastoral-leader">
+
         <h3>PRESIDING ELDER</h3>
-        <p>Name and photo coming soon.</p>
+
+        <div class="pastoral-team presiding-team">
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait">
+              <img src="NVSN6513.webp"
+                alt="Elder Lawrence Berko"
+                width="1365" height="2048"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption>Elder Lawrence Berko</figcaption>
+          </figure>
+
+        </div>
+
       </div>
 
-      <div class="leader reveal">
+      <div class="leader pastoral-leader">
+
         <h3>ELDERS</h3>
-        <p>Names and photos coming soon.</p>
+
+        <div class="pastoral-team presiding-team">
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait justice-portrait">
+              <img src="NVSN6540.webp"
+                alt="Elder Justice Opoku"
+                width="1365" height="2048"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption>Elder Justice Opoku</figcaption>
+          </figure>
+
+        </div>
+
       </div>
 
-      <div class="leader reveal">
+      <div class="leader pastoral-leader">
+
         <h3>DEACONS</h3>
-        <p>Names and photos coming soon.</p>
+
+        <div class="pastoral-team deacon-team">
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait solomon-portrait">
+              <img src="NVSN6412-Edit.webp"
+                alt="Solomon Huno"
+                width="1365" height="2048"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption>Solomon Huno</figcaption>
+          </figure>
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait kwame-portrait">
+              <img src="NVSN6585.webp"
+                alt="Kwame Aboagye"
+                width="1365" height="2048"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption>Kwame Aboagye</figcaption>
+          </figure>
+
+        </div>
+
       </div>
 
-      <div class="leader reveal">
+      <div class="leader pastoral-leader">
+
         <h3>DEACONESSES</h3>
-        <p>Names and photos coming soon.</p>
+
+        <div class="pastoral-team deaconess-team">
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait"
+              style="--portrait-width:105%; --portrait-top:-5%;">
+              <img src="NVSN6589.webp"
+                alt="Barbara Aboagye"
+                width="1365" height="2048"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption> Barbara Aboagye</figcaption>
+          </figure>
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait"
+              style="--portrait-width:100%; --portrait-top:0%;">
+              <img src="NVSN6605.webp"
+                alt="Britanny Acheampong"
+                width="1365" height="2048"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption>Britanny Acheampong</figcaption>
+          </figure>
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait"
+              style="--portrait-width:104%; --portrait-top:-4%;">
+              <img src="NVSN7083.webp"
+                alt= "Chelsea Boahen"
+                width="1365" height="2048"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption>Chelsea Boahen</figcaption>
+          </figure>
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait"
+              style="--portrait-width:111%; --portrait-top:-11%;">
+              <img src="NVSN6560.webp"
+                alt="Joelle Defirst"
+                width="1365" height="2048"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption>Joelle Defirst</figcaption>
+          </figure>
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait"
+              style="--portrait-width:105.5%; --portrait-top:-5.5%;">
+              <img src="NVSN6444.webp"
+                alt="Cynthia Duku"
+                width="1365" height="2048"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption>Cynthia Duku</figcaption>
+          </figure>
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait"
+              style="--portrait-width:109.5%; --portrait-top:-9.5%;">
+              <img src="NVSN6452.webp"
+                alt="Edlyn Huno"
+                width="1365" height="2048"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption>Edlyn Huno</figcaption>
+          </figure>
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait"
+              style="--portrait-width:99%; --portrait-top:1%;">
+              <img src="NVSN6468.webp"
+                alt="Francoise Massimassi"
+                width="1365" height="2048"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption>Francoise Massimassi</figcaption>
+          </figure>
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait"
+              style="--portrait-width:102.5%; --portrait-top:-2.5%;">
+              <img src="NVSN6489.webp"
+                alt="Marcelee Nsiah"
+                width="1365" height="2048"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption>Marcelee Nsiah</figcaption>
+          </figure>
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait"
+              style="--portrait-width:112%; --portrait-top:-12%;">
+              <img src="NVSN6440.webp"
+                alt="Rhoda Owusu-Afriyie"
+                width="1365" height="2048"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption>Rhoda Owusu-Afriyie</figcaption>
+          </figure>
+
+        </div>
+
       </div>
 
     </div>
@@ -1401,19 +1660,16 @@ footer {
           </p>
 
         </div>
-
       </div>
 
       <div class="media-row reveal">
-
         <h3>PHOTO GALLERY.</h3>
-
         <p>
           Discover special moments from our church
           gatherings and events. Coming soon.
         </p>
-
       </div>
+
     </div>
   </div>
 </section>
@@ -1519,7 +1775,6 @@ footer {
         </p>
 
       </div>
-
     </div>
   </div>
 </section>
@@ -1548,6 +1803,7 @@ footer {
       </div>
 
       <div>
+
         <p class="small-label">SOCIALS</p>
 
         <a href="https://www.facebook.com/101355061618367/"
@@ -1566,7 +1822,6 @@ footer {
         </a>
 
       </div>
-
     </div>
 
     <div class="footer-brand">VICTORY.</div>
@@ -1606,6 +1861,7 @@ function setMenu(open) {
   menuWord.textContent = open ? "CLOSE" : "MENU";
 
   menuButton.setAttribute("aria-expanded",String(open));
+
   menuButton.setAttribute(
     "aria-label",
     open ? "Close navigation" : "Open navigation"
@@ -1655,7 +1911,7 @@ if ("IntersectionObserver" in window && !reduceMotion) {
   reveals.forEach(element => element.classList.add("visible"));
 }
 
-/* Scroll animations */
+/* Scroll Animations */
 
 const hero = document.querySelector(".hero-scroll");
 const story = document.querySelector(".story");
@@ -1673,6 +1929,7 @@ function progressOf(element) {
 }
 
 function animateStory(progress,mobile) {
+
   frames.forEach((frame,index) => {
 
     const center = (index+.5)/frames.length;
@@ -1692,6 +1949,7 @@ function animateStory(progress,mobile) {
     frame.style.transform =
       `translate3d(0,${movement.toFixed(1)}px,0) `+
       `scale(${scale.toFixed(3)})`;
+
   });
 
   const step = Math.min(3,Math.floor(progress*3)+1);
@@ -1725,16 +1983,14 @@ function updateScrollAnimations() {
   const storyRect = story.getBoundingClientRect();
 
   if (storyRect.bottom>=0 && storyRect.top<=window.innerHeight) {
-
     const progress = progressOf(story);
-
     story.style.setProperty("--story-p",progress.toFixed(4));
-
     animateStory(progress,mobile);
   }
 }
 
 function requestUpdate() {
+
   if (ticking) return;
 
   ticking = true;
@@ -1811,7 +2067,6 @@ async function updateYouTube() {
       const iframe = document.createElement("iframe");
 
       iframe.src = "https://www.youtube-nocookie.com/embed/"+data.videoId;
-
       iframe.title = data.title || "PIWC Victory Montréal service";
 
       iframe.allow =
@@ -1834,7 +2089,7 @@ async function updateYouTube() {
 updateYouTube();
 setInterval(updateYouTube,5*60*1000);
 
-/* Copyright and giving */
+/* Copyright and Giving */
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -1870,7 +2125,7 @@ givingEmail.addEventListener("click",async event => {
   }
 });
 
-/* Portrait touch animation */
+/* Portrait Animation */
 
 if (!reduceMotion) {
 
@@ -1899,7 +2154,6 @@ if (!reduceMotion) {
     });
 
   });
-
 }
 
 </script>
