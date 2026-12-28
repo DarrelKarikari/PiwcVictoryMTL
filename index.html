@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -203,10 +202,6 @@ summary:focus-visible {
 .menu-overlay.open {
   opacity: 1;
   visibility: visible;
-  pointer-events: none;
-}
-
-.menu-overlay.open {
   pointer-events: auto;
 }
 
@@ -263,7 +258,6 @@ summary:focus-visible {
   opacity: calc(1 - var(--hero-p,0));
 }
 
-/* DESKTOP HERO SIZE FIX */
 .hero-title {
   font-size: clamp(75px, min(11vw, 17vh), 175px);
   line-height: .78;
@@ -295,6 +289,7 @@ summary:focus-visible {
 }
 
 /* KEEP THE THREE HOMEPAGE LINKS VISIBLE */
+
 .hero-bottom {
   display: flex;
   justify-content: center;
@@ -586,6 +581,147 @@ summary:focus-visible {
 .leader p {
   align-self: center;
   color: var(--muted);
+}
+
+/* ========================================
+   DISTRICT PASTOR AND WIFE
+   TRANSPARENT PORTRAITS
+======================================== */
+
+.leader.pastoral-leader {
+  grid-template-columns: 1fr;
+  gap: 50px;
+  padding: 40px 10px 50px;
+  text-align: center;
+}
+
+.pastoral-team {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(15px, 4vw, 45px);
+  width: min(100%, 750px);
+  margin: 0 auto;
+}
+
+.pastoral-profile {
+  min-width: 0;
+}
+
+/* Remove white backgrounds and round lower edges */
+
+.pastoral-portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: transparent;
+  overflow: visible;
+
+  clip-path: inset(
+    -35% 0 0 0 round 0 0 28px 28px
+  );
+}
+
+/* Larger portraits extending above the frame */
+
+.pastoral-portrait img {
+  position: absolute;
+  display: block;
+  width: 139%;
+  height: auto;
+  max-width: none;
+  top: -24%;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  transition:
+    transform .65s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* Bouncy hover effect */
+
+@media (hover: hover) {
+  .pastoral-profile:hover .pastoral-portrait img {
+    transform: translate(-50%, -10px) scale(1.035);
+  }
+}
+
+/* Bouncy entrance animation */
+
+.pastoral-leader.visible .pastoral-portrait {
+  animation: portraitBounce .9s ease both;
+}
+
+.pastoral-leader.visible
+.pastoral-profile:nth-child(2) .pastoral-portrait {
+  animation-delay: .12s;
+}
+
+@keyframes portraitBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateY(-6px);
+  }
+
+  85% {
+    transform: translateY(2px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pastor and wife names */
+
+.pastoral-profile figcaption {
+  margin-top: 22px;
+  font-family: var(--display);
+  font-size: clamp(25px, 3.5vw, 42px);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+/* ========================================
+   MOBILE PASTORAL SECTION
+======================================== */
+
+@media (max-width: 650px) {
+
+  .leader.pastoral-leader {
+    padding: 32px 0 36px;
+    gap: 35px;
+  }
+
+  .pastoral-team {
+    gap: 12px;
+  }
+
+  .pastoral-portrait {
+    clip-path: inset(
+      -35% 0 0 0 round 0 0 16px 16px
+    );
+  }
+
+  .pastoral-profile figcaption {
+    font-size: clamp(20px, 5.5vw, 30px);
+    margin-top: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pastoral-portrait,
+  .pastoral-portrait img {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* ========================================
@@ -895,7 +1031,6 @@ summary:focus-visible {
    FOOTER
 ======================================== */
 
-/* No separator line on desktop */
 footer {
   background: var(--navy);
   color: var(--white);
@@ -1029,6 +1164,7 @@ footer {
 ======================================== */
 
 @media (max-width:850px) {
+
   .section {
     padding: 95px 0;
   }
@@ -1070,6 +1206,7 @@ footer {
 ======================================== */
 
 @media (max-width:650px) {
+
   html {
     scroll-behavior: auto;
   }
@@ -1183,10 +1320,7 @@ footer {
     font-size: clamp(45px,11vw,75px);
   }
 
-  /* ========================================
-     MOBILE-ONLY FOOTER SEPARATOR
-     Same style and width as VISIT US
-  ======================================== */
+  /* MOBILE-ONLY FOOTER SEPARATOR */
 
   .footer-top {
     grid-template-columns: 1fr;
@@ -1228,6 +1362,7 @@ footer {
 ======================================== */
 
 @media (prefers-reduced-motion:reduce) {
+
   *,
   *::before,
   *::after {
@@ -1289,6 +1424,7 @@ footer {
         alt="Church of Pentecost and PIWC Victory Montréal combined logo"
         width="320"
         height="95">
+
     </a>
 
     <button
@@ -1306,6 +1442,7 @@ footer {
         <span></span>
         <span></span>
       </span>
+
     </button>
 
   </div>
@@ -1322,6 +1459,7 @@ footer {
   inert>
 
   <div class="menu-list">
+
     <a href="#home">HOME</a>
     <a href="#about">ABOUT</a>
     <a href="#ministries">MINISTRIES</a>
@@ -1330,6 +1468,7 @@ footer {
     <a href="#media">MEDIA</a>
     <a href="#giving">GIVING</a>
     <a href="#contact">CONTACT</a>
+
   </div>
 
 </nav>
@@ -1341,6 +1480,7 @@ footer {
 ======================================== -->
 
 <section class="hero-scroll" id="home">
+
   <div class="hero-sticky">
     <div class="container hero-inner">
 
@@ -1356,6 +1496,7 @@ footer {
       </h1>
 
       <div class="hero-bottom">
+
         <a class="bracket-link" href="#contact">
           PLAN YOUR VISIT
         </a>
@@ -1367,6 +1508,7 @@ footer {
         <a class="bracket-link" href="#media">
           WATCH SERMONS
         </a>
+
       </div>
 
       <p class="scroll-indicator">
@@ -1375,6 +1517,7 @@ footer {
 
     </div>
   </div>
+
 </section>
 
 <!-- ========================================
@@ -1382,32 +1525,44 @@ footer {
 ======================================== -->
 
 <section class="story">
+
   <div class="story-sticky">
 
     <div class="story-content">
+
       <div class="story-frame">
+
         <p>01 / OUR FAITH</p>
+
         <h2>
           MORE THAN<br>
           A <span class="outline">CHURCH.</span>
         </h2>
+
       </div>
 
       <div class="story-frame">
+
         <p>02 / OUR COMMUNITY</p>
+
         <h2>
           WE ARE<br>
           <span class="outline">FAMILY.</span>
         </h2>
+
       </div>
 
       <div class="story-frame">
+
         <p>03 / OUR PURPOSE</p>
+
         <h2>
           WALK IN<br>
           <span class="outline">VICTORY.</span>
         </h2>
+
       </div>
+
     </div>
 
     <div class="story-counter" id="storyCounter">
@@ -1419,6 +1574,7 @@ footer {
     </div>
 
   </div>
+
 </section>
 
 <!-- ========================================
@@ -1426,6 +1582,7 @@ footer {
 ======================================== -->
 
 <section class="section intro" id="about">
+
   <div class="container center">
 
     <p class="small-label reveal">
@@ -1446,6 +1603,7 @@ footer {
     </p>
 
   </div>
+
 </section>
 
 <!-- ========================================
@@ -1453,6 +1611,7 @@ footer {
 ======================================== -->
 
 <section class="scripture-section" id="scripture">
+
   <div class="scripture-content">
 
     <p class="small-label">
@@ -1460,6 +1619,7 @@ footer {
     </p>
 
     <h2>
+
       <span class="scripture-line">
         THE FATHER WHO SENT ME
       </span>
@@ -1479,6 +1639,7 @@ footer {
       <span class="scripture-line">
         HONOR HIM.
       </span>
+
     </h2>
 
     <p class="scripture-reference">
@@ -1486,6 +1647,7 @@ footer {
     </p>
 
   </div>
+
 </section>
 
 <!-- ========================================
@@ -1493,9 +1655,11 @@ footer {
 ======================================== -->
 
 <section class="section" id="ministries">
+
   <div class="container">
 
     <div class="section-heading">
+
       <p class="small-label reveal">
         01 / OUR MINISTRIES
       </p>
@@ -1504,11 +1668,13 @@ footer {
         FIND YOUR<br>
         COMMUNITY.
       </h2>
+
     </div>
 
     <div class="ministry-list">
 
       <details class="ministry-item reveal">
+
         <summary>
           <h3>MEN'S MINISTRY</h3>
           <span class="plus">+</span>
@@ -1518,9 +1684,11 @@ footer {
           A place for men to grow in faith,
           develop leadership, and encourage one another.
         </p>
+
       </details>
 
       <details class="ministry-item reveal">
+
         <summary>
           <h3>YOUTH MINISTRY</h3>
           <span class="plus">+</span>
@@ -1530,9 +1698,11 @@ footer {
           Connecting and equipping the next generation
           to grow in faith and discover their purpose.
         </p>
+
       </details>
 
       <details class="ministry-item reveal">
+
         <summary>
           <h3>WOMEN'S MINISTRY</h3>
           <span class="plus">+</span>
@@ -1542,9 +1712,11 @@ footer {
           Building a community of women through
           fellowship, encouragement, and spiritual growth.
         </p>
+
       </details>
 
       <details class="ministry-item reveal">
+
         <summary>
           <h3>CHILDREN'S MINISTRY</h3>
           <span class="plus">+</span>
@@ -1554,10 +1726,13 @@ footer {
           Providing a welcoming environment where
           children can learn and grow in their faith.
         </p>
+
       </details>
 
     </div>
+
   </div>
+
 </section>
 
 <!-- ========================================
@@ -1565,9 +1740,11 @@ footer {
 ======================================== -->
 
 <section class="section leadership" id="leadership">
+
   <div class="container">
 
     <div class="section-heading">
+
       <p class="small-label reveal">
         02 / LEADERSHIP
       </p>
@@ -1576,36 +1753,109 @@ footer {
         CALLED<br>
         TO SERVE.
       </h2>
+
     </div>
 
     <div class="leaders">
-      <div class="leader reveal">
-        <h3>DISTRICT PASTOR</h3>
-        <p>Name and photo coming soon.</p>
+
+      <!-- ==================================
+           DISTRICT PASTOR AND WIFE
+      =================================== -->
+
+      <div class="leader pastoral-leader reveal">
+
+        <h3>DISTRICT PASTOR AND WIFE</h3>
+
+        <div class="pastoral-team">
+
+          <!-- PASTOR YAW OSEI -->
+
+          <figure class="pastoral-profile">
+
+            <div class="pastoral-portrait">
+
+              <img
+                src="NVSN7177.png"
+                alt="Pastor Yaw Osei"
+                width="1365"
+                height="2048"
+                loading="lazy"
+                decoding="async">
+
+            </div>
+
+            <figcaption>
+              Pastor Yaw Osei
+            </figcaption>
+
+          </figure>
+
+          <!-- MRS. THERESA OSEI -->
+
+          <figure class="pastoral-profile">
+
+            <div class="pastoral-portrait">
+
+              <img
+                src="NVSN7190.png"
+                alt="Mrs. Theresa Osei"
+                width="1365"
+                height="2048"
+                loading="lazy"
+                decoding="async">
+
+            </div>
+
+            <figcaption>
+              Mrs. Theresa Osei
+            </figcaption>
+
+          </figure>
+
+        </div>
+
       </div>
 
+      <!-- PRESIDING ELDER -->
+
       <div class="leader reveal">
+
         <h3>PRESIDING ELDER</h3>
         <p>Name and photo coming soon.</p>
+
       </div>
 
+      <!-- ELDERS -->
+
       <div class="leader reveal">
+
         <h3>ELDERS</h3>
         <p>Names and photos coming soon.</p>
+
       </div>
 
+      <!-- DEACONS -->
+
       <div class="leader reveal">
+
         <h3>DEACONS</h3>
         <p>Names and photos coming soon.</p>
+
       </div>
 
+      <!-- DEACONESSES -->
+
       <div class="leader reveal">
+
         <h3>DEACONESSES</h3>
         <p>Names and photos coming soon.</p>
+
       </div>
+
     </div>
 
   </div>
+
 </section>
 
 <!-- ========================================
@@ -1613,6 +1863,7 @@ footer {
 ======================================== -->
 
 <section class="section events" id="events">
+
   <div class="container">
 
     <p class="small-label reveal">
@@ -1625,6 +1876,7 @@ footer {
     </h2>
 
     <div class="event-info reveal">
+
       <h3>UPCOMING EVENTS.</h3>
 
       <p>
@@ -1632,9 +1884,11 @@ footer {
         Upcoming events and church announcements
         will be published here.
       </p>
+
     </div>
 
   </div>
+
 </section>
 
 <!-- ========================================
@@ -1642,9 +1896,11 @@ footer {
 ======================================== -->
 
 <section class="section" id="media">
+
   <div class="container">
 
     <div class="section-heading">
+
       <p class="small-label reveal">
         04 / CHURCH MEDIA
       </p>
@@ -1653,26 +1909,33 @@ footer {
         THE WORD.<br>
         OUR MOMENTS.
       </h2>
+
     </div>
 
     <div class="media-list">
 
       <!-- WATCH SERMONS -->
+
       <div class="media-row media-sermons reveal">
 
         <div class="media-sermons-heading">
+
           <h3>
             WATCH<br>
             SERMONS.
           </h3>
 
           <div class="youtube-status">
+
             <strong
               id="youtubeState"
               role="status"
               aria-live="polite">
+
               CHECKING FOR THE LATEST SERMON…
+
             </strong>
+
           </div>
 
           <a
@@ -1680,11 +1943,15 @@ footer {
             href="https://www.youtube.com/@piwcvictorymtl"
             target="_blank"
             rel="noopener noreferrer">
+
             VISIT OUR YOUTUBE CHANNEL ↗
+
           </a>
+
         </div>
 
         <!-- AUTOMATIC VIDEO PLAYER -->
+
         <div class="media-sermons-player">
 
           <div
@@ -1701,8 +1968,10 @@ footer {
           <p
             class="youtube-caption"
             id="youtubeCaption">
+
             New videos appear automatically
             when published on YouTube.
+
           </p>
 
         </div>
@@ -1710,17 +1979,22 @@ footer {
       </div>
 
       <!-- PHOTO GALLERY -->
+
       <div class="media-row reveal">
+
         <h3>PHOTO GALLERY.</h3>
 
         <p>
           Discover special moments from our church
           gatherings and events. Coming soon.
         </p>
+
       </div>
 
     </div>
+
   </div>
+
 </section>
 
 <!-- ========================================
@@ -1728,6 +2002,7 @@ footer {
 ======================================== -->
 
 <section class="section giving" id="giving">
+
   <div class="container">
 
     <p class="small-label reveal">
@@ -1757,22 +2032,28 @@ footer {
       </p>
 
       <p class="etransfer-email">
+
         <a
           href="mailto:montrealpiwc@gmail.com"
           id="givingEmail"
           title="Click to copy email"
           aria-label="Copy e-Transfer email address">
+
           montrealpiwc@gmail.com
+
         </a>
 
         <span
           id="givingCopyStatus"
           role="status"
           aria-live="polite"></span>
+
       </p>
 
     </div>
+
   </div>
+
 </section>
 
 <!-- ========================================
@@ -1780,6 +2061,7 @@ footer {
 ======================================== -->
 
 <section class="section contact" id="contact">
+
   <div class="container">
 
     <p class="small-label reveal">
@@ -1794,7 +2076,9 @@ footer {
     <div class="contact-grid">
 
       <!-- VISIT US -->
+
       <div class="reveal">
+
         <h3>VISIT US.</h3>
 
         <p>
@@ -1804,18 +2088,25 @@ footer {
         </p>
 
         <p>
+
           <a
             class="contact-link"
             href="https://www.google.com/maps/search/?api=1&amp;query=8586+10e+Avenue+Montreal+QC+H1Z+3B6"
             target="_blank"
             rel="noopener noreferrer">
+
             GET DIRECTIONS
+
           </a>
+
         </p>
+
       </div>
 
       <!-- JOIN US -->
+
       <div class="reveal">
+
         <h3>JOIN US.</h3>
 
         <p>
@@ -1828,13 +2119,17 @@ footer {
           <strong>Friday Prayer Meeting</strong><br>
           7:30 PM – 9:00 PM
         </p>
+
       </div>
 
       <!-- CONNECT -->
+
       <div class="reveal">
+
         <h3>CONNECT.</h3>
 
         <p>
+
           <a href="mailto:piwc.copmontreal@gmail.com">
             piwc.copmontreal@gmail.com
           </a>
@@ -1846,11 +2141,15 @@ footer {
           <a href="tel:+15142789716">
             (514) 278-9716
           </a>
+
         </p>
+
       </div>
 
     </div>
+
   </div>
+
 </section>
 
 </main>
@@ -1860,11 +2159,13 @@ footer {
 ======================================== -->
 
 <footer>
+
   <div class="container">
 
     <div class="footer-top">
 
       <div>
+
         <p class="small-label">
           QUICK LINKS
         </p>
@@ -1873,9 +2174,11 @@ footer {
         <a href="#ministries">Ministries</a>
         <a href="#leadership">Leadership</a>
         <a href="#giving">Give</a>
+
       </div>
 
       <div>
+
         <p class="small-label">
           CONNECT
         </p>
@@ -1884,9 +2187,11 @@ footer {
         <a href="#events">Events</a>
         <a href="#media">Media</a>
         <a href="#contact">Contact</a>
+
       </div>
 
       <div>
+
         <p class="small-label">
           SOCIALS
         </p>
@@ -1895,22 +2200,29 @@ footer {
           href="https://www.facebook.com/101355061618367/"
           target="_blank"
           rel="noopener noreferrer">
+
           Facebook
+
         </a>
 
         <a
           href="https://www.youtube.com/@piwcvictorymtl"
           target="_blank"
           rel="noopener noreferrer">
+
           YouTube
+
         </a>
 
         <a
           href="https://www.instagram.com/piwcvictorymtl/"
           target="_blank"
           rel="noopener noreferrer">
+
           Instagram
+
         </a>
+
       </div>
 
     </div>
@@ -1946,6 +2258,7 @@ footer {
     </div>
 
   </div>
+
 </footer>
 
 <script>
@@ -1964,7 +2277,9 @@ const menuWord =
   document.getElementById("menuWord");
 
 function setMenu(open) {
+
   menuOverlay.classList.toggle("open",open);
+
   document.body.classList.toggle("menu-open",open);
 
   menuWord.textContent = open ? "CLOSE" : "MENU";
@@ -1987,17 +2302,23 @@ function setMenu(open) {
 }
 
 menuButton.addEventListener("click",() => {
+
   setMenu(!menuOverlay.classList.contains("open"));
+
 });
 
 menuOverlay.querySelectorAll("a").forEach(link => {
+
   link.addEventListener("click",() => setMenu(false));
+
 });
 
 document.addEventListener("keydown",event => {
+
   if (event.key === "Escape") {
     setMenu(false);
   }
+
 });
 
 /* ========================================
@@ -2012,23 +2333,31 @@ const reveals =
   document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window && !reduceMotion) {
+
   const observer = new IntersectionObserver(entries => {
+
     entries.forEach(entry => {
+
       entry.target.classList.toggle(
         "visible",
         entry.isIntersecting
       );
+
     });
+
   },{
     threshold:.08,
     rootMargin:"0px 0px -25px 0px"
   });
 
   reveals.forEach(element => observer.observe(element));
+
 } else {
+
   reveals.forEach(element => {
     element.classList.add("visible");
   });
+
 }
 
 /* ========================================
@@ -2049,10 +2378,13 @@ const storyCounter =
   document.getElementById("storyCounter");
 
 function clamp(value,min=0,max=1) {
+
   return Math.max(min,Math.min(max,value));
+
 }
 
 function progressOf(element) {
+
   const rect = element.getBoundingClientRect();
 
   const distance = Math.max(
@@ -2061,11 +2393,15 @@ function progressOf(element) {
   );
 
   return clamp(-rect.top / distance);
+
 }
 
 function animateStory(progress,mobile) {
+
   frames.forEach((frame,index) => {
+
     const center = (index+.5)/frames.length;
+
     const distance = Math.abs(progress-center);
 
     const opacity = clamp(
@@ -2085,6 +2421,7 @@ function animateStory(progress,mobile) {
     frame.style.transform =
       `translate3d(0,${movement.toFixed(1)}px,0) `+
       `scale(${scale.toFixed(3)})`;
+
   });
 
   const step = Math.min(
@@ -2094,6 +2431,7 @@ function animateStory(progress,mobile) {
 
   storyCounter.textContent =
     `${String(step).padStart(2,"0")} / 03`;
+
 }
 
 /* ========================================
@@ -2103,16 +2441,23 @@ function animateStory(progress,mobile) {
 let ticking = false;
 
 function updateScrollAnimations() {
+
   if (reduceMotion) {
+
     hero.style.setProperty("--hero-p",0);
+
     story.style.setProperty("--story-p",0);
 
     frames.forEach((frame,index) => {
+
       frame.style.opacity = index===0 ? 1 : 0;
+
       frame.style.transform = "none";
+
     });
 
     return;
+
   }
 
   const mobile = window.innerWidth<=650;
@@ -2123,10 +2468,12 @@ function updateScrollAnimations() {
     heroRect.bottom>=0 &&
     heroRect.top<=window.innerHeight
   ) {
+
     hero.style.setProperty(
       "--hero-p",
       progressOf(hero).toFixed(4)
     );
+
   }
 
   const storyRect = story.getBoundingClientRect();
@@ -2135,6 +2482,7 @@ function updateScrollAnimations() {
     storyRect.bottom>=0 &&
     storyRect.top<=window.innerHeight
   ) {
+
     const progress = progressOf(story);
 
     story.style.setProperty(
@@ -2143,18 +2491,25 @@ function updateScrollAnimations() {
     );
 
     animateStory(progress,mobile);
+
   }
+
 }
 
 function requestUpdate() {
+
   if (ticking) return;
 
   ticking = true;
 
   requestAnimationFrame(() => {
+
     updateScrollAnimations();
+
     ticking = false;
+
   });
+
 }
 
 window.addEventListener(
@@ -2183,6 +2538,7 @@ const youtubeCaption =
 let currentYoutubeId = "";
 
 function showYouTubeFallback() {
+
   if (currentYoutubeId) return;
 
   youtubeState.textContent = "WATCH OUR SERMONS";
@@ -2191,29 +2547,42 @@ function showYouTubeFallback() {
     "Visit our channel for the latest messages and live services.";
 
   youtubeVideo.innerHTML = `
+
     <div class="youtube-placeholder">
+
       <p>Watch our sermons and live services on YouTube.</p>
 
       <p style="margin-top:16px;">
+
         <a
           href="https://www.youtube.com/@piwcvictorymtl"
           target="_blank"
           rel="noopener noreferrer">
+
           OPEN PIWC VICTORY MONTRÉAL ON YOUTUBE
+
         </a>
+
       </p>
+
     </div>
+
   `;
+
 }
 
 async function updateYouTube() {
+
   try {
+
     const response = await fetch("/api/youtube", {
       cache: "no-store"
     });
 
     if (!response.ok) {
+
       throw new Error("YouTube service unavailable");
+
     }
 
     const data = await response.json();
@@ -2222,7 +2591,9 @@ async function updateYouTube() {
       !data.videoId ||
       !/^[a-zA-Z0-9_-]{11}$/.test(data.videoId)
     ) {
+
       throw new Error("Invalid YouTube video");
+
     }
 
     youtubeState.textContent =
@@ -2237,7 +2608,9 @@ async function updateYouTube() {
       data.title || "Watch our latest church service.";
 
     // Avoid interrupting viewers if the video has not changed.
+
     if (currentYoutubeId !== data.videoId) {
+
       const iframe = document.createElement("iframe");
 
       iframe.src =
@@ -2252,20 +2625,27 @@ async function updateYouTube() {
         "encrypted-media; gyroscope; picture-in-picture; web-share";
 
       iframe.allowFullscreen = true;
+
       iframe.loading = "lazy";
 
       youtubeVideo.replaceChildren(iframe);
+
       currentYoutubeId = data.videoId;
+
     }
 
   } catch (error) {
+
     showYouTubeFallback();
+
   }
+
 }
 
 updateYouTube();
 
 // Recheck every five minutes while the page is open.
+
 setInterval(updateYouTube, 5 * 60 * 1000);
 
 /* ========================================
@@ -2279,35 +2659,47 @@ document.getElementById("year").textContent =
    CLICK E-TRANSFER EMAIL TO COPY
 ======================================== */
 
-const givingEmail = document.getElementById("givingEmail");
+const givingEmail =
+  document.getElementById("givingEmail");
+
 const givingCopyStatus =
   document.getElementById("givingCopyStatus");
 
 givingEmail.addEventListener("click", async (event) => {
+
   event.preventDefault();
 
   const email = givingEmail.textContent.trim();
 
   try {
+
     await navigator.clipboard.writeText(email);
 
     givingCopyStatus.textContent = "✓ Email copied!";
 
     window.setTimeout(() => {
+
       givingCopyStatus.textContent = "";
+
     }, 2200);
 
   } catch (error) {
+
     givingCopyStatus.textContent =
       "Select the email to copy it.";
 
     const range = document.createRange();
+
     range.selectNodeContents(givingEmail);
 
     const selection = window.getSelection();
+
     selection.removeAllRanges();
+
     selection.addRange(range);
+
   }
+
 });
 
 </script>
