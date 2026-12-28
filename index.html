@@ -29,8 +29,16 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
+
 html { scroll-behavior: smooth; }
-body { font-family: var(--body); color: var(--navy); background: var(--paper); overflow-x: hidden; }
+
+body {
+  font-family: var(--body);
+  color: var(--navy);
+  background: var(--paper);
+  overflow-x: hidden;
+}
+
 body.menu-open { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
@@ -66,7 +74,7 @@ summary:focus-visible {
   outline-offset: 4px;
 }
 
-/* Header */
+/* Header and navigation */
 
 .header {
   position: fixed;
@@ -166,7 +174,11 @@ summary:focus-visible {
   pointer-events: auto;
 }
 
-.menu-list { display: flex; flex-direction: column; text-align: center; }
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
 
 .menu-list a {
   font-family: var(--display);
@@ -180,7 +192,10 @@ summary:focus-visible {
 
 /* Hero */
 
-.hero-scroll { height: 175svh; position: relative; }
+.hero-scroll {
+  height: 175svh;
+  position: relative;
+}
 
 .hero-sticky {
   position: sticky;
@@ -206,14 +221,17 @@ summary:focus-visible {
 }
 
 .hero-title {
-  font-size: clamp(75px,min(11vw,17vh),175px);
+  font-size: clamp(75px, min(11vw,17vh),175px);
   line-height: .78;
   letter-spacing: -.025em;
   color: var(--navy);
   margin-bottom: 50px;
 }
 
-.hero-line { display: block; white-space: nowrap; }
+.hero-line {
+  display: block;
+  white-space: nowrap;
+}
 
 .hero-line:nth-child(1) {
   transform: translateX(calc(var(--hero-p,0) * -14vw));
@@ -289,7 +307,11 @@ summary:focus-visible {
   overflow: hidden;
 }
 
-.story-content { width: 94%; height: 70%; position: relative; }
+.story-content {
+  width: 94%;
+  height: 70%;
+  position: relative;
+}
 
 .story-frame {
   position: absolute;
@@ -316,7 +338,10 @@ summary:focus-visible {
   margin-bottom: 30px;
 }
 
-.outline { color: transparent; -webkit-text-stroke: 1.5px var(--gold); }
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--gold);
+}
 
 .story-counter {
   position: absolute;
@@ -343,7 +368,11 @@ summary:focus-visible {
 
 /* About and scripture */
 
-.intro { min-height: 100svh; display: grid; place-items: center; }
+.intro {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+}
 
 .intro h2 {
   font-size: clamp(70px,12vw,190px);
@@ -375,7 +404,9 @@ summary:focus-visible {
 }
 
 .scripture-content .small-label,
-.scripture-reference { color: var(--gold); }
+.scripture-reference {
+  color: var(--gold);
+}
 
 .scripture-content h2 {
   font-size: clamp(38px,6.5vw,100px);
@@ -391,7 +422,11 @@ summary:focus-visible {
   letter-spacing: .15em;
 }
 
-.section-heading { text-align: center; margin-bottom: 80px; }
+.section-heading {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
 .section-heading h2 { margin-top: 20px; }
 
 /* Ministries */
@@ -413,7 +448,12 @@ summary:focus-visible {
 .ministry-item summary::-webkit-details-marker { display: none; }
 .ministry-item summary:hover { background: rgba(22,40,68,.04); }
 .ministry-item h3 { font-size: clamp(38px,6.8vw,100px); }
-.plus { font-size: 35px; transition: transform .25s; }
+
+.plus {
+  font-size: 35px;
+  transition: transform .25s;
+}
+
 .ministry-item[open] .plus { transform: rotate(45deg); }
 
 .ministry-description {
@@ -462,8 +502,8 @@ summary:focus-visible {
   position: relative;
   aspect-ratio: 4 / 5;
   background: transparent;
-  overflow: hidden;
-  border-radius: 0 0 28px 28px;
+  overflow: visible;
+  clip-path: inset(-35% 0 0 0 round 0 0 28px 28px);
 }
 
 .pastoral-portrait img {
@@ -472,7 +512,7 @@ summary:focus-visible {
   width: 139%;
   height: auto;
   max-width: none;
-  top: -10%;
+  top: -24%;
   left: 50%;
   transform: translateX(-50%);
   transition: transform .65s cubic-bezier(.34,1.56,.64,1);
@@ -506,7 +546,12 @@ summary:focus-visible {
 
 /* Events */
 
-.events { background: var(--navy); color: var(--white); text-align: center; }
+.events {
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+}
+
 .events .small-label { color: var(--gold); }
 .events h2 { margin: 25px 0 60px; }
 
@@ -523,9 +568,13 @@ summary:focus-visible {
   margin-bottom: 22px;
 }
 
-.event-info p { color: #D8DCE3; font-size: 17px; line-height: 1.8; }
+.event-info p {
+  color: #D8DCE3;
+  font-size: 17px;
+  line-height: 1.8;
+}
 
-/* Media */
+/* Media and YouTube */
 
 .media-list { max-width: 1150px; margin: auto; }
 
@@ -661,7 +710,12 @@ summary:focus-visible {
 
 .giving { text-align: center; }
 .giving h2 { margin: 30px 0; }
-.giving p { max-width: 650px; margin: auto; line-height: 1.9; }
+
+.giving p {
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.9;
+}
 
 .giving-details {
   max-width: 800px;
@@ -700,7 +754,12 @@ summary:focus-visible {
 
 /* Contact */
 
-.contact { background: var(--navy); color: var(--white); text-align: center; }
+.contact {
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+}
+
 .contact .small-label { color: var(--gold); }
 .contact h2 { margin: 30px 0 70px; }
 
@@ -747,7 +806,11 @@ summary:focus-visible {
 
 /* Footer */
 
-footer { background: var(--navy); color: var(--white); padding: 55px 0; }
+footer {
+  background: var(--navy);
+  color: var(--white);
+  padding: 55px 0;
+}
 
 .footer-top {
   display: grid;
@@ -881,7 +944,11 @@ footer { background: var(--navy); color: var(--white); padding: 55px 0; }
     -webkit-backdrop-filter: none;
   }
 
-  .logo-mark { width: min(220px,61vw); height: 78px; }
+  .logo-mark {
+    width: min(220px,61vw);
+    height: 78px;
+  }
+
   .menu-word { display: none; }
   .hero-scroll { height: 125svh; }
 
@@ -922,7 +989,9 @@ footer { background: var(--navy); color: var(--white); padding: 55px 0; }
   .story-frame h2 { font-size: clamp(54px,12vw,95px); }
 
   .display,
-  .intro h2 { font-size: clamp(58px,14vw,95px); }
+  .intro h2 {
+    font-size: clamp(58px,14vw,95px);
+  }
 
   .scripture-section { padding: 100px 15px; }
   .scripture-content h2 { font-size: clamp(32px,8vw,55px); }
@@ -935,7 +1004,10 @@ footer { background: var(--navy); color: var(--white); padding: 55px 0; }
   }
 
   .pastoral-team { gap: 12px; }
-  .pastoral-portrait { border-radius: 0 0 16px 16px; }
+
+  .pastoral-portrait {
+    clip-path: inset(-35% 0 0 0 round 0 0 16px 16px);
+  }
 
   .pastoral-profile figcaption {
     font-size: clamp(20px,5.5vw,30px);
@@ -948,7 +1020,10 @@ footer { background: var(--navy); color: var(--white); padding: 55px 0; }
   }
 
   .media-sermons { gap: 25px; }
-  .media-sermons-heading h3 { font-size: clamp(45px,11vw,75px); }
+
+  .media-sermons-heading h3 {
+    font-size: clamp(45px,11vw,75px);
+  }
 
   .footer-top {
     grid-template-columns: 1fr;
@@ -966,8 +1041,16 @@ footer { background: var(--navy); color: var(--white); padding: 55px 0; }
     min-height: auto;
   }
 
-  .footer-logo { padding: 0; background: transparent; border: none; }
-  .footer-logo img { width: 240px; height: 145px; }
+  .footer-logo {
+    padding: 0;
+    background: transparent;
+    border: none;
+  }
+
+  .footer-logo img {
+    width: 240px;
+    height: 145px;
+  }
 
   .reveal {
     transform: translateY(20px);
@@ -1008,6 +1091,7 @@ footer { background: var(--navy); color: var(--white); padding: 55px 0; }
       aria-controls="menuOverlay">
 
       <span class="menu-word" id="menuWord">MENU</span>
+
       <span class="hamburger" aria-hidden="true">
         <span></span>
         <span></span>
@@ -1201,26 +1285,24 @@ footer { background: var(--navy); color: var(--white); padding: 55px 0; }
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img
-                src="NVSN7177.webp"
+              <img src="NVSN7177.webp"
                 alt="Pastor Yaw Osei"
                 width="1365"
                 height="2048"
                 loading="eager"
-                decoding="auto">
+                decoding="async">
             </div>
             <figcaption>Pastor Yaw Osei</figcaption>
           </figure>
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img
-                src="NVSN7190.webp"
+              <img src="NVSN7190.webp"
                 alt="Mrs. Theresa Osei"
                 width="1365"
                 height="2048"
                 loading="eager"
-                decoding="auto">
+                decoding="async">
             </div>
             <figcaption>Mrs. Theresa Osei</figcaption>
           </figure>
@@ -1257,6 +1339,7 @@ footer { background: var(--navy); color: var(--white); padding: 55px 0; }
   <div class="container">
 
     <p class="small-label reveal">03 / WHAT'S HAPPENING</p>
+
     <h2 class="display reveal">DON'T MISS<br>A MOMENT.</h2>
 
     <div class="event-info reveal">
@@ -1322,13 +1405,15 @@ footer { background: var(--navy); color: var(--white); padding: 55px 0; }
       </div>
 
       <div class="media-row reveal">
+
         <h3>PHOTO GALLERY.</h3>
+
         <p>
           Discover special moments from our church
           gatherings and events. Coming soon.
         </p>
-      </div>
 
+      </div>
     </div>
   </div>
 </section>
@@ -1337,6 +1422,7 @@ footer { background: var(--navy); color: var(--white); padding: 55px 0; }
   <div class="container">
 
     <p class="small-label reveal">05 / GIVING</p>
+
     <h2 class="display reveal">GIVE WITH<br>PURPOSE.</h2>
 
     <p class="reveal">
@@ -1374,6 +1460,7 @@ footer { background: var(--navy); color: var(--white); padding: 55px 0; }
   <div class="container">
 
     <p class="small-label reveal">06 / VISIT OUR CHURCH</p>
+
     <h2 class="display reveal">COME AS<br>YOU ARE.</h2>
 
     <div class="contact-grid">
@@ -1515,9 +1602,14 @@ const menuWord = document.getElementById("menuWord");
 function setMenu(open) {
   menuOverlay.classList.toggle("open",open);
   document.body.classList.toggle("menu-open",open);
+
   menuWord.textContent = open ? "CLOSE" : "MENU";
+
   menuButton.setAttribute("aria-expanded",String(open));
-  menuButton.setAttribute("aria-label",open ? "Close navigation" : "Open navigation");
+  menuButton.setAttribute(
+    "aria-label",
+    open ? "Close navigation" : "Open navigation"
+  );
 
   if (open) {
     menuOverlay.removeAttribute("inert");
@@ -1581,7 +1673,6 @@ function progressOf(element) {
 }
 
 function animateStory(progress,mobile) {
-
   frames.forEach((frame,index) => {
 
     const center = (index+.5)/frames.length;
@@ -1612,6 +1703,7 @@ let ticking = false;
 function updateScrollAnimations() {
 
   if (reduceMotion) {
+
     hero.style.setProperty("--hero-p",0);
     story.style.setProperty("--story-p",0);
 
@@ -1633,14 +1725,18 @@ function updateScrollAnimations() {
   const storyRect = story.getBoundingClientRect();
 
   if (storyRect.bottom>=0 && storyRect.top<=window.innerHeight) {
+
     const progress = progressOf(story);
+
     story.style.setProperty("--story-p",progress.toFixed(4));
+
     animateStory(progress,mobile);
   }
 }
 
 function requestUpdate() {
   if (ticking) return;
+
   ticking = true;
 
   requestAnimationFrame(() => {
@@ -1715,6 +1811,7 @@ async function updateYouTube() {
       const iframe = document.createElement("iframe");
 
       iframe.src = "https://www.youtube-nocookie.com/embed/"+data.videoId;
+
       iframe.title = data.title || "PIWC Victory Montréal service";
 
       iframe.allow =
@@ -1725,6 +1822,7 @@ async function updateYouTube() {
       iframe.loading = "lazy";
 
       youtubeVideo.replaceChildren(iframe);
+
       currentYoutubeId = data.videoId;
     }
 
