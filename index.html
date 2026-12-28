@@ -7,14 +7,15 @@
 <meta name="description" content="PIWC Victory Montréal — Fuel the fire and walk in victory.">
 <title>PIWC Victory Montréal</title>
 
+<link rel="preload" as="image" href="NVSN7177.webp">
+<link rel="preload" as="image" href="NVSN7190.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-/* ========================================
-   GLOBAL
-======================================== */
+
+/* Global */
 
 :root {
   --paper: #FBFAF7;
@@ -27,15 +28,9 @@
   --body: "DM Sans", Arial, sans-serif;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   font-family: var(--body);
@@ -44,19 +39,9 @@ body {
   overflow-x: hidden;
 }
 
-body.menu-open {
-  overflow: hidden;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
+body.menu-open { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
 
 h1, h2, h3 {
   font-family: var(--display);
@@ -65,15 +50,9 @@ h1, h2, h3 {
   line-height: .88;
 }
 
-.container {
-  width: min(1450px,92%);
-  margin: auto;
-}
-
-.section {
-  padding: 125px 0;
-  scroll-margin-top: 95px;
-}
+.container { width: min(1450px,92%); margin: auto; }
+.section { padding: 125px 0; scroll-margin-top: 95px; }
+.center { text-align: center; }
 
 .small-label {
   font-size: 11px;
@@ -88,10 +67,6 @@ h1, h2, h3 {
   letter-spacing: -.025em;
 }
 
-.center {
-  text-align: center;
-}
-
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
@@ -99,9 +74,7 @@ summary:focus-visible {
   outline-offset: 4px;
 }
 
-/* ========================================
-   HEADER
-======================================== */
+/* Header and navigation */
 
 .header {
   position: fixed;
@@ -180,10 +153,6 @@ summary:focus-visible {
   transform: translateY(-4px) rotate(-45deg);
 }
 
-/* ========================================
-   NAVIGATION
-======================================== */
-
 .menu-overlay {
   position: fixed;
   inset: 0;
@@ -219,13 +188,9 @@ summary:focus-visible {
   line-height: .94;
 }
 
-.menu-list a:hover {
-  color: var(--gold);
-}
+.menu-list a:hover { color: var(--gold); }
 
-/* ========================================
-   HERO
-======================================== */
+/* Hero */
 
 .hero-scroll {
   height: 175svh;
@@ -244,10 +209,7 @@ summary:focus-visible {
   overflow: hidden;
 }
 
-.hero-inner {
-  width: 100%;
-  text-align: center;
-}
+.hero-inner { width: 100%; text-align: center; }
 
 .hero-kicker {
   font-size: 12px;
@@ -259,7 +221,7 @@ summary:focus-visible {
 }
 
 .hero-title {
-  font-size: clamp(75px, min(11vw, 17vh), 175px);
+  font-size: clamp(75px, min(11vw,17vh),175px);
   line-height: .78;
   letter-spacing: -.025em;
   color: var(--navy);
@@ -288,8 +250,6 @@ summary:focus-visible {
   transform: translateX(calc(var(--hero-p,0) * 13vw));
 }
 
-/* KEEP THE THREE HOMEPAGE LINKS VISIBLE */
-
 .hero-bottom {
   display: flex;
   justify-content: center;
@@ -309,13 +269,8 @@ summary:focus-visible {
   transition: transform .25s,color .25s;
 }
 
-.bracket-link::before {
-  content: "(";
-}
-
-.bracket-link::after {
-  content: ")";
-}
+.bracket-link::before { content: "("; }
+.bracket-link::after { content: ")"; }
 
 .bracket-link::before,
 .bracket-link::after {
@@ -336,14 +291,9 @@ summary:focus-visible {
   opacity: calc(1 - var(--hero-p,0));
 }
 
-/* ========================================
-   THREE-PART STORY
-======================================== */
+/* Story */
 
-.story {
-  height: 360svh;
-  position: relative;
-}
+.story { height: 360svh; position: relative; }
 
 .story-sticky {
   position: sticky;
@@ -416,9 +366,7 @@ summary:focus-visible {
   background: var(--gold);
 }
 
-/* ========================================
-   ABOUT
-======================================== */
+/* About and scripture */
 
 .intro {
   min-height: 100svh;
@@ -438,10 +386,6 @@ summary:focus-visible {
   font-size: clamp(17px,2vw,22px);
   line-height: 1.75;
 }
-
-/* ========================================
-   THEME SCRIPTURE
-======================================== */
 
 .scripture-section {
   min-height: 100svh;
@@ -470,9 +414,7 @@ summary:focus-visible {
   margin: 40px 0;
 }
 
-.scripture-line {
-  display: block;
-}
+.scripture-line { display: block; }
 
 .scripture-reference {
   font-size: 12px;
@@ -480,35 +422,18 @@ summary:focus-visible {
   letter-spacing: .15em;
 }
 
-/* ========================================
-   SECTION HEADINGS
-======================================== */
-
 .section-heading {
   text-align: center;
   margin-bottom: 80px;
 }
 
-.section-heading h2 {
-  margin-top: 20px;
-}
+.section-heading h2 { margin-top: 20px; }
 
-/* ========================================
-   MINISTRIES
-======================================== */
+/* Ministries */
 
-.ministry-list {
-  max-width: 1200px;
-  margin: auto;
-}
-
-.ministry-item {
-  border-top: 1px solid var(--line);
-}
-
-.ministry-item:last-child {
-  border-bottom: 1px solid var(--line);
-}
+.ministry-list { max-width: 1200px; margin: auto; }
+.ministry-item { border-top: 1px solid var(--line); }
+.ministry-item:last-child { border-bottom: 1px solid var(--line); }
 
 .ministry-item summary {
   list-style: none;
@@ -520,26 +445,16 @@ summary:focus-visible {
   cursor: pointer;
 }
 
-.ministry-item summary::-webkit-details-marker {
-  display: none;
-}
-
-.ministry-item summary:hover {
-  background: rgba(22,40,68,.04);
-}
-
-.ministry-item h3 {
-  font-size: clamp(38px,6.8vw,100px);
-}
+.ministry-item summary::-webkit-details-marker { display: none; }
+.ministry-item summary:hover { background: rgba(22,40,68,.04); }
+.ministry-item h3 { font-size: clamp(38px,6.8vw,100px); }
 
 .plus {
   font-size: 35px;
   transition: transform .25s;
 }
 
-.ministry-item[open] .plus {
-  transform: rotate(45deg);
-}
+.ministry-item[open] .plus { transform: rotate(45deg); }
 
 .ministry-description {
   max-width: 660px;
@@ -549,18 +464,10 @@ summary:focus-visible {
   color: var(--muted);
 }
 
-/* ========================================
-   LEADERSHIP
-======================================== */
+/* Leadership */
 
-.leadership {
-  background: #F2F1EE;
-}
-
-.leaders {
-  max-width: 1000px;
-  margin: auto;
-}
+.leadership { background: #F2F1EE; }
+.leaders { max-width: 1000px; margin: auto; }
 
 .leader {
   display: grid;
@@ -570,23 +477,9 @@ summary:focus-visible {
   border-top: 1px solid var(--line);
 }
 
-.leader:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.leader h3 {
-  font-size: clamp(35px,5vw,75px);
-}
-
-.leader p {
-  align-self: center;
-  color: var(--muted);
-}
-
-/* ========================================
-   DISTRICT PASTOR AND WIFE
-   TRANSPARENT PORTRAITS
-======================================== */
+.leader:last-child { border-bottom: 1px solid var(--line); }
+.leader h3 { font-size: clamp(35px,5vw,75px); }
+.leader p { align-self: center; color: var(--muted); }
 
 .leader.pastoral-leader {
   grid-template-columns: 1fr;
@@ -597,30 +490,21 @@ summary:focus-visible {
 
 .pastoral-team {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(15px, 4vw, 45px);
-  width: min(100%, 750px);
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: clamp(15px,4vw,45px);
+  width: min(100%,750px);
   margin: 0 auto;
 }
 
-.pastoral-profile {
-  min-width: 0;
-}
-
-/* Remove white backgrounds and round lower edges */
+.pastoral-profile { min-width: 0; }
 
 .pastoral-portrait {
   position: relative;
   aspect-ratio: 4 / 5;
   background: transparent;
   overflow: visible;
-
-  clip-path: inset(
-    -35% 0 0 0 round 0 0 28px 28px
-  );
+  clip-path: inset(-35% 0 0 0 round 0 0 28px 28px);
 }
-
-/* Larger portraits extending above the frame */
 
 .pastoral-portrait img {
   position: absolute;
@@ -630,103 +514,37 @@ summary:focus-visible {
   max-width: none;
   top: -24%;
   left: 50%;
-
   transform: translateX(-50%);
-
-  transition:
-    transform .65s cubic-bezier(.34,1.56,.64,1);
+  transition: transform .65s cubic-bezier(.34,1.56,.64,1);
 }
-
-/* Bouncy hover effect */
 
 @media (hover: hover) {
   .pastoral-profile:hover .pastoral-portrait img {
-    transform: translate(-50%, -10px) scale(1.035);
+    transform: translate(-50%,-10px) scale(1.035);
   }
 }
 
-/* Bouncy entrance animation */
-
-.pastoral-leader.visible .pastoral-portrait {
-  animation: portraitBounce .9s ease both;
+.pastoral-portrait.is-tapped img {
+  animation: portraitTapBounce .6s ease;
 }
 
-.pastoral-leader.visible
-.pastoral-profile:nth-child(2) .pastoral-portrait {
-  animation-delay: .12s;
+@keyframes portraitTapBounce {
+  0%,100% { transform: translateX(-50%); }
+  50% { transform: translate(-50%,-10px) scale(1.035); }
+  75% { transform: translate(-50%,2px); }
 }
-
-@keyframes portraitBounce {
-  0% {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-
-  65% {
-    opacity: 1;
-    transform: translateY(-6px);
-  }
-
-  85% {
-    transform: translateY(2px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Pastor and wife names */
 
 .pastoral-profile figcaption {
   margin-top: 22px;
   font-family: var(--display);
-  font-size: clamp(25px, 3.5vw, 42px);
+  font-size: clamp(25px,3.5vw,42px);
   font-weight: 800;
   line-height: 1;
   text-transform: uppercase;
   color: var(--navy);
 }
 
-/* ========================================
-   MOBILE PASTORAL SECTION
-======================================== */
-
-@media (max-width: 650px) {
-
-  .leader.pastoral-leader {
-    padding: 32px 0 36px;
-    gap: 35px;
-  }
-
-  .pastoral-team {
-    gap: 12px;
-  }
-
-  .pastoral-portrait {
-    clip-path: inset(
-      -35% 0 0 0 round 0 0 16px 16px
-    );
-  }
-
-  .pastoral-profile figcaption {
-    font-size: clamp(20px, 5.5vw, 30px);
-    margin-top: 15px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pastoral-portrait,
-  .pastoral-portrait img {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-/* ========================================
-   EVENTS
-======================================== */
+/* Events */
 
 .events {
   background: var(--navy);
@@ -734,13 +552,8 @@ summary:focus-visible {
   text-align: center;
 }
 
-.events .small-label {
-  color: var(--gold);
-}
-
-.events h2 {
-  margin: 25px 0 60px;
-}
+.events .small-label { color: var(--gold); }
+.events h2 { margin: 25px 0 60px; }
 
 .event-info {
   max-width: 900px;
@@ -761,14 +574,9 @@ summary:focus-visible {
   line-height: 1.8;
 }
 
-/* ========================================
-   MEDIA
-======================================== */
+/* Media and YouTube */
 
-.media-list {
-  max-width: 1150px;
-  margin: auto;
-}
+.media-list { max-width: 1150px; margin: auto; }
 
 .media-row {
   display: grid;
@@ -778,13 +586,8 @@ summary:focus-visible {
   border-top: 1px solid var(--line);
 }
 
-.media-row:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.media-row h3 {
-  font-size: clamp(45px,7vw,110px);
-}
+.media-row:last-child { border-bottom: 1px solid var(--line); }
+.media-row h3 { font-size: clamp(45px,7vw,110px); }
 
 .media-row p {
   max-width: 420px;
@@ -792,10 +595,6 @@ summary:focus-visible {
   color: var(--muted);
   line-height: 1.8;
 }
-
-/* ========================================
-   YOUTUBE PLAYER
-======================================== */
 
 .youtube-status {
   display: flex;
@@ -814,13 +613,8 @@ summary:focus-visible {
   letter-spacing: .07em;
 }
 
-.youtube-status .live-label {
-  color: #BC3039;
-}
-
-.youtube-status .small-label {
-  color: var(--muted);
-}
+.youtube-status .live-label { color: #BC3039; }
+.youtube-status .small-label { color: var(--muted); }
 
 .youtube-video {
   position: relative;
@@ -874,13 +668,7 @@ summary:focus-visible {
   letter-spacing: .08em;
 }
 
-.youtube-channel-link:hover {
-  color: var(--gold);
-}
-
-/* ========================================
-   SIDE-BY-SIDE SERMON PLAYER
-======================================== */
+.youtube-channel-link:hover { color: var(--gold); }
 
 .media-sermons {
   display: grid;
@@ -901,18 +689,9 @@ summary:focus-visible {
   margin-bottom: 30px;
 }
 
-.media-sermons-heading .youtube-status {
-  margin-bottom: 10px;
-}
-
-.media-sermons-heading .youtube-channel-link {
-  margin-top: 12px;
-}
-
-.media-sermons-player {
-  width: 100%;
-  min-width: 0;
-}
+.media-sermons-heading .youtube-status { margin-bottom: 10px; }
+.media-sermons-heading .youtube-channel-link { margin-top: 12px; }
+.media-sermons-player { width: 100%; min-width: 0; }
 
 .media-sermons-player .youtube-video {
   width: 100%;
@@ -927,17 +706,10 @@ summary:focus-visible {
   color: var(--muted);
 }
 
-/* ========================================
-   GIVING
-======================================== */
+/* Giving */
 
-.giving {
-  text-align: center;
-}
-
-.giving h2 {
-  margin: 30px 0;
-}
+.giving { text-align: center; }
+.giving h2 { margin: 30px 0; }
 
 .giving p {
   max-width: 650px;
@@ -953,10 +725,6 @@ summary:focus-visible {
   overflow-wrap: anywhere;
 }
 
-/* ========================================
-   INTERAC E-TRANSFER LOGO
-======================================== */
-
 .interac-logo {
   display: block;
   width: 80px;
@@ -966,9 +734,25 @@ summary:focus-visible {
   margin: 0 auto 25px;
 }
 
-/* ========================================
-   CONTACT
-======================================== */
+.etransfer-email a {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 5px;
+  cursor: copy;
+}
+
+.etransfer-email a:hover { color: var(--gold); }
+
+#givingCopyStatus {
+  display: block;
+  min-height: 1.5em;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Contact */
 
 .contact {
   background: var(--navy);
@@ -976,13 +760,8 @@ summary:focus-visible {
   text-align: center;
 }
 
-.contact .small-label {
-  color: var(--gold);
-}
-
-.contact h2 {
-  margin: 30px 0 70px;
-}
+.contact .small-label { color: var(--gold); }
+.contact h2 { margin: 30px 0 70px; }
 
 .contact-grid {
   display: grid;
@@ -1012,9 +791,7 @@ summary:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.contact-grid a:hover {
-  color: var(--gold);
-}
+.contact-grid a:hover { color: var(--gold); }
 
 .contact-link {
   display: inline-block;
@@ -1027,9 +804,7 @@ summary:focus-visible {
   text-underline-offset: 4px;
 }
 
-/* ========================================
-   FOOTER
-======================================== */
+/* Footer */
 
 footer {
   background: var(--navy);
@@ -1071,9 +846,7 @@ footer {
   margin-bottom: 16px;
 }
 
-.footer-top a:hover {
-  color: var(--gold);
-}
+.footer-top a:hover { color: var(--gold); }
 
 .footer-brand {
   font-family: var(--display);
@@ -1083,10 +856,6 @@ footer {
   text-align: center;
   color: var(--white);
 }
-
-/* ========================================
-   FOOTER BOTTOM
-======================================== */
 
 .footer-bottom {
   display: grid;
@@ -1100,13 +869,7 @@ footer {
   text-align: center;
 }
 
-.footer-bottom > span {
-  justify-self: center;
-}
-
-/* ========================================
-   FOOTER LOGO WITH SUBTLE WHITE GLOW
-======================================== */
+.footer-bottom > span { justify-self: center; }
 
 .footer-logo {
   display: inline-flex;
@@ -1130,11 +893,9 @@ footer {
   background: transparent;
   border: none;
   box-shadow: none;
-
   filter:
     drop-shadow(0 0 1px rgba(255,255,255,.8))
     drop-shadow(0 0 3px rgba(255,255,255,.4));
-
   transition: filter .3s ease;
 }
 
@@ -1144,9 +905,7 @@ footer {
     drop-shadow(0 0 4px rgba(255,255,255,.5));
 }
 
-/* ========================================
-   REVEAL ANIMATIONS
-======================================== */
+/* Reveal */
 
 .reveal {
   opacity: 0;
@@ -1159,57 +918,24 @@ footer {
   transform: translateY(0);
 }
 
-/* ========================================
-   TABLET
-======================================== */
+/* Tablet */
 
 @media (max-width:850px) {
-
-  .section {
-    padding: 95px 0;
-  }
-
-  .hero-title {
-    font-size: clamp(67px,14vw,125px);
-  }
-
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .media-row {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .media-sermons {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .media-sermons-heading h3 {
-    margin-bottom: 20px;
-  }
-
-  .leader {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .scripture-content h2 {
-    font-size: clamp(35px,7vw,66px);
-  }
+  .section { padding: 95px 0; }
+  .hero-title { font-size: clamp(67px,14vw,125px); }
+  .contact-grid { grid-template-columns: 1fr; }
+  .media-row { grid-template-columns: 1fr; gap: 12px; }
+  .media-sermons { grid-template-columns: 1fr; gap: 30px; }
+  .media-sermons-heading h3 { margin-bottom: 20px; }
+  .leader { grid-template-columns: 1fr; gap: 10px; }
+  .scripture-content h2 { font-size: clamp(35px,7vw,66px); }
 }
 
-/* ========================================
-   MOBILE
-======================================== */
+/* Mobile */
 
 @media (max-width:650px) {
 
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
 
   .header {
     height: 82px;
@@ -1223,13 +949,8 @@ footer {
     height: 78px;
   }
 
-  .menu-word {
-    display: none;
-  }
-
-  .hero-scroll {
-    height: 125svh;
-  }
+  .menu-word { display: none; }
+  .hero-scroll { height: 125svh; }
 
   .hero-sticky {
     height: 100svh;
@@ -1242,17 +963,9 @@ footer {
     margin-bottom: 35px;
   }
 
-  .hero-kicker {
-    font-size: 10px;
-  }
-
-  .hero-bottom {
-    gap: 15px 25px;
-  }
-
-  .bracket-link {
-    font-size: 10px;
-  }
+  .hero-kicker { font-size: 10px; }
+  .hero-bottom { gap: 15px 25px; }
+  .bracket-link { font-size: 10px; }
 
   .hero-line:nth-child(1) {
     transform: translateX(calc(var(--hero-p,0) * -3.5vw));
@@ -1270,41 +983,35 @@ footer {
     transform: translateX(calc(var(--hero-p,0) * 3.5vw));
   }
 
-  .story {
-    height: 215svh;
-  }
-
-  .story-sticky {
-    min-height: 0;
-  }
-
-  .story-content {
-    height: 65%;
-  }
-
-  .story-frame h2 {
-    font-size: clamp(54px,12vw,95px);
-  }
+  .story { height: 215svh; }
+  .story-sticky { min-height: 0; }
+  .story-content { height: 65%; }
+  .story-frame h2 { font-size: clamp(54px,12vw,95px); }
 
   .display,
   .intro h2 {
     font-size: clamp(58px,14vw,95px);
   }
 
-  .scripture-section {
-    padding: 100px 15px;
+  .scripture-section { padding: 100px 15px; }
+  .scripture-content h2 { font-size: clamp(32px,8vw,55px); }
+  .ministry-item h3 { font-size: clamp(34px,9vw,65px); }
+  .section-heading { margin-bottom: 50px; }
+
+  .leader.pastoral-leader {
+    padding: 32px 0 36px;
+    gap: 35px;
   }
 
-  .scripture-content h2 {
-    font-size: clamp(32px,8vw,55px);
+  .pastoral-team { gap: 12px; }
+
+  .pastoral-portrait {
+    clip-path: inset(-35% 0 0 0 round 0 0 16px 16px);
   }
 
-  .ministry-item h3 {
-    font-size: clamp(34px,9vw,65px);
-  }
-
-  .section-heading {
-    margin-bottom: 50px;
+  .pastoral-profile figcaption {
+    font-size: clamp(20px,5.5vw,30px);
+    margin-top: 15px;
   }
 
   .youtube-status {
@@ -1312,15 +1019,11 @@ footer {
     flex-direction: column;
   }
 
-  .media-sermons {
-    gap: 25px;
-  }
+  .media-sermons { gap: 25px; }
 
   .media-sermons-heading h3 {
     font-size: clamp(45px,11vw,75px);
   }
-
-  /* MOBILE-ONLY FOOTER SEPARATOR */
 
   .footer-top {
     grid-template-columns: 1fr;
@@ -1329,9 +1032,7 @@ footer {
     padding-top: 40px;
   }
 
-  .footer-brand {
-    font-size: clamp(65px,17vw,120px);
-  }
+  .footer-brand { font-size: clamp(65px,17vw,120px); }
 
   .footer-bottom {
     grid-template-columns: 1fr;
@@ -1357,15 +1058,8 @@ footer {
   }
 }
 
-/* ========================================
-   REDUCED MOTION
-======================================== */
-
 @media (prefers-reduced-motion:reduce) {
-
-  *,
-  *::before,
-  *::after {
+  *,*::before,*::after {
     scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;
@@ -1377,66 +1071,26 @@ footer {
   }
 }
 
-/* ========================================
-   CLICK-TO-COPY INTERAC EMAIL
-======================================== */
-
-.etransfer-email a {
-  color: var(--navy);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-underline-offset: 5px;
-  cursor: copy;
-}
-
-.etransfer-email a:hover {
-  color: var(--gold);
-}
-
-#givingCopyStatus {
-  display: block;
-  min-height: 1.5em;
-  color: var(--muted);
-  font-size: 12px;
-}
-
 </style>
 </head>
 
 <body>
 
-<!-- ========================================
-     HEADER
-======================================== -->
-
 <header class="header">
   <div class="container header-inner">
 
-    <a
-      class="logo"
-      href="#home"
-      aria-label="PIWC Victory Montréal home">
-
-      <img
-        src="top-logo1.png"
-        class="logo-mark"
+    <a class="logo" href="#home" aria-label="PIWC Victory Montréal home">
+      <img src="top-logo1.png" class="logo-mark"
         alt="Church of Pentecost and PIWC Victory Montréal combined logo"
-        width="320"
-        height="95">
-
+        width="320" height="95">
     </a>
 
-    <button
-      class="menu-button"
-      id="menuButton"
+    <button class="menu-button" id="menuButton"
       aria-label="Open navigation"
       aria-expanded="false"
       aria-controls="menuOverlay">
 
-      <span class="menu-word" id="menuWord">
-        MENU
-      </span>
+      <span class="menu-word" id="menuWord">MENU</span>
 
       <span class="hamburger" aria-hidden="true">
         <span></span>
@@ -1448,18 +1102,8 @@ footer {
   </div>
 </header>
 
-<!-- ========================================
-     NAVIGATION
-======================================== -->
-
-<nav
-  class="menu-overlay"
-  id="menuOverlay"
-  aria-label="Main navigation"
-  inert>
-
+<nav class="menu-overlay" id="menuOverlay" aria-label="Main navigation" inert>
   <div class="menu-list">
-
     <a href="#home">HOME</a>
     <a href="#about">ABOUT</a>
     <a href="#ministries">MINISTRIES</a>
@@ -1468,25 +1112,16 @@ footer {
     <a href="#media">MEDIA</a>
     <a href="#giving">GIVING</a>
     <a href="#contact">CONTACT</a>
-
   </div>
-
 </nav>
 
 <main>
 
-<!-- ========================================
-     HOMEPAGE
-======================================== -->
-
 <section class="hero-scroll" id="home">
-
   <div class="hero-sticky">
     <div class="container hero-inner">
 
-      <p class="hero-kicker">
-        WELCOME TO PIWC VICTORY MONTRÉAL
-      </p>
+      <p class="hero-kicker">WELCOME TO PIWC VICTORY MONTRÉAL</p>
 
       <h1 class="hero-title">
         <span class="hero-line">FUEL THE</span>
@@ -1496,98 +1131,49 @@ footer {
       </h1>
 
       <div class="hero-bottom">
-
-        <a class="bracket-link" href="#contact">
-          PLAN YOUR VISIT
-        </a>
-
-        <a class="bracket-link" href="#ministries">
-          GET CONNECTED
-        </a>
-
-        <a class="bracket-link" href="#media">
-          WATCH SERMONS
-        </a>
-
+        <a class="bracket-link" href="#contact">PLAN YOUR VISIT</a>
+        <a class="bracket-link" href="#ministries">GET CONNECTED</a>
+        <a class="bracket-link" href="#media">WATCH SERMONS</a>
       </div>
 
-      <p class="scroll-indicator">
-        SCROLL TO EXPLORE ↓
-      </p>
+      <p class="scroll-indicator">SCROLL TO EXPLORE ↓</p>
 
     </div>
   </div>
-
 </section>
 
-<!-- ========================================
-     THREE-PART STORY
-======================================== -->
-
 <section class="story">
-
   <div class="story-sticky">
 
     <div class="story-content">
 
       <div class="story-frame">
-
         <p>01 / OUR FAITH</p>
-
-        <h2>
-          MORE THAN<br>
-          A <span class="outline">CHURCH.</span>
-        </h2>
-
+        <h2>MORE THAN<br>A <span class="outline">CHURCH.</span></h2>
       </div>
 
       <div class="story-frame">
-
         <p>02 / OUR COMMUNITY</p>
-
-        <h2>
-          WE ARE<br>
-          <span class="outline">FAMILY.</span>
-        </h2>
-
+        <h2>WE ARE<br><span class="outline">FAMILY.</span></h2>
       </div>
 
       <div class="story-frame">
-
         <p>03 / OUR PURPOSE</p>
-
-        <h2>
-          WALK IN<br>
-          <span class="outline">VICTORY.</span>
-        </h2>
-
+        <h2>WALK IN<br><span class="outline">VICTORY.</span></h2>
       </div>
 
     </div>
 
-    <div class="story-counter" id="storyCounter">
-      01 / 03
-    </div>
-
-    <div class="story-progress">
-      <span></span>
-    </div>
+    <div class="story-counter" id="storyCounter">01 / 03</div>
+    <div class="story-progress"><span></span></div>
 
   </div>
-
 </section>
 
-<!-- ========================================
-     ABOUT
-======================================== -->
-
 <section class="section intro" id="about">
-
   <div class="container center">
 
-    <p class="small-label reveal">
-      WHO WE ARE
-    </p>
+    <p class="small-label reveal">WHO WE ARE</p>
 
     <h2 class="reveal">
       ONE FAITH.<br>
@@ -1603,360 +1189,204 @@ footer {
     </p>
 
   </div>
-
 </section>
-
-<!-- ========================================
-     THEME SCRIPTURE
-======================================== -->
 
 <section class="scripture-section" id="scripture">
-
   <div class="scripture-content">
 
-    <p class="small-label">
-      THEME SCRIPTURE
-    </p>
+    <p class="small-label">THEME SCRIPTURE</p>
 
     <h2>
-
-      <span class="scripture-line">
-        THE FATHER WHO SENT ME
-      </span>
-
-      <span class="scripture-line">
-        REMAINS WITH ME.
-      </span>
-
-      <span class="scripture-line">
-        I AM NOT ALONE,
-      </span>
-
-      <span class="scripture-line">
-        BECAUSE MY ACTIONS
-      </span>
-
-      <span class="scripture-line">
-        HONOR HIM.
-      </span>
-
+      <span class="scripture-line">THE FATHER WHO SENT ME</span>
+      <span class="scripture-line">REMAINS WITH ME.</span>
+      <span class="scripture-line">I AM NOT ALONE,</span>
+      <span class="scripture-line">BECAUSE MY ACTIONS</span>
+      <span class="scripture-line">HONOR HIM.</span>
     </h2>
 
-    <p class="scripture-reference">
-      JOHN 8:29 — NLT
-    </p>
+    <p class="scripture-reference">JOHN 8:29 — NLT</p>
 
   </div>
-
 </section>
 
-<!-- ========================================
-     MINISTRIES
-======================================== -->
-
 <section class="section" id="ministries">
-
   <div class="container">
 
     <div class="section-heading">
-
-      <p class="small-label reveal">
-        01 / OUR MINISTRIES
-      </p>
-
-      <h2 class="display reveal">
-        FIND YOUR<br>
-        COMMUNITY.
-      </h2>
-
+      <p class="small-label reveal">01 / OUR MINISTRIES</p>
+      <h2 class="display reveal">FIND YOUR<br>COMMUNITY.</h2>
     </div>
 
     <div class="ministry-list">
 
       <details class="ministry-item reveal">
-
         <summary>
           <h3>MEN'S MINISTRY</h3>
           <span class="plus">+</span>
         </summary>
-
         <p class="ministry-description">
           A place for men to grow in faith,
           develop leadership, and encourage one another.
         </p>
-
       </details>
 
       <details class="ministry-item reveal">
-
         <summary>
           <h3>YOUTH MINISTRY</h3>
           <span class="plus">+</span>
         </summary>
-
         <p class="ministry-description">
           Connecting and equipping the next generation
           to grow in faith and discover their purpose.
         </p>
-
       </details>
 
       <details class="ministry-item reveal">
-
         <summary>
           <h3>WOMEN'S MINISTRY</h3>
           <span class="plus">+</span>
         </summary>
-
         <p class="ministry-description">
           Building a community of women through
           fellowship, encouragement, and spiritual growth.
         </p>
-
       </details>
 
       <details class="ministry-item reveal">
-
         <summary>
           <h3>CHILDREN'S MINISTRY</h3>
           <span class="plus">+</span>
         </summary>
-
         <p class="ministry-description">
           Providing a welcoming environment where
           children can learn and grow in their faith.
         </p>
-
       </details>
 
     </div>
-
   </div>
-
 </section>
 
-<!-- ========================================
-     LEADERSHIP
-======================================== -->
-
 <section class="section leadership" id="leadership">
-
   <div class="container">
 
     <div class="section-heading">
-
-      <p class="small-label reveal">
-        02 / LEADERSHIP
-      </p>
-
-      <h2 class="display reveal">
-        CALLED<br>
-        TO SERVE.
-      </h2>
-
+      <p class="small-label reveal">02 / LEADERSHIP</p>
+      <h2 class="display reveal">CALLED<br>TO SERVE.</h2>
     </div>
 
     <div class="leaders">
 
-      <!-- ==================================
-           DISTRICT PASTOR AND WIFE
-      =================================== -->
-
-      <div class="leader pastoral-leader reveal">
+      <div class="leader pastoral-leader">
 
         <h3>DISTRICT PASTOR AND WIFE</h3>
 
         <div class="pastoral-team">
 
-          <!-- PASTOR YAW OSEI -->
-
           <figure class="pastoral-profile">
-
             <div class="pastoral-portrait">
-
-              <img
-                src="NVSN7177.png"
+              <img src="NVSN7177.webp"
                 alt="Pastor Yaw Osei"
                 width="1365"
                 height="2048"
-                loading="lazy"
+                loading="eager"
                 decoding="async">
-
             </div>
-
-            <figcaption>
-              Pastor Yaw Osei
-            </figcaption>
-
+            <figcaption>Pastor Yaw Osei</figcaption>
           </figure>
 
-          <!-- MRS. THERESA OSEI -->
-
           <figure class="pastoral-profile">
-
             <div class="pastoral-portrait">
-
-              <img
-                src="NVSN7190.png"
+              <img src="NVSN7190.webp"
                 alt="Mrs. Theresa Osei"
                 width="1365"
                 height="2048"
-                loading="lazy"
+                loading="eager"
                 decoding="async">
-
             </div>
-
-            <figcaption>
-              Mrs. Theresa Osei
-            </figcaption>
-
+            <figcaption>Mrs. Theresa Osei</figcaption>
           </figure>
 
         </div>
 
       </div>
 
-      <!-- PRESIDING ELDER -->
-
       <div class="leader reveal">
-
         <h3>PRESIDING ELDER</h3>
         <p>Name and photo coming soon.</p>
-
       </div>
 
-      <!-- ELDERS -->
-
       <div class="leader reveal">
-
         <h3>ELDERS</h3>
         <p>Names and photos coming soon.</p>
-
       </div>
 
-      <!-- DEACONS -->
-
       <div class="leader reveal">
-
         <h3>DEACONS</h3>
         <p>Names and photos coming soon.</p>
-
       </div>
 
-      <!-- DEACONESSES -->
-
       <div class="leader reveal">
-
         <h3>DEACONESSES</h3>
         <p>Names and photos coming soon.</p>
-
       </div>
 
     </div>
-
   </div>
-
 </section>
 
-<!-- ========================================
-     EVENTS
-======================================== -->
-
 <section class="section events" id="events">
-
   <div class="container">
 
-    <p class="small-label reveal">
-      03 / WHAT'S HAPPENING
-    </p>
+    <p class="small-label reveal">03 / WHAT'S HAPPENING</p>
 
-    <h2 class="display reveal">
-      DON'T MISS<br>
-      A MOMENT.
-    </h2>
+    <h2 class="display reveal">DON'T MISS<br>A MOMENT.</h2>
 
     <div class="event-info reveal">
-
       <h3>UPCOMING EVENTS.</h3>
-
       <p>
         Find out what's happening at PIWC Victory Montréal.
         Upcoming events and church announcements
         will be published here.
       </p>
-
     </div>
 
   </div>
-
 </section>
 
-<!-- ========================================
-     MEDIA — PLAYER BESIDE WATCH SERMONS
-======================================== -->
-
 <section class="section" id="media">
-
   <div class="container">
 
     <div class="section-heading">
-
-      <p class="small-label reveal">
-        04 / CHURCH MEDIA
-      </p>
-
-      <h2 class="display reveal">
-        THE WORD.<br>
-        OUR MOMENTS.
-      </h2>
-
+      <p class="small-label reveal">04 / CHURCH MEDIA</p>
+      <h2 class="display reveal">THE WORD.<br>OUR MOMENTS.</h2>
     </div>
 
     <div class="media-list">
-
-      <!-- WATCH SERMONS -->
 
       <div class="media-row media-sermons reveal">
 
         <div class="media-sermons-heading">
 
-          <h3>
-            WATCH<br>
-            SERMONS.
-          </h3>
+          <h3>WATCH<br>SERMONS.</h3>
 
           <div class="youtube-status">
-
-            <strong
-              id="youtubeState"
-              role="status"
-              aria-live="polite">
-
+            <strong id="youtubeState" role="status" aria-live="polite">
               CHECKING FOR THE LATEST SERMON…
-
             </strong>
-
           </div>
 
-          <a
-            class="youtube-channel-link"
+          <a class="youtube-channel-link"
             href="https://www.youtube.com/@piwcvictorymtl"
-            target="_blank"
-            rel="noopener noreferrer">
-
+            target="_blank" rel="noopener noreferrer">
             VISIT OUR YOUTUBE CHANNEL ↗
-
           </a>
 
         </div>
 
-        <!-- AUTOMATIC VIDEO PLAYER -->
-
         <div class="media-sermons-player">
 
-          <div
-            class="youtube-video"
-            id="youtubeVideo"
+          <div class="youtube-video" id="youtubeVideo"
             aria-label="PIWC Victory Montréal YouTube player">
 
             <div class="youtube-placeholder">
@@ -1965,20 +1395,14 @@ footer {
 
           </div>
 
-          <p
-            class="youtube-caption"
-            id="youtubeCaption">
-
+          <p class="youtube-caption" id="youtubeCaption">
             New videos appear automatically
             when published on YouTube.
-
           </p>
 
         </div>
 
       </div>
-
-      <!-- PHOTO GALLERY -->
 
       <div class="media-row reveal">
 
@@ -1990,29 +1414,16 @@ footer {
         </p>
 
       </div>
-
     </div>
-
   </div>
-
 </section>
 
-<!-- ========================================
-     GIVING — CLICK EMAIL TO COPY
-======================================== -->
-
 <section class="section giving" id="giving">
-
   <div class="container">
 
-    <p class="small-label reveal">
-      05 / GIVING
-    </p>
+    <p class="small-label reveal">05 / GIVING</p>
 
-    <h2 class="display reveal">
-      GIVE WITH<br>
-      PURPOSE.
-    </h2>
+    <h2 class="display reveal">GIVE WITH<br>PURPOSE.</h2>
 
     <p class="reveal">
       Thank you for supporting the mission
@@ -2021,61 +1432,38 @@ footer {
 
     <div class="giving-details reveal">
 
-      <img
-        src="etransfer.png"
+      <img src="etransfer.png"
         alt="Interac e-Transfer"
         class="interac-logo"
         loading="lazy">
 
-      <p class="small-label">
-        INTERAC E-TRANSFER
-      </p>
+      <p class="small-label">INTERAC E-TRANSFER</p>
 
       <p class="etransfer-email">
 
-        <a
-          href="mailto:montrealpiwc@gmail.com"
+        <a href="mailto:montrealpiwc@gmail.com"
           id="givingEmail"
           title="Click to copy email"
           aria-label="Copy e-Transfer email address">
-
           montrealpiwc@gmail.com
-
         </a>
 
-        <span
-          id="givingCopyStatus"
-          role="status"
-          aria-live="polite"></span>
+        <span id="givingCopyStatus" role="status" aria-live="polite"></span>
 
       </p>
 
     </div>
-
   </div>
-
 </section>
 
-<!-- ========================================
-     CONTACT
-======================================== -->
-
 <section class="section contact" id="contact">
-
   <div class="container">
 
-    <p class="small-label reveal">
-      06 / VISIT OUR CHURCH
-    </p>
+    <p class="small-label reveal">06 / VISIT OUR CHURCH</p>
 
-    <h2 class="display reveal">
-      COME AS<br>
-      YOU ARE.
-    </h2>
+    <h2 class="display reveal">COME AS<br>YOU ARE.</h2>
 
     <div class="contact-grid">
-
-      <!-- VISIT US -->
 
       <div class="reveal">
 
@@ -2088,22 +1476,14 @@ footer {
         </p>
 
         <p>
-
-          <a
-            class="contact-link"
+          <a class="contact-link"
             href="https://www.google.com/maps/search/?api=1&amp;query=8586+10e+Avenue+Montreal+QC+H1Z+3B6"
-            target="_blank"
-            rel="noopener noreferrer">
-
+            target="_blank" rel="noopener noreferrer">
             GET DIRECTIONS
-
           </a>
-
         </p>
 
       </div>
-
-      <!-- JOIN US -->
 
       <div class="reveal">
 
@@ -2122,14 +1502,11 @@ footer {
 
       </div>
 
-      <!-- CONNECT -->
-
       <div class="reveal">
 
         <h3>CONNECT.</h3>
 
         <p>
-
           <a href="mailto:piwc.copmontreal@gmail.com">
             piwc.copmontreal@gmail.com
           </a>
@@ -2138,157 +1515,97 @@ footer {
 
           Montréal Church Office<br>
 
-          <a href="tel:+15142789716">
-            (514) 278-9716
-          </a>
-
+          <a href="tel:+15142789716">(514) 278-9716</a>
         </p>
 
       </div>
 
     </div>
-
   </div>
-
 </section>
 
 </main>
 
-<!-- ========================================
-     FOOTER
-======================================== -->
-
 <footer>
-
   <div class="container">
 
     <div class="footer-top">
 
       <div>
-
-        <p class="small-label">
-          QUICK LINKS
-        </p>
-
+        <p class="small-label">QUICK LINKS</p>
         <a href="#about">About Us</a>
         <a href="#ministries">Ministries</a>
         <a href="#leadership">Leadership</a>
         <a href="#giving">Give</a>
-
       </div>
 
       <div>
-
-        <p class="small-label">
-          CONNECT
-        </p>
-
+        <p class="small-label">CONNECT</p>
         <a href="#contact">Plan Your Visit</a>
         <a href="#events">Events</a>
         <a href="#media">Media</a>
         <a href="#contact">Contact</a>
-
       </div>
 
       <div>
+        <p class="small-label">SOCIALS</p>
 
-        <p class="small-label">
-          SOCIALS
-        </p>
-
-        <a
-          href="https://www.facebook.com/101355061618367/"
-          target="_blank"
-          rel="noopener noreferrer">
-
+        <a href="https://www.facebook.com/101355061618367/"
+          target="_blank" rel="noopener noreferrer">
           Facebook
-
         </a>
 
-        <a
-          href="https://www.youtube.com/@piwcvictorymtl"
-          target="_blank"
-          rel="noopener noreferrer">
-
+        <a href="https://www.youtube.com/@piwcvictorymtl"
+          target="_blank" rel="noopener noreferrer">
           YouTube
-
         </a>
 
-        <a
-          href="https://www.instagram.com/piwcvictorymtl/"
-          target="_blank"
-          rel="noopener noreferrer">
-
+        <a href="https://www.instagram.com/piwcvictorymtl/"
+          target="_blank" rel="noopener noreferrer">
           Instagram
-
         </a>
 
       </div>
 
     </div>
 
-    <div class="footer-brand">
-      VICTORY.
-    </div>
+    <div class="footer-brand">VICTORY.</div>
 
     <div class="footer-bottom">
 
-      <a
-        class="footer-logo"
-        href="#home"
+      <a class="footer-logo" href="#home"
         aria-label="PIWC Victory Montréal home">
 
-        <img
-          src="piwc-logo2.png"
+        <img src="piwc-logo2.png"
           alt="Original PIWC Montréal logo"
-          width="300"
-          height="130"
+          width="300" height="130"
           loading="lazy">
 
       </a>
 
-      <span>
-        FUEL THE FIRE AND WALK IN VICTORY.
-      </span>
-
-      <span>
-        © <span id="year"></span>
-      </span>
+      <span>FUEL THE FIRE AND WALK IN VICTORY.</span>
+      <span>© <span id="year"></span></span>
 
     </div>
 
   </div>
-
 </footer>
 
 <script>
 
-/* ========================================
-   MENU
-======================================== */
+/* Menu */
 
-const menuButton =
-  document.getElementById("menuButton");
-
-const menuOverlay =
-  document.getElementById("menuOverlay");
-
-const menuWord =
-  document.getElementById("menuWord");
+const menuButton = document.getElementById("menuButton");
+const menuOverlay = document.getElementById("menuOverlay");
+const menuWord = document.getElementById("menuWord");
 
 function setMenu(open) {
-
   menuOverlay.classList.toggle("open",open);
-
   document.body.classList.toggle("menu-open",open);
 
   menuWord.textContent = open ? "CLOSE" : "MENU";
 
-  menuButton.setAttribute(
-    "aria-expanded",
-    String(open)
-  );
-
+  menuButton.setAttribute("aria-expanded",String(open));
   menuButton.setAttribute(
     "aria-label",
     open ? "Close navigation" : "Open navigation"
@@ -2302,111 +1619,65 @@ function setMenu(open) {
 }
 
 menuButton.addEventListener("click",() => {
-
   setMenu(!menuOverlay.classList.contains("open"));
-
 });
 
 menuOverlay.querySelectorAll("a").forEach(link => {
-
   link.addEventListener("click",() => setMenu(false));
-
 });
 
 document.addEventListener("keydown",event => {
-
-  if (event.key === "Escape") {
-    setMenu(false);
-  }
-
+  if (event.key === "Escape") setMenu(false);
 });
 
-/* ========================================
-   REVEAL ANIMATIONS
-======================================== */
+/* Reveal */
 
 const reduceMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
-const reveals =
-  document.querySelectorAll(".reveal");
+const reveals = document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window && !reduceMotion) {
 
   const observer = new IntersectionObserver(entries => {
-
     entries.forEach(entry => {
-
-      entry.target.classList.toggle(
-        "visible",
-        entry.isIntersecting
-      );
-
+      entry.target.classList.toggle("visible",entry.isIntersecting);
     });
-
   },{
-    threshold:.08,
-    rootMargin:"0px 0px -25px 0px"
+    threshold: .08,
+    rootMargin: "0px 0px -25px 0px"
   });
 
   reveals.forEach(element => observer.observe(element));
 
 } else {
-
-  reveals.forEach(element => {
-    element.classList.add("visible");
-  });
-
+  reveals.forEach(element => element.classList.add("visible"));
 }
 
-/* ========================================
-   SCROLL ANIMATIONS
-======================================== */
+/* Scroll animations */
 
-const hero =
-  document.querySelector(".hero-scroll");
-
-const story =
-  document.querySelector(".story");
-
-const frames = [
-  ...document.querySelectorAll(".story-frame")
-];
-
-const storyCounter =
-  document.getElementById("storyCounter");
+const hero = document.querySelector(".hero-scroll");
+const story = document.querySelector(".story");
+const frames = [...document.querySelectorAll(".story-frame")];
+const storyCounter = document.getElementById("storyCounter");
 
 function clamp(value,min=0,max=1) {
-
   return Math.max(min,Math.min(max,value));
-
 }
 
 function progressOf(element) {
-
   const rect = element.getBoundingClientRect();
-
-  const distance = Math.max(
-    1,
-    element.offsetHeight - window.innerHeight
-  );
-
-  return clamp(-rect.top / distance);
-
+  const distance = Math.max(1,element.offsetHeight-window.innerHeight);
+  return clamp(-rect.top/distance);
 }
 
 function animateStory(progress,mobile) {
-
   frames.forEach((frame,index) => {
 
     const center = (index+.5)/frames.length;
-
     const distance = Math.abs(progress-center);
-
-    const opacity = clamp(
-      1-distance/(mobile ? .31 : .22)
-    );
+    const opacity = clamp(1-distance/(mobile ? .31 : .22));
 
     const movement = clamp(
       (center-progress)*(mobile ? 105 : 320),
@@ -2421,22 +1692,11 @@ function animateStory(progress,mobile) {
     frame.style.transform =
       `translate3d(0,${movement.toFixed(1)}px,0) `+
       `scale(${scale.toFixed(3)})`;
-
   });
 
-  const step = Math.min(
-    3,
-    Math.floor(progress*3)+1
-  );
-
-  storyCounter.textContent =
-    `${String(step).padStart(2,"0")} / 03`;
-
+  const step = Math.min(3,Math.floor(progress*3)+1);
+  storyCounter.textContent = `${String(step).padStart(2,"0")} / 03`;
 }
-
-/* ========================================
-   SCROLL ENGINE
-======================================== */
 
 let ticking = false;
 
@@ -2445,95 +1705,56 @@ function updateScrollAnimations() {
   if (reduceMotion) {
 
     hero.style.setProperty("--hero-p",0);
-
     story.style.setProperty("--story-p",0);
 
     frames.forEach((frame,index) => {
-
       frame.style.opacity = index===0 ? 1 : 0;
-
       frame.style.transform = "none";
-
     });
 
     return;
-
   }
 
   const mobile = window.innerWidth<=650;
-
   const heroRect = hero.getBoundingClientRect();
 
-  if (
-    heroRect.bottom>=0 &&
-    heroRect.top<=window.innerHeight
-  ) {
-
-    hero.style.setProperty(
-      "--hero-p",
-      progressOf(hero).toFixed(4)
-    );
-
+  if (heroRect.bottom>=0 && heroRect.top<=window.innerHeight) {
+    hero.style.setProperty("--hero-p",progressOf(hero).toFixed(4));
   }
 
   const storyRect = story.getBoundingClientRect();
 
-  if (
-    storyRect.bottom>=0 &&
-    storyRect.top<=window.innerHeight
-  ) {
+  if (storyRect.bottom>=0 && storyRect.top<=window.innerHeight) {
 
     const progress = progressOf(story);
 
-    story.style.setProperty(
-      "--story-p",
-      progress.toFixed(4)
-    );
+    story.style.setProperty("--story-p",progress.toFixed(4));
 
     animateStory(progress,mobile);
-
   }
-
 }
 
 function requestUpdate() {
-
   if (ticking) return;
 
   ticking = true;
 
   requestAnimationFrame(() => {
-
     updateScrollAnimations();
-
     ticking = false;
-
   });
-
 }
 
-window.addEventListener(
-  "scroll",
-  requestUpdate,
-  {passive:true}
-);
-
+window.addEventListener("scroll",requestUpdate,{passive:true});
 window.addEventListener("resize",requestUpdate);
 
 updateScrollAnimations();
 
-/* ========================================
-   AUTOMATIC YOUTUBE PLAYER
-======================================== */
+/* YouTube */
 
-const youtubeState =
-  document.getElementById("youtubeState");
-
-const youtubeVideo =
-  document.getElementById("youtubeVideo");
-
-const youtubeCaption =
-  document.getElementById("youtubeCaption");
+const youtubeState = document.getElementById("youtubeState");
+const youtubeVideo = document.getElementById("youtubeVideo");
+const youtubeCaption = document.getElementById("youtubeCaption");
 
 let currentYoutubeId = "";
 
@@ -2547,125 +1768,80 @@ function showYouTubeFallback() {
     "Visit our channel for the latest messages and live services.";
 
   youtubeVideo.innerHTML = `
-
     <div class="youtube-placeholder">
-
       <p>Watch our sermons and live services on YouTube.</p>
-
       <p style="margin-top:16px;">
-
-        <a
-          href="https://www.youtube.com/@piwcvictorymtl"
-          target="_blank"
-          rel="noopener noreferrer">
-
+        <a href="https://www.youtube.com/@piwcvictorymtl"
+          target="_blank" rel="noopener noreferrer">
           OPEN PIWC VICTORY MONTRÉAL ON YOUTUBE
-
         </a>
-
       </p>
-
     </div>
-
   `;
-
 }
 
 async function updateYouTube() {
 
   try {
 
-    const response = await fetch("/api/youtube", {
+    const response = await fetch("/api/youtube",{
       cache: "no-store"
     });
 
     if (!response.ok) {
-
       throw new Error("YouTube service unavailable");
-
     }
 
     const data = await response.json();
 
-    if (
-      !data.videoId ||
-      !/^[a-zA-Z0-9_-]{11}$/.test(data.videoId)
-    ) {
-
+    if (!data.videoId || !/^[a-zA-Z0-9_-]{11}$/.test(data.videoId)) {
       throw new Error("Invalid YouTube video");
-
     }
 
     youtubeState.textContent =
       data.isLive ? "● LIVE NOW" : "LATEST VIDEO";
 
-    youtubeState.classList.toggle(
-      "live-label",
-      Boolean(data.isLive)
-    );
+    youtubeState.classList.toggle("live-label",Boolean(data.isLive));
 
     youtubeCaption.textContent =
       data.title || "Watch our latest church service.";
-
-    // Avoid interrupting viewers if the video has not changed.
 
     if (currentYoutubeId !== data.videoId) {
 
       const iframe = document.createElement("iframe");
 
-      iframe.src =
-        "https://www.youtube-nocookie.com/embed/" +
-        data.videoId;
+      iframe.src = "https://www.youtube-nocookie.com/embed/"+data.videoId;
 
-      iframe.title =
-        data.title || "PIWC Victory Montréal service";
+      iframe.title = data.title || "PIWC Victory Montréal service";
 
       iframe.allow =
-        "accelerometer; autoplay; clipboard-write; " +
+        "accelerometer; autoplay; clipboard-write; "+
         "encrypted-media; gyroscope; picture-in-picture; web-share";
 
       iframe.allowFullscreen = true;
-
       iframe.loading = "lazy";
 
       youtubeVideo.replaceChildren(iframe);
 
       currentYoutubeId = data.videoId;
-
     }
 
   } catch (error) {
-
     showYouTubeFallback();
-
   }
-
 }
 
 updateYouTube();
+setInterval(updateYouTube,5*60*1000);
 
-// Recheck every five minutes while the page is open.
+/* Copyright and giving */
 
-setInterval(updateYouTube, 5 * 60 * 1000);
+document.getElementById("year").textContent = new Date().getFullYear();
 
-/* ========================================
-   COPYRIGHT YEAR
-======================================== */
+const givingEmail = document.getElementById("givingEmail");
+const givingCopyStatus = document.getElementById("givingCopyStatus");
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-/* ========================================
-   CLICK E-TRANSFER EMAIL TO COPY
-======================================== */
-
-const givingEmail =
-  document.getElementById("givingEmail");
-
-const givingCopyStatus =
-  document.getElementById("givingCopyStatus");
-
-givingEmail.addEventListener("click", async (event) => {
+givingEmail.addEventListener("click",async event => {
 
   event.preventDefault();
 
@@ -2678,31 +1854,54 @@ givingEmail.addEventListener("click", async (event) => {
     givingCopyStatus.textContent = "✓ Email copied!";
 
     window.setTimeout(() => {
-
       givingCopyStatus.textContent = "";
-
-    }, 2200);
+    },2200);
 
   } catch (error) {
 
-    givingCopyStatus.textContent =
-      "Select the email to copy it.";
+    givingCopyStatus.textContent = "Select the email to copy it.";
 
     const range = document.createRange();
-
     range.selectNodeContents(givingEmail);
 
     const selection = window.getSelection();
-
     selection.removeAllRanges();
-
     selection.addRange(range);
-
   }
-
 });
 
-</script>
+/* Portrait touch animation */
 
+if (!reduceMotion) {
+
+  document.querySelectorAll(".pastoral-portrait").forEach(portrait => {
+
+    const img = portrait.querySelector("img");
+
+    portrait.addEventListener("pointerup",event => {
+
+      if (event.pointerType !== "touch" && event.pointerType !== "pen") {
+        return;
+      }
+
+      portrait.classList.remove("is-tapped");
+      void img.offsetWidth;
+      portrait.classList.add("is-tapped");
+
+    });
+
+    img.addEventListener("animationend",event => {
+
+      if (event.animationName === "portraitTapBounce") {
+        portrait.classList.remove("is-tapped");
+      }
+
+    });
+
+  });
+
+}
+
+</script>
 </body>
 </html>
