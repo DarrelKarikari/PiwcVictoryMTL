@@ -16,1139 +16,404 @@
 
 <style>
 :root {
-  --paper: #FBFAF7;
-  --white: #FFFFFF;
-  --navy: #162844;
-  --gold: #C9A85F;
-  --muted: #6F7887;
-  --line: rgba(22,40,68,.12);
-  --display: "Barlow Condensed", Impact, sans-serif;
-  --body: "DM Sans", Arial, sans-serif;
+  --paper:#FBFAF7;
+  --white:#FFFFFF;
+  --navy:#162844;
+  --gold:#C9A85F;
+  --muted:#6F7887;
+  --line:rgba(22,40,68,.12);
+  --display:"Barlow Condensed",Impact,sans-serif;
+  --body:"DM Sans",Arial,sans-serif;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: var(--body);
-  color: var(--navy);
-  background: var(--paper);
-  overflow-x: hidden;
-}
-
-body.menu-open { overflow: hidden; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; cursor: pointer; }
-
-h1, h2, h3 {
-  font-family: var(--display);
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: .88;
-}
-
-.container { width: min(1450px,92%); margin: auto; }
-.section { padding: 125px 0; scroll-margin-top: 95px; }
-.center { text-align: center; }
-
-.small-label {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-
-.display {
-  font-size: clamp(70px,12vw,190px);
-  line-height: .85;
-  letter-spacing: -.025em;
-}
-
-a:focus-visible,
-button:focus-visible,
-summary:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
-}
-
-.header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 95px;
-  z-index: 100;
-  background: rgba(255,255,255,.97);
-  border-bottom: 1px solid rgba(22,40,68,.06);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.header-inner {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  line-height: 0;
-}
-
-.logo-mark {
-  display: block;
-  width: clamp(220px,22vw,320px);
-  height: 95px;
-  object-fit: contain;
-  background: transparent;
-  padding: 0;
-  border: none;
-  box-shadow: none;
-}
-
-.menu-button {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px;
-  border: none;
-  background: transparent;
-  color: var(--navy);
-}
-
-.menu-word {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .1em;
-}
-
-.hamburger {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 27px;
-}
-
-.hamburger span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background: currentColor;
-  transition: transform .3s;
-}
-
-.menu-open .hamburger span:first-child {
-  transform: translateY(4px) rotate(45deg);
-}
-
-.menu-open .hamburger span:last-child {
-  transform: translateY(-4px) rotate(-45deg);
-}
-
-.menu-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: grid;
-  place-items: center;
-  padding: 110px 20px 30px;
-  background: var(--paper);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  overflow-y: auto;
-  transition: opacity .35s,visibility .35s;
-}
-
-.menu-overlay.open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.menu-list {
-  display: flex;
-  flex-direction: column;
-  text-align: center;
-}
-
-.menu-list a {
-  font-family: var(--display);
-  font-size: clamp(40px,7.5vw,100px);
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: .94;
-}
-
-.menu-list a:hover { color: var(--gold); }
-
-.hero-scroll {
-  height: 175svh;
-  position: relative;
-}
-
-.hero-sticky {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 540px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: 95px;
-  overflow: hidden;
-}
-
-.hero-inner { width: 100%; text-align: center; }
-
-.hero-kicker {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .14em;
-  margin-bottom: 30px;
-  color: var(--muted);
-  opacity: calc(1 - var(--hero-p,0));
-}
-
-.hero-title {
-  font-size: clamp(75px,min(11vw,17vh),175px);
-  line-height: .78;
-  letter-spacing: -.025em;
-  color: var(--navy);
-  margin-bottom: 50px;
-}
-
-.hero-line { display: block; white-space: nowrap; }
-
-.hero-line:nth-child(1) {
-  transform: translateX(calc(var(--hero-p,0) * -14vw));
-}
-
-.hero-line:nth-child(2) {
-  transform: translateX(calc(var(--hero-p,0) * 12vw));
-}
-
-.hero-line:nth-child(3) {
-  transform: translateX(calc(var(--hero-p,0) * -8vw));
-}
-
-.hero-line:nth-child(4) {
-  color: var(--gold);
-  transform: translateX(calc(var(--hero-p,0) * 13vw));
-}
-
-.hero-bottom {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px 45px;
-  opacity: 1;
-}
-
-.bracket-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  transition: transform .25s,color .25s;
-}
-
-.bracket-link::before { content: "("; }
-.bracket-link::after { content: ")"; }
-
-.bracket-link::before,
-.bracket-link::after {
-  color: var(--gold);
-  font-size: 20px;
-}
-
-.bracket-link:hover {
-  transform: translateY(-4px);
-  color: var(--gold);
-}
-
-.scroll-indicator {
-  margin-top: 45px;
-  font-size: 10px;
-  letter-spacing: .15em;
-  color: var(--muted);
-  opacity: calc(1 - var(--hero-p,0));
-}
-
-.story { height: 360svh; position: relative; }
-
-.story-sticky {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 500px;
-  background: var(--navy);
-  color: var(--white);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-
-.story-content {
-  width: 94%;
-  height: 70%;
-  position: relative;
-}
-
-.story-frame {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.story-frame h2 {
-  font-size: clamp(72px,13vw,205px);
-  line-height: .82;
-  letter-spacing: -.02em;
-}
-
-.story-frame p {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .15em;
-  margin-bottom: 30px;
-}
-
-.outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--gold);
-}
-
-.story-counter {
-  position: absolute;
-  left: 4%;
-  bottom: 40px;
-  font-size: 12px;
-}
-
-.story-progress {
-  position: absolute;
-  right: 4%;
-  bottom: 43px;
-  width: 120px;
-  height: 2px;
-  background: rgba(201,168,95,.22);
-}
-
-.story-progress span {
-  display: block;
-  width: calc(var(--story-p,0) * 100%);
-  height: 100%;
-  background: var(--gold);
-}
-
-.intro {
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-}
-
-.intro h2 {
-  font-size: clamp(70px,12vw,190px);
-  margin: 35px 0;
-}
-
-.intro-copy {
-  max-width: 680px;
-  margin: auto;
-  color: var(--muted);
-  font-size: clamp(17px,2vw,22px);
-  line-height: 1.75;
-}
-
-.scripture-section {
-  min-height: 100svh;
-  background: var(--navy);
-  color: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 130px 20px;
-}
-
-.scripture-content {
-  width: min(1200px,100%);
-  margin: auto;
-  text-align: center;
-}
-
-.scripture-content .small-label,
-.scripture-reference { color: var(--gold); }
-
-.scripture-content h2 {
-  font-size: clamp(38px,6.5vw,100px);
-  line-height: .95;
-  margin: 40px 0;
-}
-
-.scripture-line { display: block; }
-
-.scripture-reference {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .15em;
-}
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 80px;
-}
-
-.section-heading h2 { margin-top: 20px; }
-
-.ministry-list { max-width: 1200px; margin: auto; }
-.ministry-item { border-top: 1px solid var(--line); }
-.ministry-item:last-child { border-bottom: 1px solid var(--line); }
-
-.ministry-item summary {
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding: 36px 15px;
-  cursor: pointer;
-}
-
-.ministry-item summary::-webkit-details-marker {
-  display: none;
-}
-
-.ministry-item summary:hover {
-  background: rgba(22,40,68,.04);
-}
-
-.ministry-item h3 {
-  font-size: clamp(38px,6.8vw,100px);
-}
-
-.plus { font-size: 35px; transition: transform .25s; }
-
-.ministry-item[open] .plus {
-  transform: rotate(45deg);
-}
-
-.ministry-description {
-  max-width: 660px;
-  padding: 0 20px 35px;
-  font-size: 17px;
-  line-height: 1.8;
-  color: var(--muted);
-}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--body);color:var(--navy);background:var(--paper);overflow-x:hidden;}
+body.menu-open{overflow:hidden;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;cursor:pointer;}
+h1,h2,h3{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.88;}
+
+.container{width:min(1450px,92%);margin:auto;}
+.section{padding:125px 0;scroll-margin-top:95px;}
+.center{text-align:center;}
+
+.small-label{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;}
+.display{font-size:clamp(70px,12vw,190px);line-height:.85;letter-spacing:-.025em;}
+
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px;}
+
+/* Header */
+
+.header{position:fixed;top:0;left:0;width:100%;height:95px;z-index:100;background:rgba(255,255,255,.97);border-bottom:1px solid rgba(22,40,68,.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+.header-inner{height:100%;display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;flex-shrink:0;line-height:0;}
+.logo-mark{display:block;width:clamp(220px,22vw,320px);height:95px;object-fit:contain;background:transparent;padding:0;border:none;box-shadow:none;}
+.menu-button{display:flex;align-items:center;gap:14px;padding:12px;border:none;background:transparent;color:var(--navy);}
+.menu-word{font-size:11px;font-weight:800;letter-spacing:.1em;}
+.hamburger{display:flex;flex-direction:column;gap:6px;width:27px;}
+.hamburger span{display:block;width:100%;height:2px;background:currentColor;transition:transform .3s;}
+.menu-open .hamburger span:first-child{transform:translateY(4px) rotate(45deg);}
+.menu-open .hamburger span:last-child{transform:translateY(-4px) rotate(-45deg);}
+.menu-overlay{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:110px 20px 30px;background:var(--paper);opacity:0;visibility:hidden;pointer-events:none;overflow-y:auto;transition:opacity .35s,visibility .35s;}
+.menu-overlay.open{opacity:1;visibility:visible;pointer-events:auto;}
+.menu-list{display:flex;flex-direction:column;text-align:center;}
+.menu-list a{font-family:var(--display);font-size:clamp(40px,7.5vw,100px);font-weight:900;text-transform:uppercase;line-height:.94;}
+.menu-list a:hover{color:var(--gold);}
+
+/* Hero */
+
+.hero-scroll{height:175svh;position:relative;}
+.hero-sticky{position:sticky;top:0;height:100svh;min-height:540px;display:flex;align-items:center;justify-content:center;padding-top:95px;overflow:hidden;}
+.hero-inner{width:100%;text-align:center;}
+.hero-kicker{font-size:12px;font-weight:800;letter-spacing:.14em;margin-bottom:30px;color:var(--muted);opacity:calc(1 - var(--hero-p,0));}
+.hero-title{font-size:clamp(75px,min(11vw,17vh),175px);line-height:.78;letter-spacing:-.025em;color:var(--navy);margin-bottom:50px;}
+.hero-line{display:block;white-space:nowrap;}
+.hero-line:nth-child(1){transform:translateX(calc(var(--hero-p,0) * -14vw));}
+.hero-line:nth-child(2){transform:translateX(calc(var(--hero-p,0) * 12vw));}
+.hero-line:nth-child(3){transform:translateX(calc(var(--hero-p,0) * -8vw));}
+.hero-line:nth-child(4){color:var(--gold);transform:translateX(calc(var(--hero-p,0) * 13vw));}
+.hero-bottom{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:20px 45px;opacity:1;}
+.bracket-link{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;text-transform:uppercase;transition:transform .25s,color .25s;}
+.bracket-link::before{content:"(";}
+.bracket-link::after{content:")";}
+.bracket-link::before,.bracket-link::after{color:var(--gold);font-size:20px;}
+.bracket-link:hover{transform:translateY(-4px);color:var(--gold);}
+.scroll-indicator{margin-top:45px;font-size:10px;letter-spacing:.15em;color:var(--muted);opacity:calc(1 - var(--hero-p,0));}
+
+.story{height:360svh;position:relative;}
+.story-sticky{position:sticky;top:0;height:100svh;min-height:500px;background:var(--navy);color:var(--white);display:grid;place-items:center;overflow:hidden;}
+.story-content{width:94%;height:70%;position:relative;}
+.story-frame{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;}
+.story-frame h2{font-size:clamp(72px,13vw,205px);line-height:.82;letter-spacing:-.02em;}
+.story-frame p{font-size:12px;font-weight:800;letter-spacing:.15em;margin-bottom:30px;}
+.outline{color:transparent;-webkit-text-stroke:1.5px var(--gold);}
+.story-counter{position:absolute;left:4%;bottom:40px;font-size:12px;}
+.story-progress{position:absolute;right:4%;bottom:43px;width:120px;height:2px;background:rgba(201,168,95,.22);}
+.story-progress span{display:block;width:calc(var(--story-p,0) * 100%);height:100%;background:var(--gold);}
+
+.intro{min-height:100svh;display:grid;place-items:center;}
+.intro h2{font-size:clamp(70px,12vw,190px);margin:35px 0;}
+.intro-copy{max-width:680px;margin:auto;color:var(--muted);font-size:clamp(17px,2vw,22px);line-height:1.75;}
+
+.scripture-section{min-height:100svh;background:var(--navy);color:var(--white);display:flex;align-items:center;justify-content:center;padding:130px 20px;}
+.scripture-content{width:min(1200px,100%);margin:auto;text-align:center;}
+.scripture-content .small-label,.scripture-reference{color:var(--gold);}
+.scripture-content h2{font-size:clamp(38px,6.5vw,100px);line-height:.95;margin:40px 0;}
+.scripture-line{display:block;}
+.scripture-reference{font-size:12px;font-weight:700;letter-spacing:.15em;}
+
+/* Ministries */
+
+.section-heading{text-align:center;margin-bottom:80px;}
+.section-heading h2{margin-top:20px;}
+.ministry-list{max-width:1200px;margin:auto;}
+.ministry-item{border-top:1px solid var(--line);}
+.ministry-item:last-child{border-bottom:1px solid var(--line);}
+.ministry-item summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:36px 15px;cursor:pointer;}
+.ministry-item summary::-webkit-details-marker{display:none;}
+.ministry-item summary:hover{background:rgba(22,40,68,.04);}
+.ministry-item h3{font-size:clamp(38px,6.8vw,100px);}
+.plus{font-size:35px;transition:transform .25s;}
+.ministry-item[open] .plus{transform:rotate(45deg);}
+.ministry-description{max-width:660px;padding:0 20px 35px;font-size:17px;line-height:1.8;color:var(--muted);}
 
 /* Leadership */
 
-.leadership { background: #F2F1EE; }
-.leaders { max-width: 1000px; margin: auto; }
-
-.leader {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
-  padding: 30px 10px;
-  border-top: 1px solid var(--line);
-}
-
-.leader:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.leader h3 { font-size: clamp(35px,5vw,75px); }
-.leader p { align-self: center; color: var(--muted); }
-
-.leader.pastoral-leader {
-  grid-template-columns: 1fr;
-  gap: 30px;
-  padding: 40px 10px 50px;
-  text-align: center;
-}
+.leadership{background:#F2F1EE;}
+.leaders{max-width:1000px;margin:auto;}
+.leader{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:30px 10px;border-top:1px solid var(--line);}
+.leader:last-child{border-bottom:1px solid var(--line);}
+.leader h3{font-size:clamp(35px,5vw,75px);}
+.leader p{align-self:center;color:var(--muted);}
+.leader.pastoral-leader{grid-template-columns:1fr;gap:30px;padding:40px 10px 50px;text-align:center;}
 
 .pastoral-team {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: clamp(15px,4vw,45px);
-  width: min(100%,750px);
-  margin: 0 auto;
-  align-items: start;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(15px,4vw,45px);
+  width:min(100%,750px);
+  margin:0 auto;
+  align-items:start;
 }
 
-.pastoral-profile {
-  min-width: 0;
-  margin: 0;
-}
+.pastoral-profile{min-width:0;margin:0;}
 
 .presiding-team {
-  grid-template-columns: minmax(0,1fr);
-  width: min(65%,420px);
+  grid-template-columns:minmax(0,1fr);
+  width:min(65%,420px);
 }
 
 .elder-team .pastoral-profile:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-  width: calc((100% - clamp(15px,4vw,45px)) / 2);
-  justify-self: center;
+  grid-column:1 / -1;
+  width:calc((100% - clamp(15px,4vw,45px)) / 2);
+  justify-self:center;
 }
 
 .pastoral-portrait {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  background: transparent;
-  overflow: visible;
+  position:relative;
+  aspect-ratio:1 / 1;
+  background:transparent;
+  overflow:visible;
 }
 
 .pastoral-portrait img {
-  position: absolute;
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  top: 0;
-  left: 50%;
-  object-fit: contain;
-  transform: translateX(-50%);
-  transition: transform .65s cubic-bezier(.34,1.56,.64,1);
+  position:absolute;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  top:0;
+  left:50%;
+  object-fit:contain;
+  transform:translateX(-50%);
+  transition:transform .65s cubic-bezier(.34,1.56,.64,1);
 }
 
-@media (hover: hover) {
+@media (hover:hover) {
   .pastoral-profile:hover .pastoral-portrait img {
-    transform: translate(-50%,-10px) scale(1.035);
+    transform:translate(-50%,-10px) scale(1.035);
   }
 }
 
 .pastoral-portrait.is-tapped img {
-  animation: portraitTapBounce .6s ease;
+  animation:portraitTapBounce .6s ease;
 }
 
 @keyframes portraitTapBounce {
-  0%,100% {
-    transform: translateX(-50%);
-  }
-
-  50% {
-    transform: translate(-50%,-10px) scale(1.035);
-  }
-
-  75% {
-    transform: translate(-50%,2px);
-  }
+  0%,100%{transform:translateX(-50%);}
+  50%{transform:translate(-50%,-10px) scale(1.035);}
+  75%{transform:translate(-50%,2px);}
 }
 
 .pastoral-profile figcaption {
-  margin-top: 14px;
-  font-family: var(--display);
-  font-size: clamp(20px,3.2vw,38px);
-  font-weight: 800;
-  line-height: 1.1;
-  text-transform: uppercase;
-  color: var(--navy);
-  text-align: center;
-  overflow-wrap: break-word;
+  margin-top:14px;
+  font-family:var(--display);
+  font-size:clamp(20px,3.2vw,38px);
+  font-weight:800;
+  line-height:1.1;
+  text-transform:uppercase;
+  color:var(--navy);
+  text-align:center;
+  overflow-wrap:break-word;
+}
+
+.deacon-team {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  width:min(100%,960px);
+  gap:clamp(24px,4vw,45px);
+}
+
+.deacon-names-only {
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  padding:0;
+  margin:14px 0 0;
+  list-style:none;
+}
+
+.deacon-names-only li {
+  font-family:var(--display);
+  font-size:clamp(20px,3.2vw,38px);
+  font-weight:800;
+  line-height:1.1;
+  text-transform:uppercase;
+  color:var(--navy);
+  text-align:center;
+  overflow-wrap:break-word;
 }
 
 .deaconess-team {
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  width: min(100%,960px);
-  gap: clamp(24px,4vw,45px);
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  width:min(100%,960px);
+  gap:clamp(24px,4vw,45px);
 }
 
 /* Events and Media */
 
-.events {
-  background: var(--navy);
-  color: var(--white);
-  text-align: center;
-}
+.events{background:var(--navy);color:var(--white);text-align:center;}
+.events .small-label{color:var(--gold);}
+.events h2{margin:25px 0 60px;}
+.event-info{max-width:900px;margin:auto;padding:50px 0;border-top:1px solid rgba(201,168,95,.35);border-bottom:1px solid rgba(201,168,95,.35);}
+.event-info h3{font-size:clamp(45px,8vw,110px);margin-bottom:22px;}
+.event-info p{color:#D8DCE3;font-size:17px;line-height:1.8;}
 
-.events .small-label { color: var(--gold); }
-.events h2 { margin: 25px 0 60px; }
+.media-list{max-width:1150px;margin:auto;}
+.media-row{display:grid;grid-template-columns:1fr 1fr;gap:35px;padding:45px 0;border-top:1px solid var(--line);}
+.media-row:last-child{border-bottom:1px solid var(--line);}
+.media-row h3{font-size:clamp(45px,7vw,110px);}
+.media-row p{max-width:420px;align-self:center;color:var(--muted);line-height:1.8;}
 
-.event-info {
-  max-width: 900px;
-  margin: auto;
-  padding: 50px 0;
-  border-top: 1px solid rgba(201,168,95,.35);
-  border-bottom: 1px solid rgba(201,168,95,.35);
-}
+.youtube-status{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:20px;}
+.youtube-status strong{color:var(--navy);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;}
+.youtube-status .live-label{color:#BC3039;}
+.youtube-status .small-label{color:var(--muted);}
 
-.event-info h3 {
-  font-size: clamp(45px,8vw,110px);
-  margin-bottom: 22px;
-}
+.youtube-video{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16 / 9;background:var(--navy);border-radius:6px;overflow:hidden;}
+.youtube-video iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;}
+.youtube-placeholder{padding:30px;text-align:center;color:var(--white);line-height:1.8;}
+.youtube-placeholder a{color:var(--gold);text-decoration:underline;text-underline-offset:4px;}
+.youtube-caption{margin-top:16px;color:var(--muted);font-size:14px;line-height:1.6;}
+.youtube-channel-link{display:inline-block;margin-top:18px;color:var(--navy);border-bottom:1px solid var(--gold);padding-bottom:6px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;}
+.youtube-channel-link:hover{color:var(--gold);}
 
-.event-info p {
-  color: #D8DCE3;
-  font-size: 17px;
-  line-height: 1.8;
-}
-
-.media-list { max-width: 1150px; margin: auto; }
-
-.media-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 35px;
-  padding: 45px 0;
-  border-top: 1px solid var(--line);
-}
-
-.media-row:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.media-row h3 {
-  font-size: clamp(45px,7vw,110px);
-}
-
-.media-row p {
-  max-width: 420px;
-  align-self: center;
-  color: var(--muted);
-  line-height: 1.8;
-}
-
-.youtube-status {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 20px;
-}
-
-.youtube-status strong {
-  color: var(--navy);
-  font-size: 13px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .07em;
-}
-
-.youtube-status .live-label { color: #BC3039; }
-.youtube-status .small-label { color: var(--muted); }
-
-.youtube-video {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: var(--navy);
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.youtube-video iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  border: 0;
-}
-
-.youtube-placeholder {
-  padding: 30px;
-  text-align: center;
-  color: var(--white);
-  line-height: 1.8;
-}
-
-.youtube-placeholder a {
-  color: var(--gold);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.youtube-caption {
-  margin-top: 16px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.youtube-channel-link {
-  display: inline-block;
-  margin-top: 18px;
-  color: var(--navy);
-  border-bottom: 1px solid var(--gold);
-  padding-bottom: 6px;
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-}
-
-.youtube-channel-link:hover { color: var(--gold); }
-
-.media-sermons {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,1.4fr);
-  gap: 45px;
-  align-items: start;
-}
-
-.media-sermons-heading {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-}
-
-.media-sermons-heading h3 {
-  font-size: clamp(45px,7vw,110px);
-  margin-bottom: 30px;
-}
-
-.media-sermons-heading .youtube-status {
-  margin-bottom: 10px;
-}
-
-.media-sermons-heading .youtube-channel-link {
-  margin-top: 12px;
-}
-
-.media-sermons-player {
-  width: 100%;
-  min-width: 0;
-}
-
-.media-sermons-player .youtube-video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 6px;
-}
-
-.media-sermons-player .youtube-caption {
-  max-width: none;
-  margin-top: 14px;
-  font-size: 13px;
-  color: var(--muted);
-}
+.media-sermons{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:45px;align-items:start;}
+.media-sermons-heading{display:flex;flex-direction:column;align-items:flex-start;min-width:0;}
+.media-sermons-heading h3{font-size:clamp(45px,7vw,110px);margin-bottom:30px;}
+.media-sermons-heading .youtube-status{margin-bottom:10px;}
+.media-sermons-heading .youtube-channel-link{margin-top:12px;}
+.media-sermons-player{width:100%;min-width:0;}
+.media-sermons-player .youtube-video{width:100%;aspect-ratio:16 / 9;border-radius:6px;}
+.media-sermons-player .youtube-caption{max-width:none;margin-top:14px;font-size:13px;color:var(--muted);}
 
 /* Giving */
 
-.giving { text-align: center; }
-.giving h2 { margin: 30px 0; }
-
-.giving p {
-  max-width: 650px;
-  margin: auto;
-  line-height: 1.9;
-}
-
-.giving-details {
-  max-width: 800px;
-  margin: 60px auto 0;
-  padding-top: 35px;
-  border-top: 1px solid var(--line);
-  overflow-wrap: anywhere;
-}
-
-.interac-logo {
-  display: block;
-  width: 80px;
-  max-width: 70%;
-  height: auto;
-  object-fit: contain;
-  margin: 0 auto 25px;
-}
-
-.etransfer-email a {
-  color: var(--navy);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-underline-offset: 5px;
-  cursor: copy;
-}
-
-.etransfer-email a:hover {
-  color: var(--gold);
-}
-
-#givingCopyStatus {
-  display: block;
-  min-height: 1.5em;
-  color: var(--muted);
-  font-size: 12px;
-}
+.giving{text-align:center;}
+.giving h2{margin:30px 0;}
+.giving p{max-width:650px;margin:auto;line-height:1.9;}
+.giving-details{max-width:800px;margin:60px auto 0;padding-top:35px;border-top:1px solid var(--line);overflow-wrap:anywhere;}
+.interac-logo{display:block;width:80px;max-width:70%;height:auto;object-fit:contain;margin:0 auto 25px;}
+.etransfer-email a{color:var(--navy);font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px;cursor:copy;}
+.etransfer-email a:hover{color:var(--gold);}
+#givingCopyStatus{display:block;min-height:1.5em;color:var(--muted);font-size:12px;}
 
 /* Contact and Footer */
 
-.contact {
-  background: var(--navy);
-  color: var(--white);
-  text-align: center;
-}
+.contact{background:var(--navy);color:var(--white);text-align:center;}
+.contact .small-label{color:var(--gold);}
+.contact h2{margin:30px 0 70px;}
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:35px;padding-top:40px;border-top:1px solid rgba(201,168,95,.35);}
+.contact-grid > div{display:flex;flex-direction:column;align-items:center;text-align:center;}
+.contact-grid h3{font-size:clamp(33px,4vw,55px);margin-bottom:30px;}
+.contact-grid p{color:#D8DCE3;line-height:1.8;text-align:center;overflow-wrap:anywhere;}
+.contact-grid a:hover{color:var(--gold);}
+.contact-link{display:inline-block;margin-top:20px;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.08em;text-decoration:underline;text-underline-offset:4px;}
 
-.contact .small-label { color: var(--gold); }
-.contact h2 { margin: 30px 0 70px; }
+footer{background:var(--navy);color:var(--white);padding:55px 0;}
+.footer-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 50px;margin-bottom:65px;justify-items:center;text-align:center;}
+.footer-top > div{display:flex;flex-direction:column;align-items:center;text-align:center;}
+.footer-top .small-label{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--gold);margin-bottom:30px;}
+.footer-top a,.footer-top > div > p:not(.small-label){font-family:var(--body);font-size:12px;font-weight:400;line-height:1.6;text-transform:uppercase;margin-bottom:16px;}
+.footer-top a:hover{color:var(--gold);}
+.footer-brand{font-family:var(--display);font-weight:900;font-size:clamp(70px,16vw,270px);line-height:.8;text-align:center;color:var(--white);}
+.footer-bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:20px;min-height:150px;margin-top:60px;padding-top:20px;font-size:11px;text-align:center;}
+.footer-bottom > span{justify-self:center;}
+.footer-logo{display:inline-flex;align-items:center;justify-content:center;justify-self:center;padding:0;margin:0;background:transparent;border:none;border-radius:0;box-shadow:none;line-height:0;}
+.footer-logo img{display:block;width:300px;height:130px;object-fit:contain;background:transparent;border:none;box-shadow:none;filter:drop-shadow(0 0 1px rgba(255,255,255,.8)) drop-shadow(0 0 3px rgba(255,255,255,.4));transition:filter .3s ease;}
+.footer-logo:hover img{filter:drop-shadow(0 0 2px rgba(255,255,255,.9)) drop-shadow(0 0 4px rgba(255,255,255,.5));}
 
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  align-items: start;
-  gap: 35px;
-  padding-top: 40px;
-  border-top: 1px solid rgba(201,168,95,.35);
-}
-
-.contact-grid > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.contact-grid h3 {
-  font-size: clamp(33px,4vw,55px);
-  margin-bottom: 30px;
-}
-
-.contact-grid p {
-  color: #D8DCE3;
-  line-height: 1.8;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-.contact-grid a:hover { color: var(--gold); }
-
-.contact-link {
-  display: inline-block;
-  margin-top: 20px;
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .08em;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-footer {
-  background: var(--navy);
-  color: var(--white);
-  padding: 55px 0;
-}
-
-.footer-top {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 40px 50px;
-  margin-bottom: 65px;
-  justify-items: center;
-  text-align: center;
-}
-
-.footer-top > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.footer-top .small-label {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .14em;
-  color: var(--gold);
-  margin-bottom: 30px;
-}
-
-.footer-top a,
-.footer-top > div > p:not(.small-label) {
-  font-family: var(--body);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.6;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-
-.footer-top a:hover { color: var(--gold); }
-
-.footer-brand {
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: clamp(70px,16vw,270px);
-  line-height: .8;
-  text-align: center;
-  color: var(--white);
-}
-
-.footer-bottom {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  align-items: center;
-  gap: 20px;
-  min-height: 150px;
-  margin-top: 60px;
-  padding-top: 20px;
-  font-size: 11px;
-  text-align: center;
-}
-
-.footer-bottom > span {
-  justify-self: center;
-}
-
-.footer-logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  justify-self: center;
-  padding: 0;
-  margin: 0;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  line-height: 0;
-}
-
-.footer-logo img {
-  display: block;
-  width: 300px;
-  height: 130px;
-  object-fit: contain;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  filter:
-    drop-shadow(0 0 1px rgba(255,255,255,.8))
-    drop-shadow(0 0 3px rgba(255,255,255,.4));
-  transition: filter .3s ease;
-}
-
-.footer-logo:hover img {
-  filter:
-    drop-shadow(0 0 2px rgba(255,255,255,.9))
-    drop-shadow(0 0 4px rgba(255,255,255,.5));
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(70px);
-  transition: opacity .8s ease,transform .8s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+.reveal{opacity:0;transform:translateY(70px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
 
 /* Responsive */
 
 @media (max-width:850px) {
-
-  .section { padding: 95px 0; }
-  .hero-title { font-size: clamp(67px,14vw,125px); }
-  .contact-grid { grid-template-columns: 1fr; }
-
-  .media-row {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .media-sermons {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .media-sermons-heading h3 {
-    margin-bottom: 20px;
-  }
-
-  .leader {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .scripture-content h2 {
-    font-size: clamp(35px,7vw,66px);
-  }
+  .section{padding:95px 0;}
+  .hero-title{font-size:clamp(67px,14vw,125px);}
+  .contact-grid{grid-template-columns:1fr;}
+  .media-row{grid-template-columns:1fr;gap:12px;}
+  .media-sermons{grid-template-columns:1fr;gap:30px;}
+  .media-sermons-heading h3{margin-bottom:20px;}
+  .leader{grid-template-columns:1fr;gap:10px;}
+  .scripture-content h2{font-size:clamp(35px,7vw,66px);}
 }
 
 @media (max-width:650px) {
+  html{scroll-behavior:auto;}
+  .header{height:82px;background:var(--white);backdrop-filter:none;-webkit-backdrop-filter:none;}
+  .logo-mark{width:min(220px,61vw);height:78px;}
+  .menu-word{display:none;}
+  .hero-scroll{height:125svh;}
+  .hero-sticky{height:100svh;min-height:0;padding-top:82px;}
+  .hero-title{font-size:clamp(55px,13vw,85px);margin-bottom:35px;}
+  .hero-kicker{font-size:10px;}
+  .hero-bottom{gap:15px 25px;}
+  .bracket-link{font-size:10px;}
+  .hero-line:nth-child(1){transform:translateX(calc(var(--hero-p,0) * -3.5vw));}
+  .hero-line:nth-child(2){transform:translateX(calc(var(--hero-p,0) * 3vw));}
+  .hero-line:nth-child(3){transform:translateX(calc(var(--hero-p,0) * -2.5vw));}
+  .hero-line:nth-child(4){transform:translateX(calc(var(--hero-p,0) * 3.5vw));}
+  .story{height:215svh;}
+  .story-sticky{min-height:0;}
+  .story-content{height:65%;}
+  .story-frame h2{font-size:clamp(54px,12vw,95px);}
+  .display,.intro h2{font-size:clamp(58px,14vw,95px);}
+  .scripture-section{padding:100px 15px;}
+  .scripture-content h2{font-size:clamp(32px,8vw,55px);}
+  .ministry-item h3{font-size:clamp(34px,9vw,65px);}
+  .section-heading{margin-bottom:50px;}
+  .leader.pastoral-leader{padding:32px 0 36px;gap:24px;}
+  .pastoral-team{gap:12px;}
 
-  html { scroll-behavior: auto; }
-
-  .header {
-    height: 82px;
-    background: var(--white);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-
-  .logo-mark {
-    width: min(220px,61vw);
-    height: 78px;
-  }
-
-  .menu-word { display: none; }
-  .hero-scroll { height: 125svh; }
-
-  .hero-sticky {
-    height: 100svh;
-    min-height: 0;
-    padding-top: 82px;
-  }
-
-  .hero-title {
-    font-size: clamp(55px,13vw,85px);
-    margin-bottom: 35px;
-  }
-
-  .hero-kicker { font-size: 10px; }
-  .hero-bottom { gap: 15px 25px; }
-  .bracket-link { font-size: 10px; }
-
-  .hero-line:nth-child(1) {
-    transform: translateX(calc(var(--hero-p,0) * -3.5vw));
-  }
-
-  .hero-line:nth-child(2) {
-    transform: translateX(calc(var(--hero-p,0) * 3vw));
-  }
-
-  .hero-line:nth-child(3) {
-    transform: translateX(calc(var(--hero-p,0) * -2.5vw));
-  }
-
-  .hero-line:nth-child(4) {
-    transform: translateX(calc(var(--hero-p,0) * 3.5vw));
-  }
-
-  .story { height: 215svh; }
-  .story-sticky { min-height: 0; }
-  .story-content { height: 65%; }
-
-  .story-frame h2 {
-    font-size: clamp(54px,12vw,95px);
-  }
-
-  .display,
-  .intro h2 {
-    font-size: clamp(58px,14vw,95px);
-  }
-
-  .scripture-section {
-    padding: 100px 15px;
-  }
-
-  .scripture-content h2 {
-    font-size: clamp(32px,8vw,55px);
-  }
-
-  .ministry-item h3 {
-    font-size: clamp(34px,9vw,65px);
-  }
-
-  .section-heading { margin-bottom: 50px; }
-
-  .leader.pastoral-leader {
-    padding: 32px 0 36px;
-    gap: 24px;
-  }
-
-  .pastoral-team { gap: 12px; }
-
-  .elder-team .pastoral-profile:last-child:nth-child(odd) {
-    width: calc((100% - 12px) / 2);
+  .elder-team .pastoral-profile:last-child:nth-child(odd){
+    width:calc((100% - 12px) / 2);
   }
 
   .pastoral-profile figcaption {
-    font-size: clamp(20px,5.5vw,30px);
-    margin-top: 15px;
+    font-size:clamp(20px,5.5vw,30px);
+    margin-top:15px;
   }
 
-  .youtube-status {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .media-sermons { gap: 25px; }
-
-  .media-sermons-heading h3 {
-    font-size: clamp(45px,11vw,75px);
-  }
-
-  .footer-top {
-    grid-template-columns: 1fr;
-    row-gap: 35px;
-    border-top: 1px solid rgba(201,168,95,.35);
-    padding-top: 40px;
-  }
-
-  .footer-brand {
-    font-size: clamp(65px,17vw,120px);
-  }
-
-  .footer-bottom {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 22px;
-    min-height: auto;
-  }
-
-  .footer-logo {
-    padding: 0;
-    background: transparent;
-    border: none;
-  }
-
-  .footer-logo img {
-    width: 240px;
-    height: 145px;
-  }
-
-  .reveal {
-    transform: translateY(20px);
-    transition: opacity .45s ease-out,transform .45s ease-out;
-  }
+  .youtube-status{align-items:flex-start;flex-direction:column;}
+  .media-sermons{gap:25px;}
+  .media-sermons-heading h3{font-size:clamp(45px,11vw,75px);}
+  .footer-top{grid-template-columns:1fr;row-gap:35px;border-top:1px solid rgba(201,168,95,.35);padding-top:40px;}
+  .footer-brand{font-size:clamp(65px,17vw,120px);}
+  .footer-bottom{grid-template-columns:1fr;justify-items:center;gap:22px;min-height:auto;}
+  .footer-logo{padding:0;background:transparent;border:none;}
+  .footer-logo img{width:240px;height:145px;}
+  .reveal{transform:translateY(20px);transition:opacity .45s ease-out,transform .45s ease-out;}
 }
 
 @media (max-width:600px) {
+  .deacon-team {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:24px 14px;
+  }
+
+  .deacon-team > .pastoral-profile:nth-child(3) {
+    grid-column:1 / -1;
+    width:calc((100% - 14px) / 2);
+    justify-self:center;
+  }
+
+  .deacon-names-only {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:24px 14px;
+  }
+
+  .deacon-names-only li {
+    font-size:clamp(20px,5.5vw,30px);
+  }
+
+  .deacon-names-only li:last-child {
+    grid-column:1 / -1;
+  }
 
   .deaconess-team {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 24px 14px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:24px 14px;
   }
 
   .deaconess-team .pastoral-profile:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    width: calc((100% - 14px) / 2);
-    justify-self: center;
+    grid-column:1 / -1;
+    width:calc((100% - 14px) / 2);
+    justify-self:center;
   }
 }
 
 @media (prefers-reduced-motion:reduce) {
-
   *,*::before,*::after {
-    scroll-behavior: auto !important;
-    animation: none !important;
-    transition: none !important;
+    scroll-behavior:auto !important;
+    animation:none !important;
+    transition:none !important;
   }
 
   .reveal {
-    opacity: 1 !important;
-    transform: none !important;
+    opacity:1 !important;
+    transform:none !important;
   }
 }
 </style>
@@ -1163,8 +428,7 @@ footer {
       <img src="top-logo1.png"
         class="logo-mark"
         alt="Church of Pentecost and PIWC Victory Montréal combined logo"
-        width="320"
-        height="95">
+        width="320" height="95">
     </a>
 
     <button class="menu-button" id="menuButton"
@@ -1178,15 +442,12 @@ footer {
         <span></span>
         <span></span>
       </span>
-
     </button>
 
   </div>
 </header>
 
-<nav class="menu-overlay" id="menuOverlay"
-  aria-label="Main navigation" inert>
-
+<nav class="menu-overlay" id="menuOverlay" aria-label="Main navigation" inert>
   <div class="menu-list">
     <a href="#home">HOME</a>
     <a href="#about">ABOUT</a>
@@ -1197,7 +458,6 @@ footer {
     <a href="#giving">GIVING</a>
     <a href="#contact">CONTACT</a>
   </div>
-
 </nav>
 
 <main>
@@ -1206,9 +466,7 @@ footer {
   <div class="hero-sticky">
     <div class="container hero-inner">
 
-      <p class="hero-kicker">
-        WELCOME TO PIWC VICTORY MONTRÉAL
-      </p>
+      <p class="hero-kicker">WELCOME TO PIWC VICTORY MONTRÉAL</p>
 
       <h1 class="hero-title">
         <span class="hero-line">FUEL THE</span>
@@ -1218,17 +476,9 @@ footer {
       </h1>
 
       <div class="hero-bottom">
-        <a class="bracket-link" href="#contact">
-          PLAN YOUR VISIT
-        </a>
-
-        <a class="bracket-link" href="#ministries">
-          GET CONNECTED
-        </a>
-
-        <a class="bracket-link" href="#media">
-          WATCH SERMONS
-        </a>
+        <a class="bracket-link" href="#contact">PLAN YOUR VISIT</a>
+        <a class="bracket-link" href="#ministries">GET CONNECTED</a>
+        <a class="bracket-link" href="#media">WATCH SERMONS</a>
       </div>
 
       <p class="scroll-indicator">SCROLL TO EXPLORE ↓</p>
@@ -1258,10 +508,7 @@ footer {
 
     </div>
 
-    <div class="story-counter" id="storyCounter">
-      01 / 03
-    </div>
-
+    <div class="story-counter" id="storyCounter">01 / 03</div>
     <div class="story-progress"><span></span></div>
 
   </div>
@@ -1321,7 +568,6 @@ footer {
           <h3>MEN'S MINISTRY</h3>
           <span class="plus">+</span>
         </summary>
-
         <p class="ministry-description">
           A place for men to grow in faith,
           develop leadership, and encourage one another.
@@ -1333,7 +579,6 @@ footer {
           <h3>YOUTH MINISTRY</h3>
           <span class="plus">+</span>
         </summary>
-
         <p class="ministry-description">
           Connecting and equipping the next generation
           to grow in faith and discover their purpose.
@@ -1345,7 +590,6 @@ footer {
           <h3>WOMEN'S MINISTRY</h3>
           <span class="plus">+</span>
         </summary>
-
         <p class="ministry-description">
           Building a community of women through
           fellowship, encouragement, and spiritual growth.
@@ -1357,7 +601,6 @@ footer {
           <h3>CHILDREN'S MINISTRY</h3>
           <span class="plus">+</span>
         </summary>
-
         <p class="ministry-description">
           Providing a welcoming environment where
           children can learn and grow in their faith.
@@ -1379,7 +622,6 @@ footer {
     <div class="leaders">
 
       <div class="leader pastoral-leader">
-
         <h3>DISTRICT PASTOR AND WIFE</h3>
 
         <div class="pastoral-team">
@@ -1388,12 +630,9 @@ footer {
             <div class="pastoral-portrait">
               <img src="NVSN7177.webp"
                 alt="Pastor Yaw Osei"
-                width="1000"
-                height="1000"
-                loading="eager"
-                decoding="async">
+                width="1000" height="1000"
+                loading="eager" decoding="async">
             </div>
-
             <figcaption>Pastor Yaw Osei</figcaption>
           </figure>
 
@@ -1401,21 +640,16 @@ footer {
             <div class="pastoral-portrait">
               <img src="NVSN7190.webp"
                 alt="Mrs. Theresa Osei"
-                width="1000"
-                height="1000"
-                loading="eager"
-                decoding="async">
+                width="1000" height="1000"
+                loading="eager" decoding="async">
             </div>
-
             <figcaption>Mrs. Theresa Osei</figcaption>
           </figure>
 
         </div>
-
       </div>
 
       <div class="leader pastoral-leader">
-
         <h3>PRESIDING ELDER</h3>
 
         <div class="pastoral-team presiding-team">
@@ -1424,35 +658,49 @@ footer {
             <div class="pastoral-portrait">
               <img src="NVSN6513.webp"
                 alt="Lawrence Berko"
-                width="1000"
-                height="1000"
-                loading="eager"
-                decoding="async">
+                width="1000" height="1000"
+                loading="eager" decoding="async">
             </div>
-
             <figcaption>Lawrence Berko</figcaption>
           </figure>
 
         </div>
-
       </div>
 
-      <div class="leader pastoral-leader">
+      <!-- Elders -->
 
+      <div class="leader pastoral-leader">
         <h3>ELDERS</h3>
 
         <div class="pastoral-team elder-team">
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
+              <img src="kofi-asare.webp"
+                alt="Kofi Asare"
+                width="1000" height="1000"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption>Kofi Asare</figcaption>
+          </figure>
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait">
+              <img src="jean-defirst.webp"
+                alt="Jean Defirst"
+                width="1000" height="1000"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption>Jean Defirst</figcaption>
+          </figure>
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait">
               <img src="NVSN6540.webp"
                 alt="Justice Opoku"
-                width="1000"
-                height="1000"
-                loading="eager"
-                decoding="async">
+                width="1000" height="1000"
+                loading="eager" decoding="async">
             </div>
-
             <figcaption>Justice Opoku</figcaption>
           </figure>
 
@@ -1460,21 +708,18 @@ footer {
             <div class="pastoral-portrait">
               <img src="elder-charles-yeboah.webp"
                 alt="Charles Yeboah"
-                width="1000"
-                height="1000"
-                loading="eager"
-                decoding="async">
+                width="1000" height="1000"
+                loading="eager" decoding="async">
             </div>
-
             <figcaption>Charles Yeboah</figcaption>
           </figure>
 
         </div>
-
       </div>
 
-      <div class="leader pastoral-leader">
+      <!-- Deacons -->
 
+      <div class="leader pastoral-leader">
         <h3>DEACONS</h3>
 
         <div class="pastoral-team deacon-team">
@@ -1483,34 +728,44 @@ footer {
             <div class="pastoral-portrait">
               <img src="NVSN6585.webp"
                 alt="Kwame Aboagye"
-                width="1000"
-                height="1000"
-                loading="eager"
-                decoding="async">
+                width="1000" height="1000"
+                loading="eager" decoding="async">
             </div>
-
             <figcaption>Kwame Aboagye</figcaption>
+          </figure>
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait">
+              <img src="richard-donkor.webp"
+                alt="Richard Donkor"
+                width="1000" height="1000"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption>Richard Donkor</figcaption>
           </figure>
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
               <img src="NVSN6412-Edit.webp"
                 alt="Solomon Huno"
-                width="1000"
-                height="1000"
-                loading="eager"
-                decoding="async">
+                width="1000" height="1000"
+                loading="eager" decoding="async">
             </div>
-
             <figcaption>Solomon Huno</figcaption>
           </figure>
 
-        </div>
+          <ul class="deacon-names-only" aria-label="Additional deacons">
+            <li>Steven Okyere</li>
+            <li>Arnauld Tuhadi</li>
+            <li>Wed Wedundu</li>
+          </ul>
 
+        </div>
       </div>
 
-      <div class="leader pastoral-leader">
+      <!-- Deaconesses -->
 
+      <div class="leader pastoral-leader">
         <h3>DEACONESSES</h3>
 
         <div class="pastoral-team deaconess-team">
@@ -1519,12 +774,9 @@ footer {
             <div class="pastoral-portrait">
               <img src="NVSN6589.webp"
                 alt="Barbara Aboagye"
-                width="1000"
-                height="1000"
-                loading="eager"
-                decoding="async">
+                width="1000" height="1000"
+                loading="eager" decoding="async">
             </div>
-
             <figcaption>Barbara Aboagye</figcaption>
           </figure>
 
@@ -1532,25 +784,39 @@ footer {
             <div class="pastoral-portrait">
               <img src="NVSN6605.webp"
                 alt="Britanny Acheampong"
-                width="1000"
-                height="1000"
-                loading="eager"
-                decoding="async">
+                width="1000" height="1000"
+                loading="eager" decoding="async">
             </div>
-
             <figcaption>Britanny Acheampong</figcaption>
+          </figure>
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait">
+              <img src="joyce-agyei-baffour.webp"
+                alt="Joyce Agyei-Baffour"
+                width="1000" height="1000"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption>Joyce Agyei-Baffour</figcaption>
+          </figure>
+
+          <figure class="pastoral-profile">
+            <div class="pastoral-portrait">
+              <img src="angela-ahenkorah.webp"
+                alt="Angela Ahenkorah"
+                width="1000" height="1000"
+                loading="eager" decoding="async">
+            </div>
+            <figcaption>Angela Ahenkorah</figcaption>
           </figure>
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
               <img src="NVSN7083.webp"
                 alt="Chelsea Boahen"
-                width="1000"
-                height="1000"
-                loading="eager"
-                decoding="async">
+                width="1000" height="1000"
+                loading="eager" decoding="async">
             </div>
-
             <figcaption>Chelsea Boahen</figcaption>
           </figure>
 
@@ -1558,12 +824,9 @@ footer {
             <div class="pastoral-portrait">
               <img src="NVSN6560.webp"
                 alt="Joelle Defirst"
-                width="1000"
-                height="1000"
-                loading="eager"
-                decoding="async">
+                width="1000" height="1000"
+                loading="eager" decoding="async">
             </div>
-
             <figcaption>Joelle Defirst</figcaption>
           </figure>
 
@@ -1571,12 +834,9 @@ footer {
             <div class="pastoral-portrait">
               <img src="NVSN6444.webp"
                 alt="Cynthia Duku"
-                width="1000"
-                height="1000"
-                loading="eager"
-                decoding="async">
+                width="1000" height="1000"
+                loading="eager" decoding="async">
             </div>
-
             <figcaption>Cynthia Duku</figcaption>
           </figure>
 
@@ -1584,12 +844,9 @@ footer {
             <div class="pastoral-portrait">
               <img src="NVSN6452.webp"
                 alt="Edlyn Huno"
-                width="1000"
-                height="1000"
-                loading="eager"
-                decoding="async">
+                width="1000" height="1000"
+                loading="eager" decoding="async">
             </div>
-
             <figcaption>Edlyn Huno</figcaption>
           </figure>
 
@@ -1597,12 +854,9 @@ footer {
             <div class="pastoral-portrait">
               <img src="NVSN6468.webp"
                 alt="Francoise Massimassi"
-                width="1000"
-                height="1000"
-                loading="eager"
-                decoding="async">
+                width="1000" height="1000"
+                loading="eager" decoding="async">
             </div>
-
             <figcaption>Francoise Massimassi</figcaption>
           </figure>
 
@@ -1610,12 +864,9 @@ footer {
             <div class="pastoral-portrait">
               <img src="NVSN6489.webp"
                 alt="Marcelee Nsiah"
-                width="1000"
-                height="1000"
-                loading="eager"
-                decoding="async">
+                width="1000" height="1000"
+                loading="eager" decoding="async">
             </div>
-
             <figcaption>Marcelee Nsiah</figcaption>
           </figure>
 
@@ -1623,17 +874,13 @@ footer {
             <div class="pastoral-portrait">
               <img src="NVSN6440.webp"
                 alt="Rhoda Owusu-Afriyie"
-                width="1000"
-                height="1000"
-                loading="eager"
-                decoding="async">
+                width="1000" height="1000"
+                loading="eager" decoding="async">
             </div>
-
             <figcaption>Rhoda Owusu-Afriyie</figcaption>
           </figure>
 
         </div>
-
       </div>
 
     </div>
@@ -1648,7 +895,6 @@ footer {
 
     <div class="event-info reveal">
       <h3>UPCOMING EVENTS.</h3>
-
       <p>
         Find out what's happening at PIWC Victory Montréal.
         Upcoming events and church announcements
@@ -1715,7 +961,6 @@ footer {
 
       <div class="media-row reveal">
         <h3>PHOTO GALLERY.</h3>
-
         <p>
           Discover special moments from our church
           gatherings and events. Coming soon.
@@ -1732,6 +977,7 @@ footer {
   <div class="container">
 
     <p class="small-label reveal">05 / GIVING</p>
+
     <h2 class="display reveal">GIVE WITH<br>PURPOSE.</h2>
 
     <p class="reveal">
@@ -1760,8 +1006,8 @@ footer {
         <span id="givingCopyStatus" role="status" aria-live="polite"></span>
 
       </p>
-
     </div>
+
   </div>
 </section>
 
@@ -1774,7 +1020,6 @@ footer {
     <div class="contact-grid">
 
       <div class="reveal">
-
         <h3>VISIT US.</h3>
 
         <p>
@@ -1791,11 +1036,9 @@ footer {
             GET DIRECTIONS
           </a>
         </p>
-
       </div>
 
       <div class="reveal">
-
         <h3>JOIN US.</h3>
 
         <p>
@@ -1808,11 +1051,9 @@ footer {
           <strong>Friday Prayer Meeting</strong><br>
           7:30 PM – 9:00 PM
         </p>
-
       </div>
 
       <div class="reveal">
-
         <h3>CONNECT.</h3>
 
         <p>
@@ -1825,7 +1066,6 @@ footer {
           Montréal Church Office<br>
           <a href="tel:+15142789716">(514) 278-9716</a>
         </p>
-
       </div>
 
     </div>
@@ -1856,7 +1096,6 @@ footer {
       </div>
 
       <div>
-
         <p class="small-label">SOCIALS</p>
 
         <a href="https://www.facebook.com/101355061618367/"
@@ -1876,7 +1115,6 @@ footer {
           rel="noopener noreferrer">
           Instagram
         </a>
-
       </div>
 
     </div>
@@ -1885,23 +1123,17 @@ footer {
 
     <div class="footer-bottom">
 
-      <a class="footer-logo"
-        href="#home"
-        aria-label="PIWC Victory Montréal home">
-
+      <a class="footer-logo" href="#home" aria-label="PIWC Victory Montréal home">
         <img src="piwc-logo2.png"
           alt="Original PIWC Montréal logo"
-          width="300"
-          height="130"
+          width="300" height="130"
           loading="lazy">
-
       </a>
 
       <span>FUEL THE FIRE AND WALK IN VICTORY.</span>
       <span>© <span id="year"></span></span>
 
     </div>
-
   </div>
 </footer>
 
@@ -1914,9 +1146,9 @@ const menuOverlay = document.getElementById("menuOverlay");
 const menuWord = document.getElementById("menuWord");
 
 function setMenu(open) {
-
   menuOverlay.classList.toggle("open",open);
   document.body.classList.toggle("menu-open",open);
+
   menuWord.textContent = open ? "CLOSE" : "MENU";
 
   menuButton.setAttribute("aria-expanded",String(open));
@@ -1945,6 +1177,7 @@ document.addEventListener("keydown",event => {
   if (event.key === "Escape") setMenu(false);
 });
 
+
 /* Reveal */
 
 const reduceMotion = window.matchMedia(
@@ -1956,28 +1189,22 @@ const reveals = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window && !reduceMotion) {
 
   const observer = new IntersectionObserver(entries => {
-
     entries.forEach(entry => {
-      entry.target.classList.toggle(
-        "visible",
-        entry.isIntersecting
-      );
+      entry.target.classList.toggle("visible",entry.isIntersecting);
     });
-
   },{
-    threshold: .08,
-    rootMargin: "0px 0px -25px 0px"
+    threshold:.08,
+    rootMargin:"0px 0px -25px 0px"
   });
 
   reveals.forEach(element => observer.observe(element));
 
 } else {
 
-  reveals.forEach(element => {
-    element.classList.add("visible");
-  });
+  reveals.forEach(element => element.classList.add("visible"));
 
 }
+
 
 /* Scroll Animations */
 
@@ -1991,7 +1218,6 @@ function clamp(value,min=0,max=1) {
 }
 
 function progressOf(element) {
-
   const rect = element.getBoundingClientRect();
 
   const distance = Math.max(
@@ -2036,6 +1262,7 @@ function animateStory(progress,mobile) {
 
   storyCounter.textContent =
     `${String(step).padStart(2,"0")} / 03`;
+
 }
 
 let ticking = false;
@@ -2079,7 +1306,9 @@ function updateScrollAnimations() {
     );
 
     animateStory(progress,mobile);
+
   }
+
 }
 
 function requestUpdate() {
@@ -2089,18 +1318,17 @@ function requestUpdate() {
   ticking = true;
 
   requestAnimationFrame(() => {
-
     updateScrollAnimations();
-
     ticking = false;
-
   });
+
 }
 
 window.addEventListener("scroll",requestUpdate,{passive:true});
 window.addEventListener("resize",requestUpdate);
 
 updateScrollAnimations();
+
 
 /* YouTube */
 
@@ -2122,7 +1350,6 @@ function showYouTubeFallback() {
   youtubeVideo.innerHTML = `
     <div class="youtube-placeholder">
       <p>Watch our sermons and live services on YouTube.</p>
-
       <p style="margin-top:16px;">
         <a href="https://www.youtube.com/@piwcvictorymtl"
           target="_blank"
@@ -2132,6 +1359,7 @@ function showYouTubeFallback() {
       </p>
     </div>
   `;
+
 }
 
 async function updateYouTube() {
@@ -2139,7 +1367,7 @@ async function updateYouTube() {
   try {
 
     const response = await fetch("/api/youtube",{
-      cache: "no-store"
+      cache:"no-store"
     });
 
     if (!response.ok) {
@@ -2191,11 +1419,13 @@ async function updateYouTube() {
     showYouTubeFallback();
 
   }
+
 }
 
 updateYouTube();
 
 setInterval(updateYouTube,5*60*1000);
+
 
 /* Footer and Giving */
 
@@ -2218,9 +1448,7 @@ givingEmail.addEventListener("click",async event => {
     givingCopyStatus.textContent = "✓ Email copied!";
 
     window.setTimeout(() => {
-
       givingCopyStatus.textContent = "";
-
     },2200);
 
   } catch (error) {
@@ -2238,7 +1466,9 @@ givingEmail.addEventListener("click",async event => {
     selection.addRange(range);
 
   }
+
 });
+
 
 /* Portrait Animation */
 
@@ -2265,14 +1495,13 @@ if (!reduceMotion) {
     img.addEventListener("animationend",event => {
 
       if (event.animationName === "portraitTapBounce") {
-
         portrait.classList.remove("is-tapped");
-
       }
 
     });
 
   });
+
 }
 
 </script>
