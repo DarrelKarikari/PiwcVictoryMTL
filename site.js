@@ -492,3 +492,657 @@ if (!reduceMotion) {
   });
 
 }
+
+/* PIWC CURTAIN MENU V2 */
+
+(() => {
+
+  function installCurtain() {
+
+    const menu = document.getElementById("menuOverlay");
+    const button = document.getElementById("menuButton");
+    const list = menu?.querySelector(".menu-list");
+
+    if (!menu || !button || !list) return false;
+
+    if (menu.classList.contains("curtain-menu")) return true;
+
+
+    const hover = matchMedia(
+      "(min-width: 1050px) and (hover: hover) and (pointer: fine)"
+    );
+
+    const reduced = matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+
+    /* Navigation links */
+
+    const pages = [
+
+      ["HOME", "index.html#home", []],
+
+      ["ABOUT US", "about.html", [
+
+        ["Our Beliefs & Tenets", "about.html#beliefs"],
+
+        ["Leadership", "leadership.html"],
+
+        ["2027 Theme", "theme.html"]
+
+      ]],
+
+      ["MINISTRIES", "ministries.html", [
+
+        ["Men’s Ministry", "ministries.html#men"],
+
+        ["Women’s Ministry", "ministries.html#women"],
+
+        ["Youth & PENSA", "ministries.html#youth"],
+
+        ["Children’s Ministry", "ministries.html#children"],
+
+        ["Evangelism & Outreach", "ministries.html#evangelism"]
+
+      ]],
+
+      ["PLAN MY VISIT", "plan-my-visit.html", [
+
+        ["What to Expect", "plan-my-visit.html#what-to-expect"],
+
+        ["Parking & Accessibility", "plan-my-visit.html#visit-details"]
+
+      ]],
+
+      ["MEDIA", "index.html#media", [
+
+        ["YouTube Channel", "https://www.youtube.com/@piwcvictorymtl"]
+
+      ]],
+
+      ["GIVING", "index.html#giving", []],
+
+      ["CONTACT", "index.html#contact", [
+
+        ["Email the Church", "mailto:victoryassembly@pentecost.ca"],
+
+        ["Church Office", "tel:+15142789716"],
+
+        ["WhatsApp", "https://wa.me/15147271147"]
+
+      ]]
+
+    ];
+
+
+    /* Preserve existing navigation links */
+
+    const oldLinks = new Map(
+
+      [...list.querySelectorAll("a")].map(
+        a => [a.getAttribute("href"), a]
+      )
+
+    );
+
+
+    function makeLink(label, href) {
+
+      const a = oldLinks.get(href) ||
+        document.createElement("a");
+
+      a.href = href;
+      a.textContent = label;
+
+      if (href.startsWith("https://")) {
+
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+
+      }
+
+      return a;
+
+    }
+
+
+    list.replaceChildren();
+
+    menu.classList.add("curtain-menu");
+
+
+    /* Build the navigation */
+
+    const entries = pages.map(([title, href, subpages], i) => {
+
+      const entry = document.createElement("div");
+
+      entry.className = "curtain-entry";
+
+      entry.style.setProperty(
+        "--enter",
+        (160 + i * 100) + "ms"
+      );
+
+      entry.style.setProperty(
+        "--leave",
+        (235 + (pages.length - 1 - i) * 38) + "ms"
+      );
+
+
+      const mask = document.createElement("div");
+
+      mask.className = "curtain-mask";
+
+
+      const head = document.createElement("div");
+
+      head.className = "curtain-head";
+
+
+      const primary = makeLink(title, href);
+
+      primary.classList.add("curtain-primary");
+
+
+      head.append(primary);
+      mask.append(head);
+      entry.append(mask);
+
+
+      /* Secondary links */
+
+      if (subpages.length) {
+
+        const toggle = document.createElement("button");
+
+        toggle.type = "button";
+
+        toggle.className = "curtain-toggle";
+
+        toggle.setAttribute(
+          "aria-label",
+          title + " submenu"
+        );
+
+        toggle.setAttribute("aria-expanded", "false");
+
+        toggle.setAttribute(
+          "aria-controls",
+          "curtain-subnav-" + i
+        );
+
+        toggle.innerHTML =
+          '<span aria-hidden="true">+</span>';
+
+        head.append(toggle);
+
+
+        const subnav = document.createElement("div");
+
+        subnav.className = "curtain-subnav";
+
+        subnav.id = "curtain-subnav-" + i;
+
+        subnav.inert = true;
+
+
+        subpages.forEach(([label, url]) => {
+
+          subnav.append(makeLink(label, url));
+
+        });
+
+        entry.append(subnav);
+
+
+        toggle.addEventListener("click", () => {
+
+          expand(
+
+            entry.classList.contains("is-expanded")
+              ? null
+              : entry
+
+          );
+
+        });
+
+      }
+
+
+      /* Desktop hover */
+
+      entry.addEventListener("pointerenter", e => {
+
+        if (hover.matches && e.pointerType === "mouse") {
+
+          expand(subpages.length ? entry : null);
+
+        }
+
+      });
+
+
+      entry.addEventListener("pointerleave", e => {
+
+        if (
+
+          hover.matches &&
+          e.pointerType === "mouse" &&
+          !entry.contains(document.activeElement)
+
+        ) {
+
+          if (entry.classList.contains("is-expanded")) {
+
+            expand(null);
+
+          }
+
+        }
+
+      });
+
+
+      entry.addEventListener("focusout", e => {
+
+        if (
+
+          hover.matches &&
+          !entry.contains(e.relatedTarget) &&
+          !entry.matches(":hover") &&
+          entry.classList.contains("is-expanded")
+
+        ) {
+
+          expand(null);
+
+        }
+
+      });
+
+
+      list.append(entry);
+
+      return entry;
+
+    });
+
+
+    /* Expand one submenu at a time */
+
+    function expand(target) {
+
+      entries.forEach(entry => {
+
+        const subnav = entry.querySelector(".curtain-subnav");
+
+        const toggle = entry.querySelector(".curtain-toggle");
+
+        const expanded = Boolean(subnav && entry === target);
+
+        entry.classList.toggle("is-expanded", expanded);
+
+        if (subnav) subnav.inert = !expanded;
+
+        if (toggle) {
+
+          toggle.setAttribute(
+            "aria-expanded",
+            String(expanded)
+          );
+
+        }
+
+      });
+
+    }
+
+
+    hover.addEventListener("change", () => expand(null));
+
+
+    /* Social media icons */
+
+    const socials = document.createElement("div");
+
+    socials.className = "curtain-socials";
+
+    socials.innerHTML = `
+
+      <a href="https://www.instagram.com/piwcvictorymtl/"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Instagram (opens in a new tab)">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+
+          <rect x="3" y="3"
+                width="18" height="18" rx="5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"/>
+
+          <circle cx="12" cy="12" r="4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"/>
+
+          <circle cx="17.5" cy="6.5" r="1.3"/>
+
+        </svg>
+
+      </a>
+
+
+      <a href="https://www.youtube.com/@piwcvictorymtl/"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="YouTube (opens in a new tab)">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+
+          <rect x="2" y="5"
+                width="20" height="14" rx="4"/>
+
+          <path d="m10 8.5 6 3.5-6 3.5Z"
+                fill="var(--icon-cutout, var(--navy))"/>
+
+        </svg>
+
+      </a>
+
+
+      <a href="https://www.facebook.com/101355061618367/"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Facebook (opens in a new tab)">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+
+          <path d="M14 22v-9h3l.5-4H14V7c0-1.2.4-2
+                   2-2h2V1.4A23 23 0 0 0 15 1c-3.1
+                   0-5 1.9-5 5.4V9H7v4h3v9Z"/>
+
+        </svg>
+
+      </a>
+
+    `;
+
+
+    /* Social icons follow the final navigation title */
+
+    const socialStart =
+      160 + (pages.length - 1) * 100 + 380 + 40;
+
+
+    socials.querySelectorAll("a").forEach((a, i, links) => {
+
+      a.style.setProperty(
+        "--enter",
+        (socialStart + i * 80) + "ms"
+      );
+
+      a.style.setProperty(
+        "--leave",
+        ((links.length - 1 - i) * 35) + "ms"
+      );
+
+    });
+
+
+    menu.querySelector(".menu-socials")?.remove();
+
+    menu.append(socials);
+
+
+    /* Consistent active-page highlighting */
+
+    function route(value) {
+
+      const url = new URL(value, location.href);
+
+      if (url.origin !== location.origin) return null;
+
+      const path = url.pathname
+
+        .replace(/\/index(?:\.html)?$/i, "/")
+
+        .replace(/\.html$/i, "")
+
+        .replace(/\/+$/, "") || "/";
+
+      return {
+
+        path,
+
+        hash: url.hash || (path === "/" ? "#home" : "")
+
+      };
+
+    }
+
+
+    function updateCurrent() {
+
+      const current = route(location.href);
+
+      const links = [...list.querySelectorAll("a")];
+
+      const local = links
+
+        .map(a => ({ a, r: route(a.href) }))
+
+        .filter(x => x.r);
+
+
+      const match = local.find(x =>
+
+        x.r.path === current.path &&
+        x.r.hash === current.hash
+
+      ) || local.find(x =>
+
+        x.r.path === current.path &&
+        x.a.classList.contains("curtain-primary")
+
+      );
+
+
+      links.forEach(a => a.removeAttribute("aria-current"));
+
+      entries.forEach(entry => {
+
+        entry.classList.remove("has-current");
+
+      });
+
+
+      if (match) {
+
+        match.a.setAttribute("aria-current", "page");
+
+        match.a.closest(".curtain-entry")
+          ?.classList.add("has-current");
+
+      }
+
+    }
+
+
+    updateCurrent();
+
+    window.addEventListener("hashchange", updateCurrent);
+
+
+    /* Close when a navigation link is selected */
+
+    menu.addEventListener("click", e => {
+
+      if (
+
+        e.target.closest("a[href]") &&
+        menu.classList.contains("open")
+
+      ) {
+
+        button.click();
+
+      }
+
+    });
+
+
+    /* Replay and reverse animations */
+
+    let wasOpen = menu.classList.contains("open");
+
+    let closeTimer;
+
+
+    function syncMenu(first = false) {
+
+      const open = menu.classList.contains("open");
+
+      if (!first && open === wasOpen) return;
+
+      wasOpen = open;
+
+      clearTimeout(closeTimer);
+
+      expand(null);
+
+
+      if (open) {
+
+        menu.classList.remove("is-closing");
+
+        updateCurrent();
+
+        menu.scrollTop = 0;
+        list.scrollTop = 0;
+
+
+        if (!reduced.matches) {
+
+          menu.classList.add("is-resetting");
+
+          void menu.offsetHeight;
+
+          menu.classList.remove("is-resetting");
+
+        }
+
+      } else if (!first && !reduced.matches) {
+
+        menu.classList.add("is-closing");
+
+
+        closeTimer = setTimeout(() => {
+
+          menu.classList.remove("is-closing");
+
+        }, 1110);
+
+
+      } else {
+
+        menu.classList.remove("is-closing");
+
+      }
+
+    }
+
+
+    new MutationObserver(() => syncMenu()).observe(menu, {
+
+      attributes: true,
+
+      attributeFilter: ["class"]
+
+    });
+
+
+    syncMenu(true);
+
+
+    /* Keyboard accessibility */
+
+    document.addEventListener("keydown", e => {
+
+      if (
+
+        e.key !== "Tab" ||
+        !menu.classList.contains("open")
+
+      ) return;
+
+
+      const items = [
+
+        document.querySelector(".header .logo"),
+
+        button,
+
+        ...menu.querySelectorAll("a[href], button")
+
+      ].filter(el =>
+
+        el &&
+        !el.closest("[inert]") &&
+        el.getClientRects().length
+
+      );
+
+
+      if (!items.length) return;
+
+
+      const i = items.indexOf(document.activeElement);
+
+
+      const next = i < 0
+
+        ? (e.shiftKey ? items.length - 1 : 0)
+
+        : (
+
+            i +
+            (e.shiftKey ? -1 : 1) +
+            items.length
+
+          ) % items.length;
+
+
+      e.preventDefault();
+
+      e.stopImmediatePropagation();
+
+      items[next].focus();
+
+    }, true);
+
+
+    return true;
+
+  }
+
+
+  if (!installCurtain()) {
+
+    document.addEventListener(
+
+      "DOMContentLoaded",
+
+      installCurtain,
+
+      { once: true }
+
+    );
+
+  }
+
+})();

@@ -1154,3 +1154,547 @@ footer {
     transition: none;
   }
 }
+
+/* PIWC CURTAIN MENU V2 */
+
+:root {
+  --menu-top: 95px;
+  --menu-ease: cubic-bezier(.76, 0, .24, 1);
+}
+
+body:has(#menuOverlay.curtain-menu.is-closing) {
+  overflow: hidden;
+}
+
+body.menu-open .header,
+body:has(#menuOverlay.curtain-menu.is-closing) .header {
+  transform: translateY(0);
+  background: var(--white);
+  backdrop-filter: none;
+}
+
+
+/* Main curtain */
+
+#menuOverlay.curtain-menu {
+  inset: var(--menu-top) 0 0;
+
+  background: var(--navy);
+  color: var(--white);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+
+  gap: 26px;
+
+  padding: clamp(22px, 4vh, 48px)
+           clamp(24px, 6vw, 100px);
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  opacity: 1;
+  visibility: hidden;
+  pointer-events: none;
+
+  clip-path: inset(0 0 100% 0);
+
+  transition:
+    clip-path 470ms var(--menu-ease) 640ms,
+    visibility 0s linear 1110ms;
+}
+
+#menuOverlay.curtain-menu.open {
+  visibility: visible;
+  pointer-events: auto;
+
+  clip-path: inset(0);
+
+  transition:
+    clip-path 650ms var(--menu-ease),
+    visibility 0s;
+}
+
+
+/* Menu layout */
+
+#menuOverlay.curtain-menu .menu-list {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+  gap: 9px;
+
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.curtain-entry {
+  min-width: 0;
+}
+
+.curtain-mask {
+  overflow: hidden;
+}
+
+.curtain-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  opacity: 0;
+  transform: translateY(-115%);
+
+  transition:
+    transform 180ms ease var(--leave, 0ms),
+    opacity 150ms ease var(--leave, 0ms);
+}
+
+
+/* Individual title reveal */
+
+#menuOverlay.open .curtain-head {
+  opacity: 1;
+  transform: translateY(0);
+
+  transition:
+    transform 380ms cubic-bezier(.2,.7,.2,1)
+      var(--enter),
+
+    opacity 240ms ease var(--enter);
+}
+
+#menuOverlay .curtain-primary {
+  color: var(--white);
+
+  font-family: var(--display);
+  font-size: clamp(34px, 9vw, 49px);
+  font-weight: 900;
+  line-height: 1.02;
+
+  text-transform: uppercase;
+
+  padding: 3px 0 6px;
+
+  transition: color 180ms;
+}
+
+
+/* Active page and hover */
+
+#menuOverlay .curtain-primary:hover,
+#menuOverlay .curtain-primary[aria-current="page"],
+#menuOverlay .curtain-entry.has-current .curtain-primary,
+#menuOverlay .curtain-entry.is-expanded .curtain-primary {
+  color: var(--gold);
+}
+
+
+/* Submenu expansion button */
+
+.curtain-toggle {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex: 0 0 44px;
+
+  background: transparent;
+  color: var(--gold);
+
+  border: 1px solid rgba(201,168,95,.45);
+  border-radius: 50%;
+
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.curtain-toggle span {
+  transition: transform 180ms ease;
+}
+
+.curtain-toggle[aria-expanded="true"] span {
+  transform: rotate(45deg);
+}
+
+
+/* Submenus */
+
+#menuOverlay .curtain-subnav {
+  display: none;
+  flex-wrap: wrap;
+
+  gap: 8px 15px;
+
+  padding: 8px 0 16px 11px;
+
+  border-left: 1px solid var(--gold);
+}
+
+#menuOverlay .curtain-entry.is-expanded .curtain-subnav {
+  display: flex;
+
+  animation: piwc-submenu-in 200ms ease both;
+}
+
+@keyframes piwc-submenu-in {
+
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+#menuOverlay .curtain-subnav a {
+  display: inline-flex;
+  align-items: center;
+
+  color: var(--white);
+
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  text-transform: none;
+
+  padding: 5px 0;
+}
+
+#menuOverlay .curtain-subnav a:hover,
+#menuOverlay .curtain-subnav a[aria-current="page"] {
+  color: var(--gold);
+}
+
+#menuOverlay a:focus-visible,
+#menuOverlay button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+
+/* Social media icons */
+
+#menuOverlay .curtain-socials {
+  display: flex;
+  justify-content: flex-start;
+
+  gap: 14px;
+
+  width: 100%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(201,168,95,.35);
+
+  flex-shrink: 0;
+}
+
+#menuOverlay .curtain-socials a {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  border: 1px solid rgba(201,168,95,.55);
+  border-radius: 50%;
+
+  color: var(--gold);
+
+  opacity: 0;
+  transform: translateY(-16px);
+
+  transition:
+    opacity 160ms ease var(--leave),
+    transform 180ms ease var(--leave),
+    background 180ms,
+    color 180ms;
+}
+
+#menuOverlay.open .curtain-socials a {
+  opacity: 1;
+  transform: translateY(0);
+
+  transition:
+    opacity 280ms ease var(--enter),
+    transform 320ms ease var(--enter),
+    background 180ms,
+    color 180ms;
+}
+
+#menuOverlay .curtain-socials a:hover {
+  background: var(--gold);
+  color: var(--navy);
+
+  --icon-cutout: var(--gold);
+}
+
+.curtain-socials svg {
+  width: 21px;
+  height: 21px;
+
+  fill: currentColor;
+}
+
+
+/* Replay animation on every opening */
+
+#menuOverlay.is-resetting .curtain-head,
+#menuOverlay.is-resetting .curtain-socials a {
+  opacity: 0 !important;
+  transform: translateY(-115%) !important;
+
+  transition: none !important;
+}
+
+
+/* Desktop hover navigation */
+
+@media (min-width: 1050px) and (hover: hover)
+and (pointer: fine) {
+
+  #menuOverlay.curtain-menu .menu-list {
+    gap: 14px;
+  }
+
+  .curtain-entry {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1.12fr);
+
+    align-items: center;
+
+    gap: clamp(24px, 4vw, 60px);
+
+    min-height: 65px;
+  }
+
+  #menuOverlay .curtain-primary {
+    font-size: clamp(47px, 5.5vw, 80px);
+  }
+
+  .curtain-toggle {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  #menuOverlay .curtain-subnav {
+    display: flex;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateX(-7px);
+
+    padding: 10px 0 10px 20px;
+
+    transition:
+      opacity 170ms ease,
+      transform 170ms ease,
+      visibility 0s linear 170ms;
+  }
+
+  #menuOverlay .curtain-entry.is-expanded .curtain-subnav {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateX(0);
+
+    transition:
+      opacity 170ms ease,
+      transform 170ms ease,
+      visibility 0s;
+
+    animation: none;
+  }
+
+  #menuOverlay .curtain-subnav a {
+    font-size: 15px;
+  }
+
+  #menuOverlay .curtain-socials {
+    justify-content: flex-end;
+  }
+
+}
+
+
+/* Mobile navigation */
+
+@media (max-width: 650px) {
+
+  :root {
+    --menu-top: 82px;
+  }
+
+  #menuOverlay.curtain-menu {
+    gap: 20px;
+    padding: 23px 25px 26px;
+  }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #menuOverlay.curtain-menu,
+  #menuOverlay.curtain-menu *,
+  #menuOverlay.curtain-menu.open,
+  #menuOverlay.curtain-menu.open * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+}
+
+/* Compact curtain menu */
+
+#menuOverlay.curtain-menu {
+  padding: 20px clamp(24px, 6vw, 100px);
+  gap: 14px;
+  overflow: hidden;
+}
+
+#menuOverlay.curtain-menu .menu-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  gap: 5px;
+}
+
+.curtain-entry {
+  flex-shrink: 0;
+  min-height: 0;
+}
+
+#menuOverlay .curtain-primary {
+  font-size: clamp(30px, 8vw, 45px);
+  line-height: 1;
+}
+
+
+/* Always-visible social icons */
+
+#menuOverlay .curtain-socials {
+  flex-shrink: 0;
+  padding-top: 12px;
+  gap: 12px;
+}
+
+#menuOverlay .curtain-socials a {
+  width: 44px;
+  height: 44px;
+}
+
+
+/* Compact desktop menu */
+
+@media (min-width: 1050px) and (hover: hover)
+and (pointer: fine) {
+
+  #menuOverlay.curtain-menu .menu-list {
+    gap: 7px;
+  }
+
+  #menuOverlay .curtain-primary {
+    font-size: clamp(38px, min(5.1vw, 7.2dvh), 70px);
+  }
+
+  .curtain-entry {
+    min-height: 0;
+  }
+
+}
+
+
+/* Compact mobile menu */
+
+@media (max-width: 650px) {
+
+  #menuOverlay.curtain-menu {
+    padding: 16px 25px;
+    gap: 12px;
+  }
+
+  .curtain-toggle {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+}
+
+/* Integrated logo and curtain */
+
+.header {
+  transition:
+    background 280ms ease,
+    transform 250ms ease,
+    border-color 280ms ease;
+}
+
+body.menu-open .header,
+body:has(#menuOverlay.curtain-menu.is-closing) .header {
+  background: var(--navy);
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+}
+
+/* Logo transition */
+
+.header .logo-mark {
+  transition: filter 280ms ease;
+}
+
+body.menu-open .logo-mark,
+body:has(#menuOverlay.curtain-menu.is-closing) .logo-mark {
+  filter: brightness(0) invert(1);
+}
+
+/* Gold close button */
+
+body.menu-open .menu-button,
+body:has(#menuOverlay.curtain-menu.is-closing) .menu-button {
+  color: var(--gold);
+}
+
+/* Curtain originates behind the header */
+
+#menuOverlay.curtain-menu {
+  inset: 0;
+  padding-top: calc(var(--menu-top) + 20px);
+}
+
+@media (max-width: 650px) {
+
+  #menuOverlay.curtain-menu {
+    padding-top: calc(var(--menu-top) + 16px);
+  }
+
+}
