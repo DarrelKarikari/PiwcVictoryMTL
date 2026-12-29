@@ -1254,6 +1254,15 @@ body.menu-open .header,
   background: #FFFFFF;
 }
 
+
+/* Keep the expanded navigation comfortable with the extra page link. */
+.menu-list a { font-size: clamp(40px,min(7.5vw,9vh),100px); }
+
+.menu-list a[aria-current="page"],
+.menu-list a:hover {
+  color: var(--gold);
+}
+
 </style>
 </head>
 
@@ -1287,6 +1296,7 @@ body.menu-open .header,
     <a href="#about">ABOUT</a>
     <a href="#ministries">MINISTRIES</a>
     <a href="leadership.html">LEADERSHIP</a>
+    <a href="plan-my-visit.html">PLAN YOUR VISIT</a>
     <a href="#events">EVENTS</a>
     <a href="#media">MEDIA</a>
     <a href="#giving">GIVING</a>
@@ -1309,7 +1319,7 @@ body.menu-open .header,
       </h1>
 
       <div class="hero-bottom">
-        <a class="bracket-link" href="#contact">PLAN YOUR VISIT</a>
+        <a class="bracket-link" href="plan-my-visit.html">PLAN YOUR VISIT</a>
         <a class="bracket-link" href="#ministries">GET CONNECTED</a>
         <a class="bracket-link" href="#media">WATCH SERMONS</a>
       </div>
@@ -1679,7 +1689,7 @@ body.menu-open .header,
 
       <div>
         <p class="small-label">CONNECT</p>
-        <a href="#contact">Plan Your Visit</a>
+        <a href="plan-my-visit.html">Plan Your Visit</a>
         <a href="#events">Events</a>
         <a href="#media">Media</a>
         <a href="#contact">Contact</a>
@@ -2080,6 +2090,34 @@ if (!reduceMotion) {
 
     lastScroll = currentScroll;
   }, { passive: true });
+})();
+
+(() => {
+  const normalize = path =>
+    path.replace(/\.html$/, "")
+        .replace(/\/index$/, "/")
+        .replace(/\/$/, "") || "/";
+
+  function updateActiveMenu() {
+    document.querySelectorAll(".menu-list a").forEach(link => {
+      const url = new URL(link.href);
+      const samePage =
+        normalize(url.pathname) === normalize(window.location.pathname);
+
+      const sameSection =
+        !url.hash ||
+        url.hash === (window.location.hash || "#home");
+
+      if (samePage && sameSection) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  updateActiveMenu();
+  window.addEventListener("hashchange", updateActiveMenu);
 })();
 
 </script>
