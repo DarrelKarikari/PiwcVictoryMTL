@@ -7,9 +7,6 @@
 <meta name="description" content="PIWC Victory Montréal — Fuel the fire and walk in victory.">
 <title>PIWC Victory Montréal</title>
 
-<link rel="preload" as="image" href="NVSN7177.webp">
-<link rel="preload" as="image" href="NVSN7190.webp">
-<link rel="preload" as="image" href="NVSN6513.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -930,16 +927,7 @@ footer {
     drop-shadow(0 0 4px rgba(255,255,255,.5));
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(70px);
-  transition: opacity .8s ease,transform .8s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+.reveal { opacity: 1; transform: none; transition: none; }
 
 /* Responsive */
 
@@ -1085,10 +1073,7 @@ footer {
     height: 145px;
   }
 
-  .reveal {
-    transform: translateY(20px);
-    transition: opacity .45s ease-out,transform .45s ease-out;
-  }
+
 }
 
 @media (max-width:600px) {
@@ -1256,7 +1241,7 @@ footer {
     <a class="logo" href="#home" aria-label="PIWC Victory Montréal home">
       <img src="top-logo1.png" class="logo-mark"
         alt="Church of Pentecost and PIWC Victory Montréal combined logo"
-        width="320" height="95">
+        width="320" height="95" fetchpriority="high">
     </a>
 
     <button class="menu-button" id="menuButton"
@@ -1444,28 +1429,28 @@ footer {
             <div class="pastoral-portrait">
               <img src="NVSN7177.webp"
                 alt="Pastor Yaw Osei"
-                width="1000" height="1000"
-                loading="eager" decoding="async">
+                width="800" height="1200"
+                loading="eager" decoding="async" fetchpriority="auto">
             </div>
             <figcaption>Pastor Yaw Osei</figcaption>
               <p class="preview-role">District Pastor</p>
           </figure>
 <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img src="NVSN7190.webp"
+              <img src="theresa-osei.webp"
                 alt="Mrs. Theresa Osei"
-                width="1000" height="1000"
-                loading="eager" decoding="async">
+                width="800" height="1200"
+                loading="eager" decoding="async" fetchpriority="auto">
             </div>
             <figcaption>Mrs. Theresa Osei</figcaption>
               <p class="preview-role">District Pastor’s Wife</p>
           </figure>
 <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img src="NVSN6513.webp"
+              <img src="lawrence-berko.webp"
                 alt="Lawrence Berko"
-                width="1000" height="1000"
-                loading="eager" decoding="async">
+                width="800" height="1200"
+                loading="eager" decoding="async" fetchpriority="auto">
             </div>
             <figcaption>Lawrence Berko</figcaption>
               <p class="preview-role">Presiding Elder</p>
@@ -1756,30 +1741,13 @@ document.addEventListener("keydown",event => {
   if (event.key === "Escape") setMenu(false);
 });
 
-/* Reveal */
+/* Motion preference */
 
 const reduceMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
-const reveals = document.querySelectorAll(".reveal");
 
-if ("IntersectionObserver" in window && !reduceMotion) {
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      entry.target.classList.toggle("visible",entry.isIntersecting);
-    });
-  },{
-    threshold: .08,
-    rootMargin: "0px 0px -25px 0px"
-  });
-
-  reveals.forEach(element => observer.observe(element));
-
-} else {
-  reveals.forEach(element => element.classList.add("visible"));
-}
 
 /* Scroll Animations */
 

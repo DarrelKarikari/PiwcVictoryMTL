@@ -7,9 +7,8 @@
 <meta name="description" content="Meet the leadership of PIWC Victory Montréal.">
 <title>Leadership | PIWC Victory Montréal</title>
 
-<link rel="preload" as="image" href="NVSN7177.webp">
-<link rel="preload" as="image" href="NVSN7190.webp">
-<link rel="preload" as="image" href="NVSN6513.webp">
+<link rel="preload" as="image" href="NVSN7177.webp" fetchpriority="high">
+<link rel="preload" as="image" href="NVSN7190.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -930,16 +929,7 @@ footer {
     drop-shadow(0 0 4px rgba(255,255,255,.5));
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(70px);
-  transition: opacity .8s ease,transform .8s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+.reveal { opacity: 1; transform: none; transition: none; }
 
 /* Responsive */
 
@@ -1085,10 +1075,7 @@ footer {
     height: 145px;
   }
 
-  .reveal {
-    transform: translateY(20px);
-    transition: opacity .45s ease-out,transform .45s ease-out;
-  }
+
 }
 
 @media (max-width:600px) {
@@ -1240,7 +1227,7 @@ footer {
     <a class="logo" href="index.html#home" aria-label="PIWC Victory Montréal home">
       <img src="top-logo1.png" class="logo-mark"
         alt="Church of Pentecost and PIWC Victory Montréal combined logo"
-        width="320" height="95">
+        width="320" height="95" fetchpriority="high">
     </a>
 
     <button class="menu-button" id="menuButton"
@@ -1289,20 +1276,20 @@ footer {
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img src="NVSN7177.webp"
+              <img src="yaw-osei.webp"
                 alt="Pastor Yaw Osei"
-                width="1000" height="1000"
-                loading="eager" decoding="async">
+                width="800" height="1200"
+                loading="eager" decoding="async" fetchpriority="high">
             </div>
             <figcaption>Pastor Yaw Osei</figcaption>
           </figure>
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img src="NVSN7190.webp"
+              <img src="theresa-osei.webp"
                 alt="Mrs. Theresa Osei"
-                width="1000" height="1000"
-                loading="eager" decoding="async">
+                width="800" height="1200"
+                loading="eager" decoding="async" fetchpriority="high">
             </div>
             <figcaption>Mrs. Theresa Osei</figcaption>
           </figure>
@@ -1317,10 +1304,10 @@ footer {
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img src="NVSN6513.webp"
+              <img src="lawrence-berko.webp"
                 alt="Lawrence Berko"
-                width="1000" height="1000"
-                loading="eager" decoding="async">
+                width="800" height="1200"
+                loading="eager" decoding="async" fetchpriority="auto">
             </div>
             <figcaption>Lawrence Berko</figcaption>
           </figure>
@@ -1338,7 +1325,7 @@ footer {
               <img src="kofi-asare.webp"
                 alt="Kofi Asare"
                 width="1000" height="1000"
-                loading="lazy" decoding="async">
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Kofi Asare</figcaption>
           </figure>
@@ -1348,17 +1335,17 @@ footer {
               <img src="jean-defirst.webp"
                 alt="Jean Defirst"
                 width="1000" height="1000"
-                loading="lazy" decoding="async">
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Jean Defirst</figcaption>
           </figure>
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img src="NVSN6540.webp"
+              <img src="justice-opoku.webp"
                 alt="Justice Opoku"
                 width="1000" height="1000"
-                loading="lazy" decoding="async">
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Justice Opoku</figcaption>
           </figure>
@@ -1368,7 +1355,7 @@ footer {
               <img src="elder-charles-yeboah.webp"
                 alt="Charles Yeboah"
                 width="1000" height="1000"
-                loading="lazy" decoding="async">
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Charles Yeboah</figcaption>
           </figure>
@@ -1383,10 +1370,10 @@ footer {
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img src="NVSN6585.webp"
+              <img src="kwame-aboagye.webp"
                 alt="Kwame Aboagye"
-                width="1000" height="1000"
-                loading="lazy" decoding="async">
+                width="800" height="1200"
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Kwame Aboagye</figcaption>
           </figure>
@@ -1396,17 +1383,17 @@ footer {
               <img src="richard-donkor.webp"
                 alt="Richard Donkor"
                 width="1000" height="1000"
-                loading="lazy" decoding="async">
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Richard Donkor</figcaption>
           </figure>
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img src="NVSN6412-Edit.webp"
+              <img src="solomon-huno.webp"
                 alt="Solomon Huno"
-                width="1000" height="1000"
-                loading="lazy" decoding="async">
+                width="800" height="1200"
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Solomon Huno</figcaption>
           </figure>
@@ -1436,20 +1423,20 @@ footer {
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img src="NVSN6589.webp"
+              <img src="barbara-aboagye.webp"
                 alt="Barbara Aboagye"
                 width="1000" height="1000"
-                loading="lazy" decoding="async">
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Barbara Aboagye</figcaption>
           </figure>
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img src="NVSN6605.webp"
+              <img src="britanny-acheampong.webp"
                 alt="Britanny Acheampong"
                 width="1000" height="1000"
-                loading="lazy" decoding="async">
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Britanny Acheampong</figcaption>
           </figure>
@@ -1459,7 +1446,7 @@ footer {
               <img src="joyce-agyei-baffour.webp"
                 alt="Joyce Agyei-Baffour"
                 width="1000" height="1000"
-                loading="lazy" decoding="async">
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Joyce Agyei-Baffour</figcaption>
           </figure>
@@ -1469,77 +1456,77 @@ footer {
               <img src="angela-ahenkorah.webp"
                 alt="Angela Ahenkorah"
                 width="1000" height="1000"
-                loading="lazy" decoding="async">
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Angela Ahenkorah</figcaption>
           </figure>
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img src="NVSN7083.webp"
+              <img src="chelsea-boahen.webp"
                 alt="Chelsea Boahen"
                 width="1000" height="1000"
-                loading="lazy" decoding="async">
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Chelsea Boahen</figcaption>
           </figure>
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img src="NVSN6560.webp"
+              <img src="joelle-defirst.webp"
                 alt="Joelle Defirst"
                 width="1000" height="1000"
-                loading="lazy" decoding="async">
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Joelle Defirst</figcaption>
           </figure>
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img src="NVSN6444.webp"
+              <img src="cynthia-duku.webp"
                 alt="Cynthia Duku"
                 width="1000" height="1000"
-                loading="lazy" decoding="async">
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Cynthia Duku</figcaption>
           </figure>
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img src="NVSN6452.webp"
+              <img src="edlyn-huno.webp"
                 alt="Edlyn Huno"
                 width="1000" height="1000"
-                loading="lazy" decoding="async">
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Edlyn Huno</figcaption>
           </figure>
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img src="NVSN6468.webp"
+              <img src="francoise-massimassi.webp"
                 alt="Francoise Massimassi"
                 width="1000" height="1000"
-                loading="lazy" decoding="async">
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Francoise Massimassi</figcaption>
           </figure>
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img src="NVSN6489.webp"
+              <img src="marcelee-nsiah.webp"
                 alt="Marcelee Nsiah"
                 width="1000" height="1000"
-                loading="lazy" decoding="async">
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Marcelee Nsiah</figcaption>
           </figure>
 
           <figure class="pastoral-profile">
             <div class="pastoral-portrait">
-              <img src="NVSN6440.webp"
+              <img src="rhoda-owusu-afriyie.webp"
                 alt="Rhoda Owusu-Afriyie"
                 width="1000" height="1000"
-                loading="lazy" decoding="async">
+                loading="eager" decoding="async" fetchpriority="low">
             </div>
             <figcaption>Rhoda Owusu-Afriyie</figcaption>
           </figure>
@@ -1652,30 +1639,13 @@ document.addEventListener("keydown",event => {
   if (event.key === "Escape") setMenu(false);
 });
 
-/* Reveal */
+/* Motion preference */
 
 const reduceMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
-const reveals = document.querySelectorAll(".reveal");
 
-if ("IntersectionObserver" in window && !reduceMotion) {
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      entry.target.classList.toggle("visible",entry.isIntersecting);
-    });
-  },{
-    threshold: .08,
-    rootMargin: "0px 0px -25px 0px"
-  });
-
-  reveals.forEach(element => observer.observe(element));
-
-} else {
-  reveals.forEach(element => element.classList.add("visible"));
-}
 
 
 document.getElementById("year").textContent = new Date().getFullYear();
