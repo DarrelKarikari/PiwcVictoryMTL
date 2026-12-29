@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Discover the ministries at PIWC Victory Montréal. Grow in faith, connect with others and find opportunities to serve.">
+
+<title>Ministries | PIWC Victory Montréal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+
+<style>
+
+.ministry-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+  margin-top: 32px;
+}
+
+.ministry-index a {
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.ministry-index a:hover {
+  color: var(--gold);
+}
+
+.ministry-entry {
+  padding: 65px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 100px;
+}
+
+.ministry-entry:nth-child(even) {
+  background: #F2F1EE;
+}
+
+.ministry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(25px,6vw,80px);
+  align-items: start;
+}
+
+.ministry-name {
+  font-size: clamp(48px,6.5vw,88px);
+  line-height: .86;
+  letter-spacing: -.02em;
+}
+
+.ministry-subtitle {
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.ministry-scripture {
+  margin-top: 25px;
+  padding: 18px 20px;
+  border-left: 3px solid var(--gold);
+  background: rgba(201,168,95,.08);
+}
+
+.ministry-scripture p {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.ministry-scripture .scripture-reference {
+  display: block;
+  margin-top: 9px;
+  font-size: 12px;
+  letter-spacing: .08em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.ministry-meeting {
+  padding-top: 22px;
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.ministry-meeting strong {
+  display: block;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.ministry-meeting p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4D5B6E;
+}
+
+.ministry-focus {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.ministry-focus summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 0;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ministry-focus summary::-webkit-details-marker {
+  display: none;
+}
+
+.ministry-focus summary::after {
+  content: "+";
+  color: var(--gold);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.ministry-focus[open] summary::after {
+  content: "−";
+}
+
+.ministry-focus ul {
+  padding: 0 0 20px 20px;
+  color: #4D5B6E;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.ministry-entry .button {
+  margin-top: 22px;
+}
+
+.ministry-final {
+  padding: 85px 0;
+  text-align: center;
+}
+
+.ministry-final p {
+  max-width: 550px;
+  margin: 24px auto 0;
+}
+
+.ministry-final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+@media (max-width:650px) {
+
+  .ministry-entry {
+    padding: 45px 0;
+    scroll-margin-top: 90px;
+  }
+
+  .ministry-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .ministry-name {
+    font-size: clamp(45px,11vw,70px);
+  }
+
+  .ministry-final {
+    padding: 60px 0;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="siteHeader"></div>
+
+<main class="inner-page">
+
+  <!-- Hero -->
+
+  <section class="page-hero">
+
+    <div class="content-wrap">
+
+      <h1 class="page-title">
+        FIND YOUR<br>
+        <span class="gold">COMMUNITY.</span>
+      </h1>
+
+      <p class="copy">
+        Grow in faith, discover your purpose, build
+        meaningful relationships and serve God
+        through our ministries.
+      </p>
+
+      <nav class="ministry-index" aria-label="Explore ministries">
+
+        <a href="#men">Men</a>
+        <a href="#women">Women</a>
+        <a href="#youth">Youth &amp; PENSA</a>
+        <a href="#children">Children</a>
+        <a href="#evangelism">Evangelism &amp; Outreach</a>
+
+      </nav>
+
+    </div>
+
+  </section>
+
+  <div class="ministry-entries">
+
+    <!-- Men's Ministry -->
+
+    <article class="ministry-entry" id="men">
+
+      <div class="content-wrap ministry-grid">
+
+        <div>
+
+          <h2 class="ministry-name">
+            MEN'S<br>
+            <span class="gold">MINISTRY.</span>
+          </h2>
+
+          <p class="ministry-subtitle">
+            Strong and Courageous.
+          </p>
+
+        </div>
+
+        <div>
+
+          <p class="copy">
+            The Pentecost Men's Ministry (PEMEM)
+            equips men to live out their Christian faith
+            with integrity, courage and purpose.
+            Through prayer, biblical teaching and fellowship,
+            men are encouraged to lead in their families,
+            Church and communities.
+          </p>
+
+          <div class="ministry-scripture">
+
+            <p>
+              Finding courage and strength through
+              God's presence in every situation.
+            </p>
+
+            <p class="scripture-reference">
+              Joshua 1:9
+            </p>
+
+          </div>
+
+          <div class="ministry-meeting">
+
+            <strong>Weekly Meeting</strong>
+
+            <p>Thursday · 7:00 PM · Zoom</p>
+
+          </div>
+
+          <details class="ministry-focus">
+
+            <summary>Areas of Focus</summary>
+
+            <ul>
+              <li>Spiritual growth and discipleship</li>
+              <li>Marriage and parenting</li>
+              <li>Leadership development</li>
+              <li>Financial stewardship</li>
+            </ul>
+
+          </details>
+
+          <a class="button"
+             href="https://wa.me/15147271147"
+             target="_blank"
+             rel="noopener noreferrer">
+            Get Connected ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </article>
+
+    <!-- Women's Ministry -->
+
+    <article class="ministry-entry" id="women">
+
+      <div class="content-wrap ministry-grid">
+
+        <div>
+
+          <h2 class="ministry-name">
+            WOMEN'S<br>
+            <span class="gold">MINISTRY.</span>
+          </h2>
+
+          <p class="ministry-subtitle">
+            Holiness Unto the Lord.
+          </p>
+
+        </div>
+
+        <div>
+
+          <p class="copy">
+            The Women's Ministry empowers women to
+            grow spiritually, discover their God-given
+            potential and make a positive impact.
+            Through prayer, mentorship and fellowship,
+            women are encouraged to live purposeful
+            lives that honour Christ.
+          </p>
+
+          <div class="ministry-scripture">
+
+            <p>
+              Living with strength, dignity, wisdom
+              and kindness.
+            </p>
+
+            <p class="scripture-reference">
+              Proverbs 31:25–26
+            </p>
+
+          </div>
+
+          <div class="ministry-meeting">
+
+            <strong>Weekly Meeting</strong>
+
+            <p>Tuesday · 7:00 PM · Zoom</p>
+
+          </div>
+
+          <details class="ministry-focus">
+
+            <summary>Areas of Focus</summary>
+
+            <ul>
+              <li>Prayer and Bible study</li>
+              <li>Mentorship across generations</li>
+              <li>Personal and spiritual development</li>
+              <li>Community service</li>
+            </ul>
+
+          </details>
+
+          <a class="button"
+             href="https://wa.me/15147271147"
+             target="_blank"
+             rel="noopener noreferrer">
+            Get Connected ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </article>
+
+    <!-- Youth and PENSA -->
+
+    <article class="ministry-entry" id="youth">
+
+      <div class="content-wrap ministry-grid">
+
+        <div>
+
+          <h2 class="ministry-name">
+            YOUTH &amp;<br>
+            <span class="gold">PENSA.</span>
+          </h2>
+
+          <p class="ministry-subtitle">
+            Arise and Shine.
+          </p>
+
+        </div>
+
+        <div>
+
+          <p class="copy">
+            The Youth and Pentecost Students &amp; Associates
+            Ministry equips young people, students and
+            young professionals to live boldly for Christ.
+            Through discipleship, leadership and fellowship,
+            the ministry encourages young people to make
+            a positive impact in society.
+          </p>
+
+          <div class="ministry-scripture">
+
+            <p>
+              Rising in faith and reflecting God's
+              light in the world.
+            </p>
+
+            <p class="scripture-reference">
+              Isaiah 60:1
+            </p>
+
+          </div>
+
+          <div class="ministry-meeting">
+
+            <strong>Weekly Meeting</strong>
+
+            <p>Monday · 7:00 PM · Zoom</p>
+
+          </div>
+
+          <details class="ministry-focus">
+
+            <summary>Areas of Focus</summary>
+
+            <ul>
+              <li>Bible study and discipleship</li>
+              <li>Leadership development</li>
+              <li>Evangelism</li>
+              <li>Fellowship and community engagement</li>
+            </ul>
+
+          </details>
+
+          <a class="button"
+             href="https://wa.me/15147271147"
+             target="_blank"
+             rel="noopener noreferrer">
+            Get Connected ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </article>
+
+    <!-- Children's Ministry -->
+
+    <article class="ministry-entry" id="children">
+
+      <div class="content-wrap ministry-grid">
+
+        <div>
+
+          <h2 class="ministry-name">
+            CHILDREN'S<br>
+            <span class="gold">MINISTRY.</span>
+          </h2>
+
+          <p class="ministry-subtitle">
+            Growing in Christ.
+          </p>
+
+        </div>
+
+        <div>
+
+          <p class="copy">
+            The Children's Ministry nurtures children
+            in the knowledge of God and helps establish
+            a strong biblical foundation for their lives.
+            Through Sunday School, worship, Bible lessons
+            and creative activities, children are encouraged
+            to grow in faith and Christian character.
+          </p>
+
+          <div class="ministry-scripture">
+
+            <p>
+              Welcoming children into a growing
+              relationship with Jesus Christ.
+            </p>
+
+            <p class="scripture-reference">
+              Matthew 19:14
+            </p>
+
+          </div>
+
+          <div class="ministry-meeting">
+
+            <strong>Sunday School</strong>
+
+            <p>During Sunday Worship</p>
+
+          </div>
+
+          <details class="ministry-focus">
+
+            <summary>Areas of Focus</summary>
+
+            <ul>
+              <li>Bible stories and Scripture memorization</li>
+              <li>Praise and worship</li>
+              <li>Creative learning activities</li>
+              <li>Christian values and character</li>
+            </ul>
+
+          </details>
+
+          <a class="button"
+             href="https://wa.me/15147271147"
+             target="_blank"
+             rel="noopener noreferrer">
+            Learn More ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </article>
+
+    <!-- Evangelism and Outreach -->
+
+    <article class="ministry-entry" id="evangelism">
+
+      <div class="content-wrap ministry-grid">
+
+        <div>
+
+          <h2 class="ministry-name">
+            EVANGELISM<br>
+            <span class="gold">&amp; OUTREACH.</span>
+          </h2>
+
+          <p class="ministry-subtitle">
+            Sons of God, March Forward.
+          </p>
+
+        </div>
+
+        <div>
+
+          <p class="copy">
+            The Evangelism &amp; Outreach Ministry shares
+            the Gospel and demonstrates the love of Christ
+            through practical service. Through evangelism,
+            discipleship and community outreach, we seek
+            to reach people beyond the walls of the Church
+            and make a meaningful difference in Montréal.
+          </p>
+
+          <div class="ministry-scripture">
+
+            <p>
+              Making disciples and demonstrating
+              the love of Christ through service
+              to others.
+            </p>
+
+            <p class="scripture-reference">
+              Matthew 28:19–20
+            </p>
+
+            <p class="scripture-reference">
+              Matthew 25:34–40
+            </p>
+
+          </div>
+
+          <div class="ministry-meeting">
+
+            <strong>Feeding for Christ</strong>
+
+            <p>Third week of every month</p>
+
+          </div>
+
+          <details class="ministry-focus">
+
+            <summary>Areas of Focus</summary>
+
+            <ul>
+              <li>Evangelism and discipleship</li>
+              <li>Community outreach</li>
+              <li>Feeding for Christ</li>
+              <li>Follow-up and spiritual support</li>
+            </ul>
+
+          </details>
+
+          <a class="button"
+             href="https://wa.me/15147271147"
+             target="_blank"
+             rel="noopener noreferrer">
+            Get Connected ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  </div>
+
+  <!-- Closing -->
+
+  <section class="ministry-final navy-band">
+
+    <div class="content-wrap">
+
+      <h2 class="display">
+        GET<br>
+        <span class="gold">CONNECTED.</span>
+      </h2>
+
+      <p class="copy">
+        Discover where you belong and how you
+        can serve at PIWC Victory Montréal.
+      </p>
+
+      <div class="ministry-final-actions">
+
+        <a class="button"
+           href="https://wa.me/15147271147"
+           target="_blank"
+           rel="noopener noreferrer">
+          WhatsApp Us ↗
+        </a>
+
+        <a class="button" href="plan-my-visit.html">
+          Plan My Visit →
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<div id="siteFooter"></div>
+
+</body>
+</html>

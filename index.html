@@ -1,1540 +1,147 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="PIWC Victory Montréal — Fuel the fire and walk in victory.">
+
 <title>PIWC Victory Montréal</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
+<link rel="stylesheet" href="./site.css">
+<script src="./site.js" defer></script>
+
 <style>
 
 :root {
-  --paper: #FBFAF7;
-  --white: #FFFFFF;
-  --navy: #162844;
   --gold: #C9A85F;
-  --muted: #6F7887;
-  --line: rgba(22,40,68,.12);
-  --display: "Barlow Condensed", Impact, sans-serif;
-  --body: "DM Sans", Arial, sans-serif;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* Homepage Ministries */
 
-body {
-  font-family: var(--body);
-  color: var(--navy);
-  background: var(--paper);
-  overflow-x: hidden;
+.home-ministry-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 36px;
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
 }
 
-body.menu-open { overflow: hidden; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; cursor: pointer; }
-
-h1, h2, h3 {
-  font-family: var(--display);
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: .88;
-}
-
-.container { width: min(1450px,92%); margin: auto; }
-.section { padding: 125px 0; scroll-margin-top: 95px; }
-.center { text-align: center; }
-
-.small-label {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-
-.display {
-  font-size: clamp(70px,12vw,190px);
-  line-height: .85;
-  letter-spacing: -.025em;
-}
-
-a:focus-visible,
-button:focus-visible,
-summary:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
-}
-
-/* Header */
-
-.header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 95px;
-  z-index: 100;
-  background: rgba(255,255,255,.97);
-  border-bottom: 1px solid rgba(22,40,68,.06);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.header-inner {
-  height: 100%;
+.home-ministry-links a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 18px;
+  padding: 25px 12px;
+  border-bottom: 1px solid var(--line);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(28px, 3.5vw, 52px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--navy);
+  text-decoration: none;
+  transition: color .2s ease, background-color .2s ease;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
+.home-ministry-links .ministry-arrow {
+  font-family: "DM Sans", sans-serif;
+  color: var(--gold);
+  font-size: 28px;
+  font-weight: 500;
   flex-shrink: 0;
-  line-height: 0;
+  transition: transform .2s ease;
 }
 
-.logo-mark {
-  display: block;
-  width: clamp(220px,22vw,320px);
-  height: 95px;
-  object-fit: contain;
-  background: transparent;
-  padding: 0;
-  border: none;
-  box-shadow: none;
-}
-
-.menu-button {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px;
-  border: none;
-  background: transparent;
-  color: var(--navy);
-}
-
-.menu-word {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .1em;
-}
-
-.hamburger {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 27px;
-}
-
-.hamburger span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background: currentColor;
-  transition: transform .3s;
-}
-
-.menu-open .hamburger span:first-child {
-  transform: translateY(4px) rotate(45deg);
-}
-
-.menu-open .hamburger span:last-child {
-  transform: translateY(-4px) rotate(-45deg);
-}
-
-.menu-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: grid;
-  place-items: center;
-  padding: 110px 20px 30px;
-  background: var(--paper);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  overflow-y: auto;
-  transition: opacity .35s, visibility .35s;
-}
-
-.menu-overlay.open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.menu-list {
-  display: flex;
-  flex-direction: column;
-  text-align: center;
-}
-
-.menu-list a {
-  font-family: var(--display);
-  font-size: clamp(40px,7.5vw,100px);
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: .94;
-}
-
-.menu-list a:hover {
-  color: var(--gold);
-}
-
-/* Hero */
-
-.hero-scroll {
-  height: 175svh;
-  position: relative;
-}
-
-.hero-sticky {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 540px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: 95px;
-  overflow: hidden;
-}
-
-.hero-inner {
-  width: 100%;
-  text-align: center;
-}
-
-.hero-kicker {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .14em;
-  margin-bottom: 30px;
-  color: var(--muted);
-  opacity: calc(1 - var(--hero-p,0));
-}
-
-.hero-title {
-  font-size: clamp(75px,min(11vw,17vh),175px);
-  line-height: .78;
-  letter-spacing: -.025em;
-  color: var(--navy);
-  margin-bottom: 50px;
-}
-
-.hero-line {
-  display: block;
-  white-space: nowrap;
-}
-
-.hero-line:nth-child(1) {
-  transform: translateX(calc(var(--hero-p,0) * -14vw));
-}
-
-.hero-line:nth-child(2) {
-  transform: translateX(calc(var(--hero-p,0) * 12vw));
-}
-
-.hero-line:nth-child(3) {
-  transform: translateX(calc(var(--hero-p,0) * -8vw));
-}
-
-.hero-line:nth-child(4) {
-  color: var(--gold);
-  transform: translateX(calc(var(--hero-p,0) * 13vw));
-}
-
-.hero-bottom {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px 45px;
-  opacity: 1;
-}
-
-.bracket-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  transition: transform .25s, color .25s;
-}
-
-.bracket-link::before { content: "("; }
-.bracket-link::after { content: ")"; }
-
-.bracket-link::before,
-.bracket-link::after {
-  color: var(--gold);
-  font-size: 20px;
-}
-
-.bracket-link:hover {
-  transform: translateY(-4px);
-  color: var(--gold);
-}
-
-.scroll-indicator {
-  margin-top: 45px;
-  font-size: 10px;
-  letter-spacing: .15em;
-  color: var(--muted);
-  opacity: calc(1 - var(--hero-p,0));
-}
-
-/* Story */
-
-.story {
-  height: 360svh;
-  position: relative;
-}
-
-.story-sticky {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 500px;
-  background: var(--navy);
-  color: var(--white);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-
-.story-content {
-  width: 94%;
-  height: 70%;
-  position: relative;
-}
-
-.story-frame {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.story-frame h2 {
-  font-size: clamp(72px,13vw,205px);
-  line-height: .82;
-  letter-spacing: -.02em;
-}
-
-.story-frame p {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .15em;
-  margin-bottom: 30px;
-}
-
-.outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--gold);
-}
-
-.story-counter {
-  position: absolute;
-  left: 4%;
-  bottom: 40px;
-  font-size: 12px;
-}
-
-.story-progress {
-  position: absolute;
-  right: 4%;
-  bottom: 43px;
-  width: 120px;
-  height: 2px;
-  background: rgba(201,168,95,.22);
-}
-
-.story-progress span {
-  display: block;
-  width: calc(var(--story-p,0) * 100%);
-  height: 100%;
-  background: var(--gold);
-}
-
-/* About */
-
-.intro {
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-}
-
-.intro h2 {
-  font-size: clamp(70px,12vw,190px);
-  margin: 35px 0;
-}
-
-.intro-copy {
-  max-width: 680px;
-  margin: auto;
-  color: var(--muted);
-  font-size: clamp(17px,2vw,22px);
-  line-height: 1.75;
-}
-
-/* Scripture */
-
-.scripture-section {
-  min-height: 100svh;
-  background: var(--navy);
-  color: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 130px 20px;
-}
-
-.scripture-content {
-  width: min(1200px,100%);
-  margin: auto;
-  text-align: center;
-}
-
-.scripture-content .small-label,
-.scripture-reference {
-  color: var(--gold);
-}
-
-.scripture-content h2 {
-  font-size: clamp(38px,6.5vw,100px);
-  line-height: .95;
-  margin: 40px 0;
-}
-
-.scripture-line { display: block; }
-
-.scripture-reference {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .15em;
-}
-
-/* Ministries */
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 80px;
-}
-
-.section-heading h2 { margin-top: 20px; }
-
-.ministry-list {
-  max-width: 1200px;
-  margin: auto;
-}
-
-.ministry-item {
-  border-top: 1px solid var(--line);
-}
-
-.ministry-item:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.ministry-item summary {
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding: 36px 15px;
-  cursor: pointer;
-}
-
-.ministry-item summary::-webkit-details-marker {
-  display: none;
-}
-
-.ministry-item summary:hover {
-  background: rgba(22,40,68,.04);
-}
-
-.ministry-item h3 {
-  font-size: clamp(38px,6.8vw,100px);
-}
-
-.plus {
-  font-size: 35px;
-  transition: transform .25s;
-}
-
-.ministry-item[open] .plus {
-  transform: rotate(45deg);
-}
-
-.ministry-description {
-  max-width: 660px;
-  padding: 0 20px 35px;
-  font-size: 17px;
-  line-height: 1.8;
-  color: var(--muted);
-}
-
-/* Leadership */
-
-.leadership { background: #F2F1EE; }
-
-.leaders {
-  max-width: 1000px;
-  margin: auto;
-}
-
-.leader {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
-  padding: 30px 10px;
-  border-top: 1px solid var(--line);
-}
-
-.leader:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.leader h3 {
-  font-size: clamp(35px,5vw,75px);
-}
-
-.leader p {
-  align-self: center;
-  color: var(--muted);
-}
-
-.leader.pastoral-leader {
-  grid-template-columns: 1fr;
-  gap: 30px;
-  padding: 40px 10px 50px;
-  text-align: center;
-}
-
-.pastoral-team {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: clamp(15px,4vw,45px);
-  width: min(100%,750px);
-  margin: 0 auto;
-  align-items: start;
-}
-
-.pastoral-profile {
-  min-width: 0;
-  margin: 0;
-}
-
-.presiding-team {
-  grid-template-columns: minmax(0,1fr);
-  width: min(65%,420px);
-}
-
-.elder-team .pastoral-profile:last-child:nth-child(odd) {
+.home-ministry-links .ministry-wide {
   grid-column: 1 / -1;
-  width: calc((100% - clamp(15px,4vw,45px)) / 2);
-  justify-self: center;
-}
-
-.pastoral-portrait {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  background: transparent;
-  overflow: visible;
-}
-
-.pastoral-portrait img {
-  position: absolute;
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  top: 0;
-  left: 50%;
-  object-fit: contain;
-  transform: translateX(-50%);
-  transition: transform .65s cubic-bezier(.34,1.56,.64,1);
+  justify-content: center;
 }
 
 @media (hover: hover) {
-  .pastoral-profile:hover .pastoral-portrait img {
-    transform: translate(-50%,-10px) scale(1.035);
-  }
-}
 
-.pastoral-portrait.is-tapped img {
-  animation: portraitTapBounce .6s ease;
-}
-
-@keyframes portraitTapBounce {
-  0%,100% { transform: translateX(-50%); }
-  50% { transform: translate(-50%,-10px) scale(1.035); }
-  75% { transform: translate(-50%,2px); }
-}
-
-.pastoral-profile figcaption {
-  margin-top: 14px;
-  font-family: var(--display);
-  font-size: clamp(20px,3.2vw,38px);
-  font-weight: 800;
-  line-height: 1.1;
-  text-transform: uppercase;
-  color: var(--navy);
-  text-align: center;
-  overflow-wrap: break-word;
-}
-
-.deacon-team {
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  width: min(100%,960px);
-  gap: clamp(24px,4vw,45px);
-}
-
-.deacon-names-only {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 18px;
-  padding: 0;
-  margin: 14px 0 0;
-  list-style: none;
-}
-
-.deacon-names-only li {
-  font-family: var(--display);
-  font-size: clamp(20px,3.2vw,38px);
-  font-weight: 800;
-  line-height: 1.1;
-  text-transform: uppercase;
-  color: var(--navy);
-  text-align: center;
-  overflow-wrap: break-word;
-}
-
-.deaconess-team {
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  width: min(100%,960px);
-  gap: clamp(24px,4vw,45px);
-}
-
-/* Events */
-
-.events {
-  background: var(--navy);
-  color: var(--white);
-  text-align: center;
-}
-
-.events .small-label { color: var(--gold); }
-
-.events h2 { margin: 25px 0 60px; }
-
-.event-info {
-  max-width: 900px;
-  margin: auto;
-  padding: 50px 0;
-  border-top: 1px solid rgba(201,168,95,.35);
-  border-bottom: 1px solid rgba(201,168,95,.35);
-}
-
-.event-info h3 {
-  font-size: clamp(45px,8vw,110px);
-  margin-bottom: 22px;
-}
-
-.event-info p {
-  color: #D8DCE3;
-  font-size: 17px;
-  line-height: 1.8;
-}
-
-/* Media */
-
-.media-list {
-  max-width: 1150px;
-  margin: auto;
-}
-
-.media-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 35px;
-  padding: 45px 0;
-  border-top: 1px solid var(--line);
-}
-
-.media-row:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.media-row h3 {
-  font-size: clamp(45px,7vw,110px);
-}
-
-.media-row p {
-  max-width: 420px;
-  align-self: center;
-  color: var(--muted);
-  line-height: 1.8;
-}
-
-.youtube-status {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 20px;
-}
-
-.youtube-status strong {
-  color: var(--navy);
-  font-size: 13px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .07em;
-}
-
-.youtube-status .live-label { color: #BC3039; }
-.youtube-status .small-label { color: var(--muted); }
-
-.youtube-video {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: var(--navy);
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.youtube-video iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  border: 0;
-}
-
-.youtube-placeholder {
-  padding: 30px;
-  text-align: center;
-  color: var(--white);
-  line-height: 1.8;
-}
-
-.youtube-placeholder a {
-  color: var(--gold);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.youtube-caption {
-  margin-top: 16px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.youtube-channel-link {
-  display: inline-block;
-  margin-top: 18px;
-  color: var(--navy);
-  border-bottom: 1px solid var(--gold);
-  padding-bottom: 6px;
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-}
-
-.youtube-channel-link:hover { color: var(--gold); }
-
-.media-sermons {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,1.4fr);
-  gap: 45px;
-  align-items: start;
-}
-
-.media-sermons-heading {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-}
-
-.media-sermons-heading h3 {
-  font-size: clamp(45px,7vw,110px);
-  margin-bottom: 30px;
-}
-
-.media-sermons-heading .youtube-status {
-  margin-bottom: 10px;
-}
-
-.media-sermons-heading .youtube-channel-link {
-  margin-top: 12px;
-}
-
-.media-sermons-player {
-  width: 100%;
-  min-width: 0;
-}
-
-.media-sermons-player .youtube-video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 6px;
-}
-
-.media-sermons-player .youtube-caption {
-  max-width: none;
-  margin-top: 14px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-/* Giving */
-
-.giving { text-align: center; }
-.giving h2 { margin: 30px 0; }
-
-.giving p {
-  max-width: 650px;
-  margin: auto;
-  line-height: 1.9;
-}
-
-.giving-details {
-  max-width: 800px;
-  margin: 60px auto 0;
-  padding-top: 35px;
-  border-top: 1px solid var(--line);
-  overflow-wrap: anywhere;
-}
-
-.interac-logo {
-  display: block;
-  width: 80px;
-  max-width: 70%;
-  height: auto;
-  object-fit: contain;
-  margin: 0 auto 25px;
-}
-
-.etransfer-email a {
-  color: var(--navy);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-underline-offset: 5px;
-  cursor: copy;
-}
-
-.etransfer-email a:hover { color: var(--gold); }
-
-#givingCopyStatus {
-  display: block;
-  min-height: 1.5em;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* Contact */
-
-.contact {
-  background: var(--navy);
-  color: var(--white);
-  text-align: center;
-}
-
-.contact .small-label { color: var(--gold); }
-.contact h2 { margin: 30px 0 70px; }
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  align-items: start;
-  gap: 35px;
-  padding-top: 40px;
-  border-top: 1px solid rgba(201,168,95,.35);
-}
-
-.contact-grid > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.contact-grid h3 {
-  font-size: clamp(33px,4vw,55px);
-  margin-bottom: 30px;
-}
-
-.contact-grid p {
-  color: #D8DCE3;
-  line-height: 1.8;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-.contact-grid a:hover { color: var(--gold); }
-
-.contact-link {
-  display: inline-block;
-  margin-top: 20px;
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .08em;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-/* Footer */
-
-footer {
-  background: var(--navy);
-  color: var(--white);
-  padding: 55px 0;
-}
-
-.footer-top {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 40px 50px;
-  margin-bottom: 65px;
-  justify-items: center;
-  text-align: center;
-}
-
-.footer-top > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.footer-top .small-label {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .14em;
-  color: var(--gold);
-  margin-bottom: 30px;
-}
-
-.footer-top a,
-.footer-top > div > p:not(.small-label) {
-  font-family: var(--body);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.6;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-
-.footer-top a:hover { color: var(--gold); }
-
-.footer-brand {
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: clamp(70px,16vw,270px);
-  line-height: .8;
-  text-align: center;
-  color: var(--white);
-}
-
-.footer-bottom {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  align-items: center;
-  gap: 20px;
-  min-height: 150px;
-  margin-top: 60px;
-  padding-top: 20px;
-  font-size: 11px;
-  text-align: center;
-}
-
-.footer-bottom > span {
-  justify-self: center;
-}
-
-.footer-logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  justify-self: center;
-  padding: 0;
-  margin: 0;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  line-height: 0;
-}
-
-.footer-logo img {
-  display: block;
-  width: 300px;
-  height: 130px;
-  object-fit: contain;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  filter:
-    drop-shadow(0 0 1px rgba(255,255,255,.8))
-    drop-shadow(0 0 3px rgba(255,255,255,.4));
-  transition: filter .3s ease;
-}
-
-.footer-logo:hover img {
-  filter:
-    drop-shadow(0 0 2px rgba(255,255,255,.9))
-    drop-shadow(0 0 4px rgba(255,255,255,.5));
-}
-
-.reveal {
-  opacity: 1;
-  transform: none;
-  transition: none;
-}
-
-/* Responsive */
-
-@media (max-width:850px) {
-
-  .section { padding: 95px 0; }
-
-  .hero-title {
-    font-size: clamp(67px,14vw,125px);
+  .home-ministry-links a:hover {
+    background-color: var(--navy);
+    color: var(--gold);
   }
 
-  .contact-grid {
+  .home-ministry-links a:hover .ministry-arrow {
+    transform: translateX(5px);
+  }
+
+}
+
+.home-ministry-links a:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: -2px;
+}
+
+@media (max-width: 650px) {
+
+  .home-ministry-links {
     grid-template-columns: 1fr;
+    margin-top: 25px;
   }
 
-  .media-row {
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .home-ministry-links a {
+    padding: 20px 12px;
+    font-size: clamp(28px, 7vw, 40px);
   }
 
-  .media-sermons {
-    grid-template-columns: 1fr;
-    gap: 30px;
+  .home-ministry-links .ministry-wide {
+    justify-content: space-between;
   }
 
-  .media-sermons-heading h3 {
-    margin-bottom: 20px;
-  }
-
-  .leader {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .scripture-content h2 {
-    font-size: clamp(35px,7vw,66px);
+  .home-ministry-links .ministry-arrow {
+    font-size: 23px;
   }
 
 }
 
-@media (max-width:650px) {
+@media (prefers-reduced-motion: reduce) {
 
-  html { scroll-behavior: auto; }
-
-  .header {
-    height: 82px;
-    background: var(--white);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+  .home-ministry-links a,
+  .home-ministry-links .ministry-arrow {
+    transition: none;
   }
 
-  .logo-mark {
-    width: min(220px,61vw);
-    height: 78px;
+  .home-ministry-links a:hover .ministry-arrow {
+    transform: none;
   }
 
-  .menu-word { display: none; }
-
-  .hero-scroll { height: 125svh; }
-
-  .hero-sticky {
-    height: 100svh;
-    min-height: 0;
-    padding-top: 82px;
-  }
-
-  .hero-title {
-    font-size: clamp(55px,13vw,85px);
-    margin-bottom: 35px;
-  }
-
-  .hero-kicker { font-size: 10px; }
-  .hero-bottom { gap: 15px 25px; }
-  .bracket-link { font-size: 10px; }
-
-  .hero-line:nth-child(1) {
-    transform: translateX(calc(var(--hero-p,0) * -3.5vw));
-  }
-
-  .hero-line:nth-child(2) {
-    transform: translateX(calc(var(--hero-p,0) * 3vw));
-  }
-
-  .hero-line:nth-child(3) {
-    transform: translateX(calc(var(--hero-p,0) * -2.5vw));
-  }
-
-  .hero-line:nth-child(4) {
-    transform: translateX(calc(var(--hero-p,0) * 3.5vw));
-  }
-
-  .story { height: 215svh; }
-  .story-sticky { min-height: 0; }
-  .story-content { height: 65%; }
-
-  .story-frame h2 {
-    font-size: clamp(54px,12vw,95px);
-  }
-
-  .display, .intro h2 {
-    font-size: clamp(58px,14vw,95px);
-  }
-
-  .scripture-section {
-    padding: 100px 15px;
-  }
-
-  .scripture-content h2 {
-    font-size: clamp(32px,8vw,55px);
-  }
-
-  .ministry-item h3 {
-    font-size: clamp(34px,9vw,65px);
-  }
-
-  .section-heading {
-    margin-bottom: 50px;
-  }
-
-  .leader.pastoral-leader {
-    padding: 32px 0 36px;
-    gap: 24px;
-  }
-
-  .pastoral-team { gap: 12px; }
-
-  .elder-team .pastoral-profile:last-child:nth-child(odd) {
-    width: calc((100% - 12px) / 2);
-  }
-
-  .pastoral-profile figcaption {
-    font-size: clamp(20px,5.5vw,30px);
-    margin-top: 15px;
-  }
-
-  .youtube-status {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .media-sermons { gap: 25px; }
-
-  .media-sermons-heading h3 {
-    font-size: clamp(45px,11vw,75px);
-  }
-
-  .footer-top {
-    grid-template-columns: 1fr;
-    row-gap: 35px;
-    border-top: 1px solid rgba(201,168,95,.35);
-    padding-top: 40px;
-  }
-
-  .footer-brand {
-    font-size: clamp(65px,17vw,120px);
-  }
-
-  .footer-bottom {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 22px;
-    min-height: auto;
-  }
-
-  .footer-logo {
-    padding: 0;
-    background: transparent;
-    border: none;
-  }
-
-  .footer-logo img {
-    width: 240px;
-    height: 145px;
-  }
-
-}
-
-@media (max-width:600px) {
-
-  .deacon-team {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 24px 14px;
-  }
-
-  .deacon-names-only {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 24px 14px;
-  }
-
-  .deacon-names-only li {
-    font-size: clamp(20px,5.5vw,30px);
-  }
-
-  .deacon-names-only li:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .deaconess-team {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 24px 14px;
-  }
-
-  .deaconess-team .pastoral-profile:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    width: calc((100% - 14px) / 2);
-    justify-self: center;
-  }
-
-}
-
-@media (prefers-reduced-motion:reduce) {
-
-  *,*::before,*::after {
-    scroll-behavior: auto !important;
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-}
-
-/* Media and Giving Spacing */
-
-#media { padding-bottom: 28px; }
-#giving { padding-top: 55px; }
-
-#media .media-sermons {
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 35px;
-}
-
-/* Portrait Placeholders */
-
-.portrait-placeholder {
-  overflow: hidden;
-  color: var(--navy);
-}
-
-.portrait-placeholder::before,
-.portrait-placeholder::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  background: currentColor;
-  opacity: .13;
-}
-
-.portrait-placeholder::before {
-  top: 18%;
-  width: 31%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-}
-
-.portrait-placeholder::after {
-  bottom: 0;
-  width: 76%;
-  height: 49%;
-  border-radius: 50% 50% 5px 5px / 68% 68% 5px 5px;
-}
-
-@media (max-width:650px) {
-  #media { padding-bottom: 18px; }
-  #giving { padding-top: 40px; }
-}
-
-/* Leadership Preview */
-
-.leadership-preview .section-heading {
-  margin-bottom: 40px;
-}
-
-.leadership-preview .preview-team {
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  width: min(100%,960px);
-  gap: clamp(18px,4vw,45px);
-}
-
-.preview-role {
-  margin-top: 9px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .1em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-.leadership-preview .preview-cta {
-  display: flex;
-  justify-content: center;
-  margin-top: 44px;
-}
-
-.meet-leaders-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 24px;
-  padding: 16px 24px;
-  border: 1px solid var(--navy);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  transition: color .2s, background .2s;
-}
-
-.meet-leaders-link:hover {
-  background: var(--navy);
-  color: var(--white);
-}
-
-.directory-page {
-  padding-top: 95px;
-}
-
-.directory-page .leadership {
-  padding-top: 65px;
-}
-
-.directory-top {
-  max-width: 1000px;
-  margin: 0 auto 42px;
-}
-
-.directory-top a {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.directory-top a:hover {
-  color: var(--gold);
-}
-
-.directory-page .section-heading {
-  margin-bottom: 55px;
-}
-
-@media (max-width:650px) {
-
-  .leadership-preview .section-heading {
-    margin-bottom: 28px;
-  }
-
-  .leadership-preview .preview-team {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 28px 14px;
-  }
-
-  .leadership-preview .preview-team .pastoral-profile:last-child {
-    grid-column: 1 / -1;
-    width: calc((100% - 14px)/2);
-    justify-self: center;
-  }
-
-  .leadership-preview .preview-cta {
-    margin-top: 32px;
-  }
-
-  .directory-page {
-    padding-top: 82px;
-  }
-
-  .directory-page .leadership {
-    padding-top: 36px;
-  }
-
-  .directory-top {
-    margin-bottom: 32px;
-  }
-
-}
-
-/* Logo Size */
-
-.header .logo {
-  overflow: hidden;
-}
-
-.header .logo-mark {
-  transform: scale(2);
-  transform-origin: center;
-}
-
-@media (max-width:650px) {
-  .header .logo-mark {
-    transform: scale(1.5);
-  }
-}
-
-/* Auto-hide Header */
-
-.header {
-  position: fixed;
-  top: 0;
-  background: #FFFFFF;
-  transition: transform .25s ease, background .25s ease;
-}
-
-.header.header-scrolled {
-  background: rgba(255,255,255,.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.header.header-hidden {
-  transform: translateY(-100%);
-}
-
-body.menu-open .header,
-.header:has(:focus-visible) {
-  transform: translateY(0);
-  background: #FFFFFF;
-}
-
-.menu-list a {
-  font-size: clamp(40px,min(7.5vw,9vh),100px);
-}
-
-.menu-list a[aria-current="page"],
-.menu-list a:hover {
-  color: var(--gold);
 }
 
 </style>
+
 </head>
 
 <body>
 
-<!-- Header -->
-
-<header class="header">
-  <div class="container header-inner">
-
-    <a class="logo"
-       href="#home"
-       aria-label="PIWC Victory Montréal home">
-
-      <img src="top-logo1.png"
-           class="logo-mark"
-           alt="Church of Pentecost and PIWC Victory Montréal combined logo"
-           width="320"
-           height="95"
-           fetchpriority="high">
-
-    </a>
-
-    <button class="menu-button"
-            id="menuButton"
-            aria-label="Open navigation"
-            aria-expanded="false"
-            aria-controls="menuOverlay">
-
-      <span class="menu-word" id="menuWord">MENU</span>
-
-      <span class="hamburger" aria-hidden="true">
-        <span></span>
-        <span></span>
-      </span>
-
-    </button>
-
-  </div>
-</header>
-
-
-<!-- Navigation -->
-
-<nav class="menu-overlay"
-     id="menuOverlay"
-     aria-label="Main navigation"
-     inert>
-
-  <div class="menu-list">
-
-    <a href="#home">HOME</a>
-    <a href="#about">ABOUT</a>
-    <a href="#ministries">MINISTRIES</a>
-    <a href="leadership.html">LEADERSHIP</a>
-    <a href="plan-my-visit.html">PLAN YOUR VISIT</a>
-    <a href="#events">EVENTS</a>
-    <a href="#media">MEDIA</a>
-    <a href="#giving">GIVING</a>
-    <a href="#contact">CONTACT</a>
-
-  </div>
-
-</nav>
-
+<div id="siteHeader"></div>
 
 <main>
 
-<!-- Hero -->
+  <!-- Hero -->
 
-<section class="hero-scroll" id="home">
+  <section class="hero" id="home">
 
-  <div class="hero-sticky">
-
-    <div class="container hero-inner">
+    <div class="container">
 
       <p class="hero-kicker">
         WELCOME TO PIWC VICTORY MONTRÉAL
       </p>
 
       <h1 class="hero-title">
-        <span class="hero-line">FUEL THE</span>
-        <span class="hero-line">FIRE.</span>
-        <span class="hero-line">WALK IN</span>
-        <span class="hero-line">VICTORY.</span>
+
+        <span>FUEL THE</span>
+        <span>FIRE.</span>
+        <span>WALK IN</span>
+        <span class="gold">VICTORY.</span>
+
       </h1>
 
       <div class="hero-bottom">
@@ -1543,7 +150,7 @@ body.menu-open .header,
           PLAN YOUR VISIT
         </a>
 
-        <a class="bracket-link" href="#ministries">
+        <a class="bracket-link" href="ministries.html">
           GET CONNECTED
         </a>
 
@@ -1553,431 +160,315 @@ body.menu-open .header,
 
       </div>
 
-      <p class="scroll-indicator">
-        SCROLL TO EXPLORE ↓
+    </div>
+
+  </section>
+
+  <!-- 2027 Theme Banner -->
+
+  <section class="theme-banner navy-band" id="scripture">
+
+    <div class="content-wrap">
+
+      <p class="small-label">2027 THEME</p>
+
+      <h2>
+        WORSHIP GOD IN<br>
+        <span class="gold">SPIRIT AND IN TRUTH.</span>
+      </h2>
+
+      <p>
+        Living to the glory of God anytime, anywhere.
       </p>
 
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- Story -->
-
-<section class="story">
-
-  <div class="story-sticky">
-
-    <div class="story-content">
-
-      <div class="story-frame">
-
-        <p>01 / OUR FAITH</p>
-
-        <h2>
-          MORE THAN<br>
-          A <span class="outline">CHURCH.</span>
-        </h2>
-
-      </div>
-
-      <div class="story-frame">
-
-        <p>02 / OUR COMMUNITY</p>
-
-        <h2>
-          WE ARE<br>
-          <span class="outline">FAMILY.</span>
-        </h2>
-
-      </div>
-
-      <div class="story-frame">
-
-        <p>03 / OUR PURPOSE</p>
-
-        <h2>
-          WALK IN<br>
-          <span class="outline">VICTORY.</span>
-        </h2>
-
-      </div>
-
-    </div>
-
-    <div class="story-counter" id="storyCounter">01 / 03</div>
-
-    <div class="story-progress">
-      <span></span>
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- About -->
-
-<section class="section intro" id="about">
-
-  <div class="container center">
-
-    <p class="small-label reveal">WHO WE ARE</p>
-
-    <h2 class="reveal">
-      ONE FAITH.<br>
-      ONE FAMILY.<br>
-      ONE VICTORY.
-    </h2>
-
-    <p class="intro-copy reveal">
-      Welcome to PIWC Victory Montréal.
-      A community united by faith,
-      growing together in Christ,
-      and walking in victory.
-    </p>
-
-  </div>
-
-</section>
-
-
-<!-- Scripture -->
-
-<section class="scripture-section" id="scripture">
-
-  <div class="scripture-content">
-
-    <p class="small-label">THEME SCRIPTURE</p>
-
-    <h2>
-      <span class="scripture-line">THE FATHER WHO SENT ME</span>
-      <span class="scripture-line">REMAINS WITH ME.</span>
-      <span class="scripture-line">I AM NOT ALONE,</span>
-      <span class="scripture-line">BECAUSE MY ACTIONS</span>
-      <span class="scripture-line">HONOR HIM.</span>
-    </h2>
-
-    <p class="scripture-reference">JOHN 8:29 — NLT</p>
-
-  </div>
-
-</section>
-
-
-<!-- Ministries -->
-
-<section class="section" id="ministries">
-
-  <div class="container">
-
-    <div class="section-heading">
-
-      <p class="small-label reveal">01 / OUR MINISTRIES</p>
-
-      <h2 class="display reveal">
-        FIND YOUR<br>COMMUNITY.
-      </h2>
-
-    </div>
-
-    <div class="ministry-list">
-
-      <details class="ministry-item reveal">
-
-        <summary>
-          <h3>MEN'S MINISTRY</h3>
-          <span class="plus">+</span>
-        </summary>
-
-        <p class="ministry-description">
-          A place for men to grow in faith,
-          develop leadership, and encourage one another.
-        </p>
-
-      </details>
-
-      <details class="ministry-item reveal">
-
-        <summary>
-          <h3>YOUTH MINISTRY</h3>
-          <span class="plus">+</span>
-        </summary>
-
-        <p class="ministry-description">
-          Connecting and equipping the next generation
-          to grow in faith and discover their purpose.
-        </p>
-
-      </details>
-
-      <details class="ministry-item reveal">
-
-        <summary>
-          <h3>WOMEN'S MINISTRY</h3>
-          <span class="plus">+</span>
-        </summary>
-
-        <p class="ministry-description">
-          Building a community of women through
-          fellowship, encouragement, and spiritual growth.
-        </p>
-
-      </details>
-
-      <details class="ministry-item reveal">
-
-        <summary>
-          <h3>CHILDREN'S MINISTRY</h3>
-          <span class="plus">+</span>
-        </summary>
-
-        <p class="ministry-description">
-          Providing a welcoming environment where
-          children can learn and grow in their faith.
-        </p>
-
-      </details>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- Leadership -->
-
-<section class="section leadership leadership-preview"
-         id="leadership">
-
-  <div class="container">
-
-    <div class="section-heading">
-
-      <p class="small-label reveal">02 / LEADERSHIP</p>
-
-      <h2 class="display reveal">
-        CALLED<br>TO SERVE.
-      </h2>
-
-    </div>
-
-    <div class="pastoral-team preview-team">
-
-      <figure class="pastoral-profile">
-
-        <div class="pastoral-portrait">
-
-          <img src="yaw-osei.webp"
-               alt="Pastor Yaw Osei"
-               width="800"
-               height="1200"
-               loading="eager"
-               decoding="async"
-               fetchpriority="auto">
-
-        </div>
-
-        <figcaption>Pastor Yaw Osei</figcaption>
-        <p class="preview-role">District Pastor</p>
-
-      </figure>
-
-      <figure class="pastoral-profile">
-
-        <div class="pastoral-portrait">
-
-          <img src="theresa-osei.webp"
-               alt="Mrs. Theresa Osei"
-               width="800"
-               height="1200"
-               loading="eager"
-               decoding="async"
-               fetchpriority="auto">
-
-        </div>
-
-        <figcaption>Mrs. Theresa Osei</figcaption>
-        <p class="preview-role">District Pastor’s Wife</p>
-
-      </figure>
-
-      <figure class="pastoral-profile">
-
-        <div class="pastoral-portrait">
-
-          <img src="lawrence-berko.webp"
-               alt="Lawrence Berko"
-               width="800"
-               height="1200"
-               loading="eager"
-               decoding="async"
-               fetchpriority="auto">
-
-        </div>
-
-        <figcaption>Lawrence Berko</figcaption>
-        <p class="preview-role">Presiding Elder</p>
-
-      </figure>
-
-    </div>
-
-    <div class="preview-cta">
-
-      <a class="meet-leaders-link" href="leadership.html">
-        MEET OUR LEADERS
-        <span aria-hidden="true">→</span>
+      <a class="button" href="theme.html">
+        EXPLORE THE THEME →
       </a>
 
     </div>
 
-  </div>
+  </section>
 
-</section>
+  <!-- About Preview -->
 
+  <section class="section" id="about">
 
-<!-- Events -->
+    <div class="content-wrap split-section">
 
-<section class="section events" id="events">
+      <h2 class="display">
 
-  <div class="container">
+        ONE FAITH.<br>
+        ONE FAMILY.<br>
+        <span class="gold">ONE VICTORY.</span>
 
-    <p class="small-label reveal">
-      03 / WHAT'S HAPPENING
-    </p>
-
-    <h2 class="display reveal">
-      DON'T MISS<br>A MOMENT.
-    </h2>
-
-    <div class="event-info reveal">
-
-      <h3>UPCOMING EVENTS.</h3>
-
-      <p>
-        Find out what's happening at PIWC Victory Montréal.
-        Upcoming events and church announcements
-        will be published here.
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- Media -->
-
-<section class="section" id="media">
-
-  <div class="container">
-
-    <div class="section-heading">
-
-      <p class="small-label reveal">04 / CHURCH MEDIA</p>
-
-      <h2 class="display reveal">
-        THE WORD.<br>OUR MOMENTS.
       </h2>
 
-    </div>
+      <div>
 
-    <div class="media-list">
-
-      <div class="media-row media-sermons reveal">
-
-        <div class="media-sermons-heading">
-
-          <h3>WATCH<br>SERMONS.</h3>
-
-          <div class="youtube-status">
-
-            <strong id="youtubeState"
-                    role="status"
-                    aria-live="polite">
-
-              CHECKING FOR THE LATEST SERMON…
-
-            </strong>
-
-          </div>
-
-          <a class="youtube-channel-link"
-             href="https://www.youtube.com/@piwcvictorymtl"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            VISIT OUR YOUTUBE CHANNEL ↗
-
-          </a>
-
-        </div>
-
-        <div class="media-sermons-player">
-
-          <div class="youtube-video"
-               id="youtubeVideo"
-               aria-label="PIWC Victory Montréal YouTube player">
-
-            <div class="youtube-placeholder">
-              Loading church videos…
-            </div>
-
-          </div>
-
-          <p class="youtube-caption" id="youtubeCaption">
-            New videos appear automatically
-            when published on YouTube.
-          </p>
-
-        </div>
-
-      </div>
-
-      <!-- Photo gallery temporarily hidden.
-      <div class="media-row reveal">
-        <h3>PHOTO GALLERY.</h3>
-        <p>
-          Discover special moments from our church
-          gatherings and events. Coming soon.
+        <p class="copy">
+          Welcome to PIWC Victory Montréal.
+          A community united by faith, growing together
+          in Christ, and walking in victory.
         </p>
+
+        <a class="button button-outline" href="about.html">
+          ABOUT US →
+        </a>
+
       </div>
-      -->
 
     </div>
 
-  </div>
+  </section>
 
-</section>
+  <!-- Ministries Preview -->
 
+  <section class="section light-band" id="ministries">
 
-<!-- Giving -->
+    <div class="content-wrap">
 
-<section class="section giving" id="giving">
+      <div class="section-heading">
 
-  <div class="container">
+        <h2 class="display">
 
-    <p class="small-label reveal">05 / GIVING</p>
+          FIND YOUR<br>
+          <span class="gold">COMMUNITY.</span>
 
-    <h2 class="display reveal">
-      GIVE WITH<br>PURPOSE.
-    </h2>
+        </h2>
 
-    <p class="reveal">
-      Thank you for supporting the mission
-      and ministry of PIWC Victory Montréal.
-    </p>
+      </div>
 
-    <div class="giving-details reveal">
+      <div class="home-ministry-links">
 
-      <img src="etransfer.png"
+        <a href="ministries.html#men">
+
+          <span>MEN'S MINISTRY</span>
+
+          <span class="ministry-arrow" aria-hidden="true">
+            →
+          </span>
+
+        </a>
+
+        <a href="ministries.html#women">
+
+          <span>WOMEN'S MINISTRY</span>
+
+          <span class="ministry-arrow" aria-hidden="true">
+            →
+          </span>
+
+        </a>
+
+        <a href="ministries.html#youth">
+
+          <span>YOUTH &amp; PENSA</span>
+
+          <span class="ministry-arrow" aria-hidden="true">
+            →
+          </span>
+
+        </a>
+
+        <a href="ministries.html#children">
+
+          <span>CHILDREN'S MINISTRY</span>
+
+          <span class="ministry-arrow" aria-hidden="true">
+            →
+          </span>
+
+        </a>
+
+        <a class="ministry-wide" href="ministries.html#evangelism">
+
+          <span>EVANGELISM &amp; OUTREACH</span>
+
+          <span class="ministry-arrow" aria-hidden="true">
+            →
+          </span>
+
+        </a>
+
+      </div>
+
+      <div class="section-action">
+
+        <a class="button button-outline" href="ministries.html">
+          EXPLORE OUR MINISTRIES →
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Leadership -->
+
+  <section class="section" id="leadership">
+
+    <div class="content-wrap">
+
+      <div class="section-heading">
+
+        <h2 class="display">
+          CALLED<br>
+          <span class="gold">TO SERVE.</span>
+        </h2>
+
+      </div>
+
+      <div class="pastoral-team">
+
+        <figure class="pastoral-profile">
+
+          <div class="pastoral-portrait">
+
+            <img src="yaw-osei.webp"
+                 alt="Pastor Yaw Osei"
+                 width="800"
+                 height="1200"
+                 loading="eager"
+                 decoding="async">
+
+          </div>
+
+          <figcaption>Pastor Yaw Osei</figcaption>
+
+          <p class="preview-role">District Pastor</p>
+
+        </figure>
+
+        <figure class="pastoral-profile">
+
+          <div class="pastoral-portrait">
+
+            <img src="theresa-osei.webp"
+                 alt="Mrs. Theresa Osei"
+                 width="800"
+                 height="1200"
+                 loading="eager"
+                 decoding="async">
+
+          </div>
+
+          <figcaption>Mrs. Theresa Osei</figcaption>
+
+          <p class="preview-role">District Pastor’s Wife</p>
+
+        </figure>
+
+        <figure class="pastoral-profile">
+
+          <div class="pastoral-portrait">
+
+            <img src="lawrence-berko.webp"
+                 alt="Lawrence Berko"
+                 width="800"
+                 height="1200"
+                 loading="eager"
+                 decoding="async">
+
+          </div>
+
+          <figcaption>Lawrence Berko</figcaption>
+
+          <p class="preview-role">Presiding Elder</p>
+
+        </figure>
+
+      </div>
+
+      <div class="section-action">
+
+        <a class="button button-outline" href="leadership.html">
+          MEET OUR LEADERS →
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Latest Sermon or Livestream -->
+
+  <section class="section light-band" id="media">
+
+    <div class="content-wrap media-sermons">
+
+      <div>
+
+        <h2 class="display">
+          WATCH<br>
+          <span class="gold">SERMONS.</span>
+        </h2>
+
+        <div class="youtube-status">
+
+          <strong id="youtubeState"
+                  role="status"
+                  aria-live="polite">
+
+            CHECKING FOR THE LATEST SERMON…
+
+          </strong>
+
+        </div>
+
+        <a class="youtube-channel-link"
+           href="https://www.youtube.com/@piwcvictorymtl"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          VISIT OUR YOUTUBE CHANNEL ↗
+
+        </a>
+
+      </div>
+
+      <div>
+
+        <div class="youtube-video"
+             id="youtubeVideo"
+             aria-label="PIWC Victory Montréal YouTube player">
+
+          <div class="youtube-placeholder">
+            Loading Church videos…
+          </div>
+
+        </div>
+
+        <p class="youtube-caption" id="youtubeCaption">
+          New videos appear automatically
+          when published on YouTube.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Giving -->
+
+  <section class="section giving-section" id="giving">
+
+    <div class="content-wrap">
+
+      <h2 class="display">
+        GIVE WITH <span class="gold">PURPOSE.</span>
+      </h2>
+
+      <p class="copy">
+        Thank you for supporting the mission
+        and ministry of PIWC Victory Montréal.
+      </p>
+
+      <img class="interac-logo"
+           src="etransfer.png"
            alt="Interac e-Transfer"
-           class="interac-logo"
            loading="lazy">
 
       <p class="small-label">INTERAC E-TRANSFER</p>
@@ -2001,36 +492,29 @@ body.menu-open .header,
 
     </div>
 
-  </div>
+  </section>
 
-</section>
+  <!-- Contact -->
 
+  <section class="section contact" id="contact">
 
-<!-- Contact -->
+    <div class="container">
 
-<section class="section contact" id="contact">
+      <h2 class="display">
+        COME AS<br>YOU ARE.
+      </h2>
 
-  <div class="container">
+      <div class="contact-grid">
 
-    <p class="small-label reveal">06 / VISIT OUR CHURCH</p>
+        <div>
 
-    <h2 class="display reveal">
-      COME AS<br>YOU ARE.
-    </h2>
+          <h3>VISIT US.</h3>
 
-    <div class="contact-grid">
-
-      <div class="reveal">
-
-        <h3>VISIT US.</h3>
-
-        <p>
-          8586 10e Avenue<br>
-          Montréal, QC H1Z 3B6<br>
-          Canada
-        </p>
-
-        <p>
+          <p>
+            8586 10e Avenue<br>
+            Montréal, QC H1Z 3B6<br>
+            Canada
+          </p>
 
           <a class="contact-link"
              href="https://www.google.com/maps/search/?api=1&amp;query=8586+10e+Avenue+Montreal+QC+H1Z+3B6"
@@ -2041,617 +525,74 @@ body.menu-open .header,
 
           </a>
 
-        </p>
+        </div>
 
-      </div>
+        <div>
 
-      <div class="reveal">
+          <h3>JOIN US.</h3>
 
-        <h3>JOIN US.</h3>
+          <p>
 
-        <p>
+            <strong>Sunday Worship</strong><br>
+            11:00 AM – 1:00 PM
 
-          <strong>Sunday Worship</strong><br>
-          11:00 AM – 1:00 PM
+            <br><br>
 
-          <br><br>
+            <strong>Wednesday Bible Study</strong><br>
+            7:00 PM – 8:00 PM (Zoom)
 
-          <strong>Wednesday Bible Study</strong><br>
-          7:00 PM – 8:00 PM (Zoom)
+            <br><br>
 
-          <br><br>
+            <strong>Friday Prayer Meeting</strong><br>
+            7:30 PM – 9:00 PM
 
-          <strong>Friday Prayer Meeting</strong><br>
-          7:30 PM – 9:00 PM
+          </p>
 
-        </p>
+        </div>
 
-      </div>
+        <div>
 
-      <div class="reveal">
+          <h3>CONNECT.</h3>
 
-        <h3>CONNECT.</h3>
+          <p>
 
-        <p>
+            <a href="mailto:piwc.copmontreal@gmail.com">
+              piwc.copmontreal@gmail.com
+            </a>
 
-          <a href="mailto:piwc.copmontreal@gmail.com">
-            piwc.copmontreal@gmail.com
-          </a>
+            <br><br>
 
-          <br><br>
+            Montréal Church Office<br>
 
-          Montréal Church Office<br>
+            <a href="tel:+15142789716">
+              (514) 278-9716
+            </a>
 
-          <a href="tel:+15142789716">
-            (514) 278-9716
-          </a>
+            <br><br>
 
-          <br><br>
+            WhatsApp<br>
 
-          WhatsApp<br>
+            <a href="https://wa.me/15147271147"
+               target="_blank"
+               rel="noopener noreferrer">
 
-          <a href="https://wa.me/15147271147"
-             target="_blank"
-             rel="noopener noreferrer">
+              (514) 727-1147
 
-            (514) 727-1147
+            </a>
 
-          </a>
+          </p>
 
-        </p>
+        </div>
 
       </div>
 
     </div>
 
-  </div>
-
-</section>
+  </section>
 
 </main>
 
-
-<!-- Footer -->
-
-<footer>
-
-  <div class="container">
-
-    <div class="footer-top">
-
-      <div>
-
-        <p class="small-label">QUICK LINKS</p>
-
-        <a href="#about">About Us</a>
-        <a href="#ministries">Ministries</a>
-        <a href="leadership.html">Leadership</a>
-        <a href="#giving">Give</a>
-
-      </div>
-
-      <div>
-
-        <p class="small-label">CONNECT</p>
-
-        <a href="plan-my-visit.html">Plan Your Visit</a>
-        <a href="#events">Events</a>
-        <a href="#media">Media</a>
-        <a href="#contact">Contact</a>
-
-      </div>
-
-      <div>
-
-        <p class="small-label">SOCIALS</p>
-
-        <a href="https://www.facebook.com/101355061618367/"
-           target="_blank"
-           rel="noopener noreferrer">
-          Facebook
-        </a>
-
-        <a href="https://www.youtube.com/@piwcvictorymtl"
-           target="_blank"
-           rel="noopener noreferrer">
-          YouTube
-        </a>
-
-        <a href="https://www.instagram.com/piwcvictorymtl/"
-           target="_blank"
-           rel="noopener noreferrer">
-          Instagram
-        </a>
-
-      </div>
-
-    </div>
-
-    <div class="footer-brand">VICTORY.</div>
-
-    <div class="footer-bottom">
-
-      <a class="footer-logo"
-         href="#home"
-         aria-label="PIWC Victory Montréal home">
-
-        <img src="piwc-logo2.png"
-             alt="Original PIWC Montréal logo"
-             width="300"
-             height="130"
-             loading="lazy">
-
-      </a>
-
-      <span>FUEL THE FIRE AND WALK IN VICTORY.</span>
-
-      <span>© <span id="year"></span></span>
-
-    </div>
-
-  </div>
-
-</footer>
-
-
-<script>
-
-/* Menu */
-
-const menuButton = document.getElementById("menuButton");
-const menuOverlay = document.getElementById("menuOverlay");
-const menuWord = document.getElementById("menuWord");
-
-function setMenu(open) {
-
-  menuOverlay.classList.toggle("open",open);
-  document.body.classList.toggle("menu-open",open);
-
-  menuWord.textContent = open ? "CLOSE" : "MENU";
-
-  menuButton.setAttribute("aria-expanded",String(open));
-
-  menuButton.setAttribute(
-    "aria-label",
-    open ? "Close navigation" : "Open navigation"
-  );
-
-  if (open) {
-    menuOverlay.removeAttribute("inert");
-  } else {
-    menuOverlay.setAttribute("inert","");
-  }
-
-}
-
-menuButton.addEventListener("click",() => {
-  setMenu(!menuOverlay.classList.contains("open"));
-});
-
-menuOverlay.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click",() => setMenu(false));
-});
-
-document.addEventListener("keydown",event => {
-  if (event.key === "Escape") setMenu(false);
-});
-
-
-/* Motion Preference */
-
-const reduceMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
-
-
-/* Scroll Animations */
-
-const hero = document.querySelector(".hero-scroll");
-const story = document.querySelector(".story");
-const frames = [...document.querySelectorAll(".story-frame")];
-const storyCounter = document.getElementById("storyCounter");
-
-function clamp(value,min=0,max=1) {
-  return Math.max(min,Math.min(max,value));
-}
-
-function progressOf(element) {
-
-  const rect = element.getBoundingClientRect();
-
-  const distance = Math.max(
-    1,
-    element.offsetHeight-window.innerHeight
-  );
-
-  return clamp(-rect.top/distance);
-
-}
-
-function animateStory(progress,mobile) {
-
-  frames.forEach((frame,index) => {
-
-    const center = (index+.5)/frames.length;
-    const distance = Math.abs(progress-center);
-
-    const opacity = clamp(
-      1-distance/(mobile ? .31 : .22)
-    );
-
-    const movement = clamp(
-      (center-progress)*(mobile ? 105 : 320),
-      mobile ? -32 : -90,
-      mobile ? 32 : 90
-    );
-
-    const scale = mobile ? 1 : .94+opacity*.06;
-
-    frame.style.opacity = opacity.toFixed(3);
-
-    frame.style.transform =
-      `translate3d(0,${movement.toFixed(1)}px,0) `+
-      `scale(${scale.toFixed(3)})`;
-
-  });
-
-  const step = Math.min(
-    3,
-    Math.floor(progress*3)+1
-  );
-
-  storyCounter.textContent =
-    `${String(step).padStart(2,"0")} / 03`;
-
-}
-
-let ticking = false;
-
-function updateScrollAnimations() {
-
-  if (reduceMotion) {
-
-    hero.style.setProperty("--hero-p",0);
-    story.style.setProperty("--story-p",0);
-
-    frames.forEach((frame,index) => {
-      frame.style.opacity = index===0 ? 1 : 0;
-      frame.style.transform = "none";
-    });
-
-    return;
-
-  }
-
-  const mobile = window.innerWidth<=650;
-  const heroRect = hero.getBoundingClientRect();
-
-  if (heroRect.bottom>=0 && heroRect.top<=window.innerHeight) {
-
-    hero.style.setProperty(
-      "--hero-p",
-      progressOf(hero).toFixed(4)
-    );
-
-  }
-
-  const storyRect = story.getBoundingClientRect();
-
-  if (storyRect.bottom>=0 && storyRect.top<=window.innerHeight) {
-
-    const progress = progressOf(story);
-
-    story.style.setProperty(
-      "--story-p",
-      progress.toFixed(4)
-    );
-
-    animateStory(progress,mobile);
-
-  }
-
-}
-
-function requestUpdate() {
-
-  if (ticking) return;
-
-  ticking = true;
-
-  requestAnimationFrame(() => {
-
-    updateScrollAnimations();
-
-    ticking = false;
-
-  });
-
-}
-
-window.addEventListener("scroll",requestUpdate,{passive:true});
-window.addEventListener("resize",requestUpdate);
-
-updateScrollAnimations();
-
-
-/* YouTube */
-
-const youtubeState = document.getElementById("youtubeState");
-const youtubeVideo = document.getElementById("youtubeVideo");
-const youtubeCaption = document.getElementById("youtubeCaption");
-
-let currentYoutubeId = "";
-
-function showYouTubeFallback() {
-
-  if (currentYoutubeId) return;
-
-  youtubeState.textContent = "WATCH OUR SERMONS";
-
-  youtubeCaption.textContent =
-    "Visit our channel for the latest messages and live services.";
-
-  youtubeVideo.innerHTML = `
-    <div class="youtube-placeholder">
-
-      <p>Watch our sermons and live services on YouTube.</p>
-
-      <p style="margin-top:16px;">
-
-        <a href="https://www.youtube.com/@piwcvictorymtl"
-           target="_blank"
-           rel="noopener noreferrer">
-
-          OPEN PIWC VICTORY MONTRÉAL ON YOUTUBE
-
-        </a>
-
-      </p>
-
-    </div>
-  `;
-
-}
-
-async function updateYouTube() {
-
-  try {
-
-    const response = await fetch("/api/youtube",{
-      cache: "no-store"
-    });
-
-    if (!response.ok) {
-      throw new Error("YouTube service unavailable");
-    }
-
-    const data = await response.json();
-
-    if (!data.videoId || !/^[a-zA-Z0-9_-]{11}$/.test(data.videoId)) {
-      throw new Error("Invalid YouTube video");
-    }
-
-    youtubeState.textContent =
-      data.isLive ? "● LIVE NOW" : "LATEST VIDEO";
-
-    youtubeState.classList.toggle(
-      "live-label",
-      Boolean(data.isLive)
-    );
-
-    youtubeCaption.textContent =
-      data.title || "Watch our latest church service.";
-
-    if (currentYoutubeId !== data.videoId) {
-
-      const iframe = document.createElement("iframe");
-
-      iframe.src =
-        "https://www.youtube-nocookie.com/embed/"+data.videoId;
-
-      iframe.title =
-        data.title || "PIWC Victory Montréal service";
-
-      iframe.allow =
-        "accelerometer; autoplay; clipboard-write; "+
-        "encrypted-media; gyroscope; picture-in-picture; web-share";
-
-      iframe.allowFullscreen = true;
-      iframe.loading = "lazy";
-
-      youtubeVideo.replaceChildren(iframe);
-
-      currentYoutubeId = data.videoId;
-
-    }
-
-  } catch (error) {
-
-    showYouTubeFallback();
-
-  }
-
-}
-
-updateYouTube();
-
-setInterval(updateYouTube,5*60*1000);
-
-
-/* Footer and Giving */
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-const givingEmail = document.getElementById("givingEmail");
-
-const givingCopyStatus =
-  document.getElementById("givingCopyStatus");
-
-givingEmail.addEventListener("click",async event => {
-
-  event.preventDefault();
-
-  const email = givingEmail.textContent.trim();
-
-  try {
-
-    await navigator.clipboard.writeText(email);
-
-    givingCopyStatus.textContent = "✓ Email copied!";
-
-    window.setTimeout(() => {
-      givingCopyStatus.textContent = "";
-    },2200);
-
-  } catch (error) {
-
-    givingCopyStatus.textContent =
-      "Select the email to copy it.";
-
-    const range = document.createRange();
-
-    range.selectNodeContents(givingEmail);
-
-    const selection = window.getSelection();
-
-    selection.removeAllRanges();
-    selection.addRange(range);
-
-  }
-
-});
-
-
-/* Portrait Animation */
-
-if (!reduceMotion) {
-
-  document.querySelectorAll(".pastoral-portrait").forEach(portrait => {
-
-    const img = portrait.querySelector("img");
-
-    if (!img) return;
-
-    portrait.addEventListener("pointerup",event => {
-
-      if (event.pointerType !== "touch" && event.pointerType !== "pen") {
-        return;
-      }
-
-      portrait.classList.remove("is-tapped");
-
-      void img.offsetWidth;
-
-      portrait.classList.add("is-tapped");
-
-    });
-
-    img.addEventListener("animationend",event => {
-
-      if (event.animationName === "portraitTapBounce") {
-
-        portrait.classList.remove("is-tapped");
-
-      }
-
-    });
-
-  });
-
-}
-
-
-/* Auto-hide Header */
-
-(() => {
-
-  const header = document.querySelector(".header");
-
-  if (!header) return;
-
-  let lastScroll = window.scrollY;
-
-  window.addEventListener("scroll", () => {
-
-    const currentScroll = Math.max(0, window.scrollY);
-
-    header.classList.toggle(
-      "header-scrolled",
-      currentScroll > 80
-    );
-
-    if (
-      currentScroll <= 80 ||
-      document.body.classList.contains("menu-open")
-    ) {
-
-      header.classList.remove("header-hidden");
-
-      lastScroll = currentScroll;
-
-      return;
-
-    }
-
-    if (Math.abs(currentScroll - lastScroll) < 10) return;
-
-    header.classList.toggle(
-      "header-hidden",
-      currentScroll > lastScroll
-    );
-
-    lastScroll = currentScroll;
-
-  }, { passive: true });
-
-})();
-
-
-/* Active Navigation */
-
-(() => {
-
-  const normalize = path =>
-    path.replace(/\.html$/, "")
-        .replace(/\/index$/, "/")
-        .replace(/\/$/, "") || "/";
-
-  function updateActiveMenu() {
-
-    document.querySelectorAll(".menu-list a").forEach(link => {
-
-      const url = new URL(link.href);
-
-      const samePage =
-        normalize(url.pathname) ===
-        normalize(window.location.pathname);
-
-      const sameSection =
-        !url.hash ||
-        url.hash === (window.location.hash || "#home");
-
-      if (samePage && sameSection) {
-
-        link.setAttribute("aria-current", "page");
-
-      } else {
-
-        link.removeAttribute("aria-current");
-
-      }
-
-    });
-
-  }
-
-  updateActiveMenu();
-
-  window.addEventListener("hashchange", updateActiveMenu);
-
-})();
-
-</script>
+<div id="siteFooter"></div>
 
 </body>
 </html>
