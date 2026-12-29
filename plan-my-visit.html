@@ -1,15 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFFFFF">
-<meta name="description" content="Plan your first visit to PIWC Victory Montréal. Find Sunday worship times, directions, what to expect and contact information.">
+<meta name="description" content="Plan your first visit to PIWC Victory Montréal. Find service times, directions and everything you need to know before your visit.">
+
 <title>Plan My Visit | PIWC Victory Montréal</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
 <style>
+
 :root {
   --paper: #FBFAF7;
   --white: #FFFFFF;
@@ -27,7 +32,9 @@
   box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: var(--body);
@@ -36,9 +43,19 @@ body {
   overflow-x: hidden;
 }
 
-body.menu-open { overflow: hidden; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; cursor: pointer; }
+body.menu-open {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
 
 h1, h2, h3 {
   font-family: var(--display);
@@ -50,26 +67,6 @@ h1, h2, h3 {
 .container {
   width: min(1450px,92%);
   margin: auto;
-}
-
-.section {
-  padding: 125px 0;
-  scroll-margin-top: 95px;
-}
-
-.center { text-align: center; }
-
-.small-label {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-
-.display {
-  font-size: clamp(70px,12vw,190px);
-  line-height: .85;
-  letter-spacing: -.025em;
 }
 
 a:focus-visible,
@@ -88,10 +85,9 @@ summary:focus-visible {
   width: 100%;
   height: 95px;
   z-index: 100;
-  background: rgba(255,255,255,.97);
+  background: var(--white);
   border-bottom: 1px solid rgba(22,40,68,.06);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  transition: transform .25s ease, background .25s ease;
 }
 
 .header-inner {
@@ -101,10 +97,27 @@ summary:focus-visible {
   justify-content: space-between;
 }
 
+.header.header-scrolled {
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.header.header-hidden {
+  transform: translateY(-100%);
+}
+
+body.menu-open .header,
+.header:has(:focus-visible) {
+  transform: translateY(0);
+  background: var(--white);
+}
+
 .logo {
   display: flex;
   align-items: center;
   flex-shrink: 0;
+  overflow: hidden;
   line-height: 0;
 }
 
@@ -113,11 +126,11 @@ summary:focus-visible {
   width: clamp(220px,22vw,320px);
   height: 95px;
   object-fit: contain;
-  background: transparent;
-  padding: 0;
-  border: none;
-  box-shadow: none;
+  transform: scale(2);
+  transform-origin: center;
 }
+
+/* Menu */
 
 .menu-button {
   display: flex;
@@ -170,7 +183,7 @@ summary:focus-visible {
   visibility: hidden;
   pointer-events: none;
   overflow-y: auto;
-  transition: opacity .35s,visibility .35s;
+  transition: opacity .35s, visibility .35s;
 }
 
 .menu-overlay.open {
@@ -187,236 +200,276 @@ summary:focus-visible {
 
 .menu-list a {
   font-family: var(--display);
-  font-size: clamp(40px,7.5vw,100px);
+  font-size: clamp(40px,min(7.5vw,9vh),100px);
   font-weight: 900;
   text-transform: uppercase;
   line-height: .94;
 }
 
-.menu-list a:hover { color: var(--gold); }
-
-/* Leadership */
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 80px;
+.menu-list a:hover,
+.menu-list a[aria-current="page"] {
+  color: var(--gold);
 }
 
-.section-heading h2 { margin-top: 20px; }
+/* Plan My Visit */
 
-.leadership { background: #F2F1EE; }
-
-.leaders {
-  max-width: 1000px;
-  margin: auto;
-}
-
-.leader {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
-  padding: 30px 10px;
-  border-top: 1px solid var(--line);
-}
-
-.leader:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.leader h3 {
-  font-size: clamp(35px,5vw,75px);
-}
-
-.leader p {
-  align-self: center;
-  color: var(--muted);
-}
-
-.leader.pastoral-leader {
-  grid-template-columns: 1fr;
-  gap: 30px;
-  padding: 40px 10px 50px;
-  text-align: center;
-}
-
-.pastoral-team {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: clamp(15px,4vw,45px);
-  width: min(100%,750px);
-  margin: 0 auto;
-  align-items: start;
-}
-
-.pastoral-profile {
-  min-width: 0;
-  margin: 0;
-}
-
-/* Combined pastor and wife portrait */
-
-.couple-team {
-  grid-template-columns: minmax(0,1fr);
-  width: min(100%,480px);
-}
-
-.presiding-team {
-  grid-template-columns: minmax(0,1fr);
-  width: min(65%,420px);
-}
-
-.elder-team .pastoral-profile:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-  width: calc((100% - clamp(15px,4vw,45px)) / 2);
-  justify-self: center;
-}
-
-.pastoral-portrait {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  background: transparent;
-  overflow: visible;
-}
-
-.pastoral-portrait img {
-  position: absolute;
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  top: 0;
-  left: 50%;
-  object-fit: contain;
-  transform: translateX(-50%);
-  transition: transform .65s cubic-bezier(.34,1.56,.64,1);
-}
-
-/* Portrait bounce */
-
-@media (hover: hover) {
-  .pastoral-profile:hover .pastoral-portrait img {
-    transform: translate(-50%,-10px) scale(1.035);
-  }
-}
-
-.pastoral-portrait.is-tapped img {
-  animation: portraitTapBounce .6s ease;
-}
-
-@keyframes portraitTapBounce {
-  0%,100% { transform: translateX(-50%); }
-  50% { transform: translate(-50%,-10px) scale(1.035); }
-  75% { transform: translate(-50%,2px); }
-}
-
-.pastoral-profile figcaption {
-  margin-top: 14px;
-  font-family: var(--display);
-  font-size: clamp(20px,3.2vw,38px);
-  font-weight: 800;
-  line-height: 1.1;
-  text-transform: uppercase;
-  color: var(--navy);
-  text-align: center;
-  overflow-wrap: break-word;
-}
-
-.deacon-team {
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  width: min(100%,960px);
-  gap: clamp(24px,4vw,45px);
-}
-
-.deacon-names-only {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 18px;
-  padding: 0;
-  margin: 14px 0 0;
-  list-style: none;
-}
-
-.deacon-names-only li {
-  font-family: var(--display);
-  font-size: clamp(20px,3.2vw,38px);
-  font-weight: 800;
-  line-height: 1.1;
-  text-transform: uppercase;
-  color: var(--navy);
-  text-align: center;
-  overflow-wrap: break-word;
-}
-
-.deaconess-team {
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  width: min(100%,960px);
-  gap: clamp(24px,4vw,45px);
-}
-
-/* Portrait placeholders */
-
-.portrait-placeholder {
-  overflow: hidden;
-  color: var(--navy);
-}
-
-.portrait-placeholder::before,
-.portrait-placeholder::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  background: currentColor;
-  opacity: .13;
-}
-
-.portrait-placeholder::before {
-  top: 18%;
-  width: 31%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-}
-
-.portrait-placeholder::after {
-  bottom: 0;
-  width: 76%;
-  height: 49%;
-  border-radius: 50% 50% 5px 5px / 68% 68% 5px 5px;
-}
-
-/* Directory */
-
-.directory-page {
+.visit-page {
   padding-top: 95px;
 }
 
-.directory-page .leadership {
-  padding-top: 65px;
+.pv-wrap {
+  width: min(1160px,90%);
+  margin: auto;
 }
 
-.directory-top {
-  max-width: 1000px;
-  margin: 0 auto 42px;
+.visit-page section[id] {
+  scroll-margin-top: 100px;
 }
 
-.directory-top a {
+.pv-accent {
+  color: var(--gold);
+}
+
+.pv-hero {
+  padding: 65px 0 55px;
+}
+
+.pv-title {
+  font-size: clamp(75px,13vw,165px);
+  line-height: .82;
+  letter-spacing: -.025em;
+  margin-bottom: 28px;
+}
+
+.pv-description {
+  max-width: 550px;
+  font-size: 18px;
+  line-height: 1.65;
+  color: #4D5B6E;
+}
+
+.pv-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 15px 24px;
+  margin-top: 25px;
+  background: var(--navy);
+  color: var(--white);
+  border: 1px solid var(--navy);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
+  text-align: center;
+  transition: background .2s, color .2s;
 }
 
-.directory-top a:hover {
+.pv-button:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+/* Essential Information */
+
+.pv-facts {
+  padding-bottom: 65px;
+}
+
+.pv-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 40px;
+}
+
+.pv-fact {
+  border-top: 2px solid var(--gold);
+  padding-top: 24px;
+}
+
+.pv-fact h3 {
+  font-size: clamp(30px,4vw,45px);
+  margin-bottom: 14px;
+}
+
+.pv-fact p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #4D5B6E;
+}
+
+/* What to Expect */
+
+.pv-experience {
+  background: var(--navy);
+  color: var(--white);
+  padding: 80px 0;
+}
+
+.pv-heading {
+  font-size: clamp(50px,8vw,100px);
+  line-height: .88;
+  letter-spacing: -.02em;
+}
+
+.pv-experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 55px;
+  margin-top: 40px;
+}
+
+.pv-experience-card {
+  padding: 28px 0;
+  border-top: 1px solid rgba(201,168,95,.4);
+}
+
+.pv-experience-card h3 {
+  font-size: clamp(32px,4vw,48px);
+  margin-bottom: 12px;
+}
+
+.pv-experience-card p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #E4E8EE;
+}
+
+/* Getting Settled */
+
+.pv-arrival {
+  padding: 80px 0;
+}
+
+.pv-arrival-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: center;
+  gap: 60px;
+}
+
+.pv-copy p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #4D5B6E;
+  margin-bottom: 15px;
+}
+
+.pv-copy a {
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Sunday School */
+
+.pv-family {
+  background: #F2F1EE;
+  padding: 80px 0;
+}
+
+/* FAQ */
+
+.pv-faq {
+  padding: 65px 0;
+}
+
+.pv-faq-list {
+  margin-top: 30px;
+  max-width: 850px;
+  border-top: 1px solid var(--line);
+}
+
+.pv-faq-list details {
+  border-bottom: 1px solid var(--line);
+}
+
+.pv-faq-list summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.pv-faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.pv-faq-list summary::after {
+  content: "+";
+  font-size: 25px;
   color: var(--gold);
 }
 
-.directory-page .section-heading {
-  margin-bottom: 55px;
+.pv-faq-list details[open] summary::after {
+  content: "−";
 }
 
-.directory-page .section-heading .display {
-  font-size: clamp(62px,9vw,135px);
+.pv-faq-list details p {
+  padding-bottom: 20px;
+  color: #4D5B6E;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.pv-faq-list a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Closing Section */
+
+.pv-final {
+  text-align: center;
+  background: var(--navy);
+  color: var(--white);
+  padding: 85px 0;
+}
+
+.pv-final p {
+  margin-top: 22px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.pv-final-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.pv-final .pv-button {
+  margin-top: 0;
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+.pv-final .pv-button:hover {
+  background: var(--white);
+  border-color: var(--white);
+}
+
+.pv-final .pv-button-outline {
+  background: transparent;
+  color: var(--white);
+}
+
+.pv-final .pv-button-outline:hover {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
 }
 
 /* Footer */
@@ -425,6 +478,7 @@ footer {
   background: var(--navy);
   color: var(--white);
   padding: 55px 0;
+  border-top: 1px solid rgba(201,168,95,.35);
 }
 
 .footer-top {
@@ -451,8 +505,7 @@ footer {
   margin-bottom: 30px;
 }
 
-.footer-top a,
-.footer-top > div > p:not(.small-label) {
+.footer-top a {
   font-family: var(--body);
   font-size: 12px;
   font-weight: 400;
@@ -461,7 +514,9 @@ footer {
   margin-bottom: 16px;
 }
 
-.footer-top a:hover { color: var(--gold); }
+.footer-top a:hover {
+  color: var(--gold);
+}
 
 .footer-brand {
   font-family: var(--display);
@@ -493,12 +548,6 @@ footer {
   align-items: center;
   justify-content: center;
   justify-self: center;
-  padding: 0;
-  margin: 0;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
   line-height: 0;
 }
 
@@ -507,9 +556,6 @@ footer {
   width: 300px;
   height: 130px;
   object-fit: contain;
-  background: transparent;
-  border: none;
-  box-shadow: none;
   filter:
     drop-shadow(0 0 1px rgba(255,255,255,.8))
     drop-shadow(0 0 3px rgba(255,255,255,.4));
@@ -522,62 +568,79 @@ footer {
     drop-shadow(0 0 4px rgba(255,255,255,.5));
 }
 
-.reveal {
-  opacity: 1;
-  transform: none;
-  transition: none;
-}
+/* Mobile */
 
-/* Responsive */
+@media (max-width: 650px) {
 
-@media (max-width:850px) {
-  .section { padding: 95px 0; }
-
-  .leader {
-    grid-template-columns: 1fr;
-    gap: 10px;
+  html {
+    scroll-behavior: auto;
   }
-}
-
-@media (max-width:650px) {
-  html { scroll-behavior: auto; }
 
   .header {
     height: 82px;
-    background: var(--white);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
   }
 
   .logo-mark {
     width: min(220px,61vw);
     height: 78px;
+    transform: scale(1.5);
   }
 
-  .menu-word { display: none; }
-
-  .display {
-    font-size: clamp(58px,14vw,95px);
+  .menu-word {
+    display: none;
   }
 
-  .section-heading {
-    margin-bottom: 50px;
+  .visit-page {
+    padding-top: 82px;
   }
 
-  .leader.pastoral-leader {
-    padding: 32px 0 36px;
-    gap: 24px;
+  .visit-page section[id] {
+    scroll-margin-top: 90px;
   }
 
-  .pastoral-team { gap: 12px; }
-
-  .elder-team .pastoral-profile:last-child:nth-child(odd) {
-    width: calc((100% - 12px) / 2);
+  .pv-hero {
+    padding: 40px 0;
   }
 
-  .pastoral-profile figcaption {
-    font-size: clamp(20px,5.5vw,30px);
-    margin-top: 15px;
+  .pv-title {
+    font-size: clamp(58px,16vw,100px);
+  }
+
+  .pv-heading {
+    font-size: clamp(45px,11vw,72px);
+  }
+
+  .pv-facts-grid,
+  .pv-experience-grid,
+  .pv-arrival-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .pv-experience-grid {
+    gap: 0;
+    margin-top: 25px;
+  }
+
+  .pv-description,
+  .pv-copy p {
+    font-size: 16px;
+  }
+
+  .pv-facts {
+    padding-bottom: 45px;
+  }
+
+  .pv-experience,
+  .pv-arrival,
+  .pv-family,
+  .pv-faq,
+  .pv-final {
+    padding: 55px 0;
+  }
+
+  .pv-final-actions .pv-button {
+    flex: 1 1 140px;
   }
 
   .footer-top {
@@ -598,224 +661,51 @@ footer {
     min-height: auto;
   }
 
-  .footer-logo {
-    padding: 0;
-    background: transparent;
-    border: none;
-  }
-
   .footer-logo img {
     width: 240px;
     height: 145px;
   }
 
-  .directory-page { padding-top: 82px; }
-
-  .directory-page .leadership {
-    padding-top: 36px;
-  }
-
-  .directory-top { margin-bottom: 32px; }
 }
 
-@media (max-width:600px) {
-  .deacon-team {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 24px 14px;
-  }
+@media (prefers-reduced-motion: reduce) {
 
-  .deacon-names-only {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 24px 14px;
-  }
-
-  .deacon-names-only li {
-    font-size: clamp(20px,5.5vw,30px);
-  }
-
-  .deacon-names-only li:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .deaconess-team {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 24px 14px;
-  }
-
-  .deaconess-team .pastoral-profile:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    width: calc((100% - 14px) / 2);
-    justify-self: center;
-  }
-}
-
-@media (prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
+  *, *::before, *::after {
     scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;
   }
 
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}
-
-.header {
-  position: fixed;
-  top: 0;
-  background: #FFFFFF;
-  transition: transform .25s ease, background .25s ease;
-}
-
-.header.header-scrolled {
-  background: rgba(255, 255, 255, .88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.header.header-hidden {
-  transform: translateY(-100%);
-}
-
-body.menu-open .header,
-.header:has(:focus-visible) {
-  transform: translateY(0);
-  background: #FFFFFF;
-}
-
-
-/* Increase top logo size */
-.header .logo {
-  overflow: hidden;
-}
-
-.header .logo-mark {
-  transform: scale(2);
-  transform-origin: center;
-}
-
-/* Mobile logo size */
-@media (max-width: 650px) {
-  .header .logo-mark {
-    transform: scale(1.5);
-  }
-}
-
-/* Plan your visit */
-:root { --visit-gold: #C9A85F; }
-.visit-page { padding-top: 95px; }
-.visit-wrap { width: min(1160px,90%); margin: auto; }
-.visit-page section[id] { scroll-margin-top: 105px; }
-.visit-back { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.visit-back:hover { color: var(--visit-gold); }
-.visit-hero { padding: 54px 0 78px; background: var(--paper); }
-.visit-hero-grid { display: grid; grid-template-columns: 1.35fr .85fr; align-items: center; gap: clamp(36px,6vw,100px); margin-top: 50px; }
-.visit-kicker { font-size: 12px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: var(--visit-gold); }
-.visit-title { font-size: clamp(78px,11vw,154px); letter-spacing: -.025em; line-height: .79; margin: 24px 0 32px; }
-.visit-title span { display: block; }
-.visit-title span:last-child { color: var(--visit-gold); }
-.visit-lead { max-width: 565px; font-size: clamp(16px,1.6vw,20px); color: #4D5B6E; line-height: 1.75; }
-.visit-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 34px; }
-.visit-btn { min-height: 48px; display: inline-flex; gap: 14px; align-items: center; justify-content: center; padding: 14px 23px; color: var(--white); background: var(--navy); border: 1px solid var(--navy); text-transform: uppercase; font-size: 12px; font-weight: 800; letter-spacing: .075em; line-height: 1.4; transition: background .2s,color .2s; text-align: center; }
-.visit-btn:hover { background: var(--visit-gold); border-color: var(--visit-gold); }
-.visit-btn.secondary { background: transparent; color: var(--navy); }
-.visit-btn.secondary:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
-.visit-sunday { background: var(--navy); color: var(--white); padding: clamp(28px,4vw,52px); min-width: 0; }
-.visit-sunday .visit-kicker { color: var(--gold); }
-.visit-sunday h2 { font-size: clamp(48px,5.7vw,88px); line-height: .8; margin-top: 24px; }
-.visit-time { margin-top: 22px; font-size: clamp(18px,2vw,23px); font-weight: 700; line-height: 1.4; }
-.visit-location { border-top: 1px solid rgba(201,168,95,.4); padding-top: 24px; margin-top: 26px; color: #E4E8EE; line-height: 1.7; font-style: normal; }
-.visit-sunday a { display: inline-block; color: #F1D394; margin-top: 26px; font-weight: 800; font-size: 12px; letter-spacing: .08em; border-bottom: 1px solid #F1D394; padding-bottom: 5px; text-transform: uppercase; }
-.visit-band { background: #F2F1EE; padding: 76px 0; }
-.visit-section { padding: clamp(64px,8vw,112px) 0; }
-.visit-heading { font-size: clamp(57px,7vw,102px); line-height: .85; letter-spacing: -.02em; margin: 14px 0 30px; }
-.visit-intro { color: #4D5B6E; max-width: 670px; font-size: 17px; line-height: 1.75; }
-.expect-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 40px; border-top: 1px solid var(--line); gap: 0 46px; }
-.expect-card { padding: 28px 0 30px; border-bottom: 1px solid var(--line); }
-.expect-card h3, .visit-info h3 { font-size: clamp(34px,4vw,53px); line-height: .9; margin-bottom: 15px; }
-.expect-card p, .visit-info p, .visit-info dd { color: #4D5B6E; font-size: 16px; line-height: 1.7; max-width: 530px; }
-.visit-simple-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 40px 70px; }
-.visit-info { padding-top: 22px; border-top: 1px solid var(--line); }
-.visit-info p + p { margin-top: 14px; }
-.visit-schedule { margin-top: 20px; }
-.visit-schedule div { padding: 15px 0; border-bottom: 1px solid var(--line); }
-.visit-schedule dt { font-weight: 700; margin-bottom: 4px; }
-.visit-schedule dd { margin: 0; }
-.visit-faq { margin-top: 35px; max-width: 850px; border-top: 1px solid var(--line); }
-.visit-faq details { border-bottom: 1px solid var(--line); }
-.visit-faq summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; list-style: none; padding: 23px 0; font-weight: 700; font-size: 17px; }
-.visit-faq summary::-webkit-details-marker { display: none; }
-.visit-faq summary::after { content: "+"; font-size: 24px; font-weight: 400; color: var(--visit-gold); flex: none; }
-.visit-faq details[open] summary::after { content: "−"; }
-.visit-faq details p { font-size: 16px; color: #4D5B6E; padding: 0 30px 22px 0; line-height: 1.7; }
-.visit-faq a, .visit-info a:not(.visit-btn) { text-decoration: underline; text-underline-offset: 4px; }
-.visit-final { background: var(--navy); color: var(--white); padding: clamp(72px,10vw,125px) 0; }
-.visit-final .visit-kicker { color: var(--gold); }
-.visit-final .visit-heading { max-width: 790px; }
-.visit-final p:not(.visit-kicker) { color: #D8DCE3; max-width: 590px; font-size: 17px; line-height: 1.75; }
-.visit-final .visit-btn { background: #F1D394; border-color: #F1D394; color: var(--navy); }
-.visit-final .visit-btn:hover { background: var(--white); border-color: var(--white); }
-.visit-final .visit-btn.secondary { background: transparent; border-color: #F1D394; color: var(--white); }
-.visit-final .visit-btn.secondary:hover { background: #F1D394; color: var(--navy); }
-.visit-footer { border-top: 1px solid rgba(201,168,95,.35); }
-.menu-list a[aria-current="page"] { color: var(--gold); }
-@media (max-width: 850px) {
-  .visit-hero-grid { grid-template-columns: 1fr; gap: 40px; }
-  .visit-sunday { max-width: 560px; }
-}
-@media (max-width: 650px) {
-  .visit-page { padding-top: 82px; }
-  .visit-page section[id] { scroll-margin-top: 90px; }
-  .visit-wrap { width: 90%; }
-  .visit-hero { padding: 32px 0 56px; }
-  .visit-hero-grid { margin-top: 34px; }
-  .visit-title { font-size: clamp(66px,16vw,100px); }
-  .visit-heading { font-size: clamp(48px,10.8vw,75px); }
-  .visit-simple-grid, .expect-grid { grid-template-columns: 1fr; gap: 25px 0; }
-  .expect-grid { gap: 0; margin-top: 28px; }
-  .visit-band { padding: 56px 0; }
-  .visit-actions { align-items: stretch; }
-  .visit-actions .visit-btn { flex: 1 0 auto; }
-  .visit-faq summary { font-size: 16px; }
-}
-@media (max-height: 750px) {
-  .menu-list a { font-size: clamp(30px,6.5vh,78px); line-height: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .header { transition: none !important; }
-}
-
-/* Keep the expanded navigation comfortable with the extra page link. */
-.menu-list a { font-size: clamp(40px,min(7.5vw,9vh),100px); }
-
-.menu-list a[aria-current="page"],
-.menu-list a:hover {
-  color: var(--gold);
 }
 
 </style>
 </head>
+
 <body>
+
+<!-- Header -->
+
 <header class="header">
   <div class="container header-inner">
-    <a class="logo" href="index.html#home"
-      aria-label="PIWC Victory Montréal home">
+
+    <a class="logo"
+       href="index.html#home"
+       aria-label="PIWC Victory Montréal home">
 
       <img src="top-logo1.png"
-        class="logo-mark"
-        alt="Church of Pentecost and PIWC Victory Montréal combined logo"
-        width="320"
-        height="95"
-        fetchpriority="high">
+           class="logo-mark"
+           alt="Church of Pentecost and PIWC Victory Montréal combined logo"
+           width="320"
+           height="95"
+           fetchpriority="high">
 
     </a>
 
-    <button class="menu-button" id="menuButton"
-      aria-label="Open navigation"
-      aria-expanded="false"
-      aria-controls="menuOverlay">
+    <button class="menu-button"
+            id="menuButton"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="menuOverlay">
 
       <span class="menu-word" id="menuWord">MENU</span>
 
@@ -825,13 +715,20 @@ body.menu-open .header,
       </span>
 
     </button>
+
   </div>
 </header>
 
-<nav class="menu-overlay" id="menuOverlay"
-  aria-label="Main navigation" inert>
+
+<!-- Navigation -->
+
+<nav class="menu-overlay"
+     id="menuOverlay"
+     aria-label="Main navigation"
+     inert>
 
   <div class="menu-list">
+
     <a href="index.html#home">HOME</a>
     <a href="index.html#about">ABOUT</a>
     <a href="index.html#ministries">MINISTRIES</a>
@@ -841,162 +738,334 @@ body.menu-open .header,
     <a href="index.html#media">MEDIA</a>
     <a href="index.html#giving">GIVING</a>
     <a href="index.html#contact">CONTACT</a>
+
   </div>
 
 </nav>
+
+
 <main class="visit-page" id="top">
-  <section class="visit-hero" aria-labelledby="visit-title">
-    <div class="visit-wrap">
-      <a class="visit-back" href="index.html#home">← Back to home</a>
-      <div class="visit-hero-grid">
-        <div>
-          <p class="visit-kicker">First time at PIWC Victory Montréal?</p>
-          <h1 class="visit-title" id="visit-title"><span>PLAN MY</span><span>VISIT.</span></h1>
-          <p class="visit-lead">A place to worship, grow in faith and find community. Whether you're new to church or looking for a church home, we look forward to welcoming you.</p>
-          <div class="visit-actions">
-            <a class="visit-btn" href="#visit-details">Plan your Sunday <span aria-hidden="true">↓</span></a>
-            <a class="visit-btn secondary" href="#what-to-expect">What to expect</a>
-          </div>
-        </div>
-        <aside class="visit-sunday" aria-label="Sunday worship">
-          <p class="visit-kicker">Join us this Sunday</p>
-          <h2>SUNDAY<br>WORSHIP.</h2>
-          <p class="visit-time">11:00 AM – 1:00 PM</p>
-          <address class="visit-location">8586 10e Avenue<br>Montréal, QC H1Z 3B6<br>Canada</address>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=8586+10e+Avenue+Montreal+QC+H1Z+3B6" target="_blank" rel="noopener noreferrer">Get directions ↗</a>
-        </aside>
-      </div>
+
+  <!-- Hero -->
+
+  <section class="pv-hero">
+    <div class="pv-wrap">
+
+      <h1 class="pv-title">
+        PLAN MY<br>
+        <span class="pv-accent">VISIT.</span>
+      </h1>
+
+      <p class="pv-description">
+        Come as you are. Worship with us, grow in faith
+        and discover a community where you belong.
+      </p>
+
+      <a class="pv-button" href="#what-to-expect">
+        What to expect ↓
+      </a>
+
     </div>
   </section>
 
-  <section class="visit-band" id="what-to-expect" aria-labelledby="expect-title">
-    <div class="visit-wrap">
-      <p class="visit-kicker">Your first Sunday</p>
-      <h2 class="visit-heading" id="expect-title">FAITH. FAMILY.<br>FELLOWSHIP.</h2>
-      <p class="visit-intro">Get to know the heart of our church and feel prepared before you walk through the doors.</p>
-      <div class="expect-grid">
-        <article class="expect-card">
-          <h3>Praise &amp; worship</h3>
-          <p>Join us as we praise God through music, prayer and worship.</p>
-        </article>
-        <article class="expect-card">
-          <h3>The Word</h3>
-          <p>We gather around Scripture to deepen our faith and learn how to live out God's Word.</p>
-        </article>
-        <article class="expect-card">
-          <h3>Prayer</h3>
-          <p>Take time to seek God together and be encouraged through prayer.</p>
-        </article>
-        <article class="expect-card">
-          <h3>Community</h3>
-          <p>Meet people, build connections and discover the ministries at PIWC Victory Montréal.</p>
-        </article>
-      </div>
-      <div class="visit-actions">
-        <a class="visit-btn secondary" href="index.html#media">Watch a sermon before your visit</a>
-      </div>
+
+  <!-- Essential Information -->
+
+  <section class="pv-facts">
+    <div class="pv-wrap pv-facts-grid">
+
+      <article class="pv-fact">
+
+        <h3>Service Time.</h3>
+
+        <p>
+          Sunday Worship<br>
+          11:00 AM – 1:00 PM
+        </p>
+
+      </article>
+
+      <article class="pv-fact">
+
+        <h3>Come As You Are.</h3>
+
+        <p>
+          Wherever you are in your journey of faith,
+          you are welcome here.
+        </p>
+
+      </article>
+
+      <article class="pv-fact">
+
+        <h3>Bring The Family.</h3>
+
+        <p>
+          Sunday School is available for children
+          during the service.
+        </p>
+
+      </article>
+
     </div>
   </section>
 
-  <section class="visit-section" id="visit-details" aria-labelledby="details-title">
-    <div class="visit-wrap">
-      <p class="visit-kicker">Prepare for your visit</p>
-      <h2 class="visit-heading" id="details-title">COME AS YOU ARE.</h2>
-      <div class="visit-simple-grid">
-        <article class="visit-info">
-          <h3>Getting here</h3>
-          <p>Our church is located at 8586 10e Avenue, Montréal, QC H1Z 3B6. Use the directions link to plan your route.</p>
-          <p>Arrive a little earlier if you'd like extra time to get settled. Contact the church office for specific parking, transit or accessibility questions.</p>
-          <div class="visit-actions">
-            <a class="visit-btn secondary" href="https://www.google.com/maps/search/?api=1&amp;query=8586+10e+Avenue+Montreal+QC+H1Z+3B6" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
-          </div>
+
+  <!-- What to Expect -->
+
+  <section class="pv-experience" id="what-to-expect">
+    <div class="pv-wrap">
+
+      <h2 class="pv-heading">
+        A SUNDAY AT<br>
+        <span class="pv-accent">VICTORY.</span>
+      </h2>
+
+      <div class="pv-experience-grid">
+
+        <article class="pv-experience-card">
+          <h3>Worship.</h3>
+          <p>Lift your voice in praise and worship.</p>
         </article>
-        <article class="visit-info">
-          <h3>Our gatherings</h3>
-          <dl class="visit-schedule">
-            <div><dt>Sunday worship</dt><dd>11:00 AM – 1:00 PM</dd></div>
-            <div><dt>Wednesday Bible study</dt><dd>7:00 PM – 8:00 PM · Zoom</dd></div>
-            <div><dt>Friday prayer meeting</dt><dd>7:30 PM – 9:00 PM</dd></div>
-          </dl>
+
+        <article class="pv-experience-card">
+          <h3>The Word.</h3>
+          <p>Grow in faith through biblical teaching.</p>
         </article>
-        <article class="visit-info">
-          <h3>Visiting with family</h3>
-          <p>Families are welcome. Explore our children's and youth ministries, and reach out before your visit if you have questions about the right gathering for your family.</p>
-          <div class="visit-actions"><a class="visit-btn secondary" href="index.html#ministries">Explore ministries</a></div>
+
+        <article class="pv-experience-card">
+          <h3>Prayer.</h3>
+          <p>Seek God together through prayer.</p>
         </article>
-        <article class="visit-info">
-          <h3>Questions before you come?</h3>
-          <p>Our church office can help with service information and any questions you have about your visit.</p>
-          <p><a href="tel:+15142789716">(514) 278-9716</a><br><a href="mailto:piwc.copmontreal@gmail.com">piwc.copmontreal@gmail.com</a></p>
+
+        <article class="pv-experience-card">
+          <h3>Community.</h3>
+          <p>Build meaningful connections and fellowship.</p>
         </article>
+
       </div>
+
     </div>
   </section>
 
-  <section class="visit-band" aria-labelledby="faq-title">
-    <div class="visit-wrap">
-      <p class="visit-kicker">A few helpful details</p>
-      <h2 class="visit-heading" id="faq-title">GOOD TO KNOW.</h2>
-      <div class="visit-faq">
-        <details><summary>How long is Sunday service?</summary><p>Our scheduled Sunday worship service runs from 11:00 AM to 1:00 PM.</p></details>
-        <details><summary>Can I attend with children?</summary><p>Families are welcome to visit. For children's ministry details, <a href="mailto:piwc.copmontreal@gmail.com">contact the church office</a> before you come.</p></details>
-        <details><summary>Can I watch online first?</summary><p>Yes. Visit our <a href="index.html#media">church media section</a> or <a href="https://www.youtube.com/@piwcvictorymtl" target="_blank" rel="noopener noreferrer">YouTube channel</a> to watch sermons and services.</p></details>
-        <details><summary>Where can I ask about parking or accessibility?</summary><p>Contact the Montréal church office at <a href="tel:+15142789716">(514) 278-9716</a> for up-to-date information.</p></details>
+
+  <!-- Getting Settled -->
+
+  <section class="pv-arrival" id="visit-details">
+    <div class="pv-wrap pv-arrival-grid">
+
+      <h2 class="pv-heading">
+        GETTING<br>
+        <span class="pv-accent">SETTLED.</span>
+      </h2>
+
+      <div class="pv-copy">
+
+        <p>
+          Give yourself a few extra minutes to arrive
+          and get comfortable. Our designated parking
+          and ushering teams will help you find your way.
+        </p>
+
+        <p>
+          For parking or accessibility assistance,
+          call us at
+          <a href="tel:+15142789716">(514) 278-9716</a>
+          or contact us on
+          <a href="https://wa.me/15147271147"
+             target="_blank"
+             rel="noopener noreferrer">WhatsApp</a>.
+        </p>
+
       </div>
+
     </div>
   </section>
 
-  <section class="visit-final" aria-labelledby="welcome-title">
-    <div class="visit-wrap">
-      <p class="visit-kicker">PIWC Victory Montréal</p>
-      <h2 class="visit-heading" id="welcome-title">SEE YOU<br>AT CHURCH.</h2>
-      <p>If you'd like to let us know you're coming or have questions before your first visit, send us an email.</p>
-      <div class="visit-actions">
-        <a class="visit-btn" href="mailto:piwc.copmontreal@gmail.com?subject=Planning%20my%20first%20visit">Let us know you're coming <span aria-hidden="true">↗</span></a>
-        <a class="visit-btn secondary" href="tel:+15142789716">Call the church</a>
+
+  <!-- Sunday School -->
+
+  <section class="pv-family">
+    <div class="pv-wrap pv-arrival-grid">
+
+      <h2 class="pv-heading">
+        WHAT ABOUT<br>
+        <span class="pv-accent">MY KIDS?</span>
+      </h2>
+
+      <div class="pv-copy">
+
+        <p>
+          Children are welcome to attend Sunday School,
+          where they can learn about God and grow in
+          their faith while you participate in the service.
+        </p>
+
       </div>
+
     </div>
   </section>
+
+
+  <!-- Frequently Asked Questions -->
+
+  <section class="pv-faq">
+    <div class="pv-wrap">
+
+      <h2 class="pv-heading">
+        GOOD TO <span class="pv-accent">KNOW.</span>
+      </h2>
+
+      <div class="pv-faq-list">
+
+        <details>
+
+          <summary>What should I wear?</summary>
+
+          <p>
+            Come as you are. We are simply glad
+            you are joining us.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>Can I watch online first?</summary>
+
+          <p>
+            Yes! Visit our
+            <a href="https://www.youtube.com/@piwcvictorymtl"
+               target="_blank"
+               rel="noopener noreferrer">
+              YouTube channel
+            </a>
+            to watch our services.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>Are there other weekly gatherings?</summary>
+
+          <p>
+            <strong>Wednesday Bible Study:</strong><br>
+            7:00 PM – 8:00 PM · Zoom<br><br>
+
+            <strong>Friday Prayer Meeting:</strong><br>
+            7:30 PM – 9:00 PM
+          </p>
+
+        </details>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- Closing Section -->
+
+  <section class="pv-final">
+    <div class="pv-wrap">
+
+      <h2 class="pv-heading">
+        SEE YOU AT<br>
+        <span class="pv-accent">CHURCH.</span>
+      </h2>
+
+      <p>
+        8586 10e Avenue<br>
+        Montréal, QC H1Z 3B6
+      </p>
+
+      <div class="pv-final-actions">
+
+        <a class="pv-button"
+           href="https://www.google.com/maps/search/?api=1&amp;query=8586+10e+Avenue+Montreal+QC+H1Z+3B6"
+           target="_blank"
+           rel="noopener noreferrer">
+          Get Directions ↗
+        </a>
+
+        <a class="pv-button pv-button-outline"
+           href="tel:+15142789716">
+          Call (514) 278-9716
+        </a>
+
+        <a class="pv-button pv-button-outline"
+           href="https://wa.me/15147271147"
+           target="_blank"
+           rel="noopener noreferrer">
+          WhatsApp Us ↗
+        </a>
+
+        <a class="pv-button pv-button-outline"
+           href="mailto:piwc.copmontreal@gmail.com">
+          Email Us
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
 </main>
-<footer class="visit-footer">
+
+
+<!-- Footer -->
+
+<footer>
 
   <div class="container">
 
     <div class="footer-top">
 
       <div>
+
         <p class="small-label">QUICK LINKS</p>
+
         <a href="index.html#about">About Us</a>
         <a href="index.html#ministries">Ministries</a>
         <a href="leadership.html">Leadership</a>
         <a href="index.html#giving">Give</a>
+
       </div>
 
       <div>
+
         <p class="small-label">CONNECT</p>
+
         <a href="plan-my-visit.html">Plan A Visit</a>
         <a href="index.html#events">Events</a>
         <a href="index.html#media">Media</a>
         <a href="index.html#contact">Contact</a>
+
       </div>
 
       <div>
+
         <p class="small-label">SOCIALS</p>
 
         <a href="https://www.facebook.com/101355061618367/"
-          target="_blank" rel="noopener noreferrer">
+           target="_blank"
+           rel="noopener noreferrer">
           Facebook
         </a>
 
         <a href="https://www.youtube.com/@piwcvictorymtl"
-          target="_blank" rel="noopener noreferrer">
+           target="_blank"
+           rel="noopener noreferrer">
           YouTube
         </a>
 
         <a href="https://www.instagram.com/piwcvictorymtl/"
-          target="_blank" rel="noopener noreferrer">
+           target="_blank"
+           rel="noopener noreferrer">
           Instagram
         </a>
+
       </div>
 
     </div>
@@ -1006,14 +1075,14 @@ body.menu-open .header,
     <div class="footer-bottom">
 
       <a class="footer-logo"
-        href="index.html#home"
-        aria-label="PIWC Victory Montréal home">
+         href="index.html#home"
+         aria-label="PIWC Victory Montréal home">
 
         <img src="piwc-logo2.png"
-          alt="Original PIWC Montréal logo"
-          width="300"
-          height="130"
-          loading="lazy">
+             alt="Original PIWC Montréal logo"
+             width="300"
+             height="130"
+             loading="lazy">
 
       </a>
 
@@ -1026,8 +1095,11 @@ body.menu-open .header,
   </div>
 
 </footer>
+
+
 <script>
 
+/* Navigation */
 
 const menuButton = document.getElementById("menuButton");
 const menuOverlay = document.getElementById("menuOverlay");
@@ -1040,10 +1112,7 @@ function setMenu(open) {
 
   menuWord.textContent = open ? "CLOSE" : "MENU";
 
-  menuButton.setAttribute(
-    "aria-expanded",
-    String(open)
-  );
+  menuButton.setAttribute("aria-expanded", String(open));
 
   menuButton.setAttribute(
     "aria-label",
@@ -1067,27 +1136,46 @@ menuOverlay.querySelectorAll("a").forEach(link => {
 });
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") setMenu(false);
+  if (event.key === "Escape") {
+    setMenu(false);
+  }
 });
+
+
+/* Automatic Copyright Year */
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
+
+/* Auto-hide Header */
+
 (() => {
+
   const header = document.querySelector(".header");
+
   if (!header) return;
 
   let lastScroll = window.scrollY;
 
   window.addEventListener("scroll", () => {
+
     const currentScroll = Math.max(0, window.scrollY);
 
-    header.classList.toggle("header-scrolled", currentScroll > 80);
+    header.classList.toggle(
+      "header-scrolled",
+      currentScroll > 80
+    );
 
-    if (currentScroll <= 80 || document.body.classList.contains("menu-open")) {
+    if (
+      currentScroll <= 80 ||
+      document.body.classList.contains("menu-open")
+    ) {
+
       header.classList.remove("header-hidden");
       lastScroll = currentScroll;
       return;
+
     }
 
     if (Math.abs(currentScroll - lastScroll) < 10) return;
@@ -1098,20 +1186,30 @@ document.getElementById("year").textContent =
     );
 
     lastScroll = currentScroll;
+
   }, { passive: true });
+
 })();
 
+
+/* Active Navigation Page */
+
 (() => {
+
   const normalize = path =>
     path.replace(/\.html$/, "")
         .replace(/\/index$/, "/")
         .replace(/\/$/, "") || "/";
 
   function updateActiveMenu() {
+
     document.querySelectorAll(".menu-list a").forEach(link => {
+
       const url = new URL(link.href);
+
       const samePage =
-        normalize(url.pathname) === normalize(window.location.pathname);
+        normalize(url.pathname) ===
+        normalize(window.location.pathname);
 
       const sameSection =
         !url.hash ||
@@ -1122,13 +1220,18 @@ document.getElementById("year").textContent =
       } else {
         link.removeAttribute("aria-current");
       }
+
     });
+
   }
 
   updateActiveMenu();
+
   window.addEventListener("hashchange", updateActiveMenu);
+
 })();
 
 </script>
+
 </body>
 </html>
