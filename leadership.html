@@ -665,6 +665,29 @@ footer {
   }
 }
 
+.header {
+  position: fixed;
+  top: 0;
+  background: #FFFFFF;
+  transition: transform .25s ease, background .25s ease;
+}
+
+.header.header-scrolled {
+  background: rgba(255, 255, 255, .88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.header.header-hidden {
+  transform: translateY(-100%);
+}
+
+body.menu-open .header,
+.header:has(:focus-visible) {
+  transform: translateY(0);
+  background: #FFFFFF;
+}
+
 </style>
 </head>
 
@@ -1249,6 +1272,34 @@ if (!reduceMotion) {
   });
 
 }
+
+(() => {
+  const header = document.querySelector(".header");
+  if (!header) return;
+
+  let lastScroll = window.scrollY;
+
+  window.addEventListener("scroll", () => {
+    const currentScroll = Math.max(0, window.scrollY);
+
+    header.classList.toggle("header-scrolled", currentScroll > 80);
+
+    if (currentScroll <= 80 || document.body.classList.contains("menu-open")) {
+      header.classList.remove("header-hidden");
+      lastScroll = currentScroll;
+      return;
+    }
+
+    if (Math.abs(currentScroll - lastScroll) < 10) return;
+
+    header.classList.toggle(
+      "header-hidden",
+      currentScroll > lastScroll
+    );
+
+    lastScroll = currentScroll;
+  }, { passive: true });
+})();
 
 </script>
 
