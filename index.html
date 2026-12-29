@@ -1229,6 +1229,23 @@ footer {
   .directory-top { margin-bottom: 32px; }
 }
 
+/* Increase top logo size */
+.header .logo {
+  overflow: hidden;
+}
+
+.header .logo-mark {
+  transform: scale(2);
+  transform-origin: center;
+}
+
+/* Mobile logo size */
+@media (max-width: 650px) {
+  .header .logo-mark {
+    transform: scale(1.5);
+  }
+}
+
 </style>
 </head>
 
