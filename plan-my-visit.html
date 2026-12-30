@@ -23,7 +23,7 @@
 }
 
 .pv-wrap {
-  width: min(1160px, 90%);
+  width: min(1160px,90%);
   margin: auto;
 }
 
@@ -31,12 +31,10 @@
   scroll-margin-top: 100px;
 }
 
-/* Hero */
-
 .pv-hero {
   display: flex;
   align-items: center;
-  min-height: clamp(470px, 40vw, 650px);
+  min-height: clamp(470px,40vw,650px);
   box-sizing: border-box;
   padding: 70px 0;
   background-color: #162844;
@@ -55,7 +53,7 @@
 }
 
 .pv-title {
-  font-size: clamp(75px, 10vw, 150px);
+  font-size: clamp(75px,10vw,150px);
   line-height: .82;
   letter-spacing: -.025em;
   margin-bottom: 28px;
@@ -86,15 +84,13 @@
   border-color: #fff;
 }
 
-/* Service Information */
-
 .pv-facts {
   padding: 55px 0 65px;
 }
 
 .pv-facts-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 40px;
 }
 
@@ -104,7 +100,7 @@
 }
 
 .pv-fact h3 {
-  font-size: clamp(30px, 4vw, 45px);
+  font-size: clamp(30px,4vw,45px);
   margin-bottom: 14px;
 }
 
@@ -124,7 +120,13 @@
   font-weight: 700;
 }
 
-/* Worship at Victory */
+.pv-heading {
+  font-size: clamp(50px,8vw,100px);
+  line-height: .88;
+  letter-spacing: -.02em;
+}
+
+/* Worship gallery */
 
 .pv-experience {
   padding: 80px 0;
@@ -133,19 +135,55 @@
   color: #fff;
 }
 
-.pv-heading {
-  font-size: clamp(50px, 8vw, 100px);
-  line-height: .88;
-  letter-spacing: -.02em;
-}
-
 .pv-gallery-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
   margin-bottom: 36px;
 }
 
+.pv-gallery-controls {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}
+
+.pv-gallery-controls[hidden] {
+  display: none;
+}
+
+.pv-gallery-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #C9A85F;
+  border-radius: 0;
+  background: transparent;
+  color: #C9A85F;
+  font: inherit;
+  font-size: 23px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease;
+}
+
+.pv-gallery-arrow:hover,
+.pv-gallery-arrow:focus-visible {
+  background: #C9A85F;
+  color: #162844;
+}
+
+.pv-gallery-arrow:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
 .pv-gallery {
-  --gap: clamp(16px, 2vw, 28px);
-  padding-inline: max(5%, calc((100% - 1160px) / 2));
+  --gap: clamp(16px,2vw,28px);
+  padding-inline: max(5%,calc((100% - 1160px)/2));
   box-sizing: border-box;
   overflow-x: auto;
   scrollbar-width: thin;
@@ -165,6 +203,10 @@
   transform: none !important;
 }
 
+.pv-gallery-set[hidden] {
+  display: none;
+}
+
 .pv-gallery-track {
   display: flex;
   width: max-content;
@@ -177,13 +219,9 @@
   padding-right: var(--gap);
 }
 
-.pv-gallery-set[hidden] {
-  display: none;
-}
-
 .pv-slide {
   flex: none;
-  width: clamp(240px, 26vw, 360px);
+  width: clamp(240px,26vw,360px);
   margin: 0;
   user-select: none;
 }
@@ -211,7 +249,7 @@
 .pv-slide h3 {
   margin: 0 0 6px;
   color: #fff;
-  font-size: clamp(30px, 3vw, 42px);
+  font-size: clamp(30px,3vw,42px);
   line-height: 1;
 }
 
@@ -222,15 +260,13 @@
   line-height: 1.6;
 }
 
-/* Getting Settled */
-
 .pv-arrival {
   padding: 80px 0;
 }
 
 .pv-arrival-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2,minmax(0,1fr));
   align-items: center;
   gap: 60px;
 }
@@ -249,14 +285,10 @@
   text-underline-offset: 4px;
 }
 
-/* Children */
-
 .pv-family {
   background: #F2F1EE;
   padding: 80px 0;
 }
-
-/* FAQ */
 
 .pv-faq {
   padding: 65px 0;
@@ -310,8 +342,6 @@
   text-underline-offset: 4px;
 }
 
-/* Closing */
-
 .pv-final {
   text-align: center;
   padding: 85px 0;
@@ -342,9 +372,7 @@
   border-color: var(--gold);
 }
 
-/* Mobile */
-
-@media (max-width: 650px) {
+@media (max-width:650px) {
 
   .visit-page {
     padding-top: 82px;
@@ -356,8 +384,7 @@
 
   .pv-hero {
     min-height: 0;
-    padding: 45px 0 clamp(185px, 58vw, 340px);
-
+    padding: 45px 0 clamp(185px,58vw,340px);
     background-image:
       linear-gradient(
         to bottom,
@@ -368,17 +395,16 @@
         rgba(22,40,68,.15) 100%
       ),
       url("about-congregation.webp");
-
     background-size: 100% 100%, 100% auto;
     background-position: center, center bottom;
   }
 
   .pv-title {
-    font-size: clamp(58px, 16vw, 100px);
+    font-size: clamp(58px,16vw,100px);
   }
 
   .pv-heading {
-    font-size: clamp(45px, 11vw, 72px);
+    font-size: clamp(45px,11vw,72px);
   }
 
   .pv-facts-grid,
@@ -389,10 +415,17 @@
 
   .pv-gallery-heading {
     margin-bottom: 24px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .pv-gallery-controls {
+    margin-left: auto;
+    gap: 8px;
   }
 
   .pv-slide {
-    width: min(76vw, 320px);
+    width: min(76vw,320px);
   }
 
   .pv-slide h3 {
@@ -423,6 +456,7 @@
 }
 
 </style>
+
 </head>
 
 <body>
@@ -431,9 +465,8 @@
 
 <main class="visit-page" id="top">
 
-  <!-- Hero -->
-
   <section class="pv-hero">
+
     <div class="pv-wrap">
 
       <h1 class="pv-title">
@@ -451,11 +484,12 @@
       </a>
 
     </div>
+
   </section>
 
-  <!-- Service Information -->
 
   <section class="pv-facts">
+
     <div class="pv-wrap pv-facts-grid">
 
       <article class="pv-fact">
@@ -463,13 +497,17 @@
         <h3>Service Times.</h3>
 
         <div class="pv-service">
+
           <strong>Sunday Worship</strong>
           <p>11:00 AM – 1:00 PM</p>
+
         </div>
 
         <div class="pv-service">
+
           <strong>Friday Prayer Service</strong>
           <p>7:30 PM – 9:00 PM</p>
+
         </div>
 
       </article>
@@ -497,9 +535,11 @@
       </article>
 
     </div>
+
   </section>
 
-  <!-- Worship at Victory -->
+
+  <!-- Worship gallery -->
 
   <section class="pv-experience navy-band" id="what-to-expect">
 
@@ -510,14 +550,33 @@
         <span class="gold">VICTORY.</span>
       </h2>
 
+      <div class="pv-gallery-controls" id="galleryControls" hidden>
+
+        <button type="button"
+                class="pv-gallery-arrow"
+                id="galleryPrev"
+                aria-label="Previous photo"
+                aria-controls="worshipGallery">
+          ←
+        </button>
+
+        <button type="button"
+                class="pv-gallery-arrow"
+                id="galleryNext"
+                aria-label="Next photo"
+                aria-controls="worshipGallery">
+          →
+        </button>
+
+      </div>
+
     </div>
 
-    <div
-      class="pv-gallery"
-      id="worshipGallery"
-      tabindex="0"
-      role="region"
-      aria-label="Worship at Victory photo gallery">
+    <div class="pv-gallery"
+         id="worshipGallery"
+         tabindex="0"
+         role="region"
+         aria-label="Worship at Victory photo gallery">
 
       <div class="pv-gallery-track" id="galleryTrack">
 
@@ -527,158 +586,151 @@
 
             <div class="pv-slide-photo">
 
-              <img
-                src="worship.webp"
-                alt="A worship leader singing"
-                loading="eager"
-                decoding="async"
-                draggable="false">
+              <img src="worship.webp"
+                   alt="A worship leader singing"
+                   loading="eager"
+                   decoding="async"
+                   draggable="false">
 
             </div>
 
             <figcaption>
+
               <h3>Worship.</h3>
               <p>Lift your voice in praise.</p>
+
             </figcaption>
 
           </figure>
+
 
           <figure class="pv-slide">
 
             <div class="pv-slide-photo">
 
-              <img
-                src="bass-guitar.webp"
-                alt="A musician playing bass guitar"
-                loading="eager"
-                decoding="async"
-                draggable="false">
+              <img src="bass-guitar.webp"
+                   alt="A musician playing bass guitar"
+                   loading="eager"
+                   decoding="async"
+                   draggable="false">
 
             </div>
 
             <figcaption>
+
               <h3>Worship.</h3>
               <p>Glorify God through music.</p>
+
             </figcaption>
 
           </figure>
+
 
           <figure class="pv-slide">
 
             <div class="pv-slide-photo">
 
-              <img
-                src="preaching.webp"
-                alt="A speaker preaching at church"
-                loading="eager"
-                decoding="async"
-                draggable="false">
+              <img src="preaching.webp"
+                   alt="A speaker preaching at church"
+                   loading="eager"
+                   decoding="async"
+                   draggable="false">
 
             </div>
 
             <figcaption>
+
               <h3>The Word.</h3>
               <p>Grow through biblical teaching.</p>
+
             </figcaption>
 
           </figure>
+
 
           <figure class="pv-slide">
 
             <div class="pv-slide-photo">
 
-              <img
-                src="praying.webp"
-                alt="Church members standing in prayer"
-                loading="eager"
-                decoding="async"
-                draggable="false">
+              <img src="praying.webp"
+                   alt="Church members standing in prayer"
+                   loading="eager"
+                   decoding="async"
+                   draggable="false">
 
             </div>
 
             <figcaption>
+
               <h3>Prayer.</h3>
               <p>Seek God together.</p>
+
             </figcaption>
 
           </figure>
+
 
           <figure class="pv-slide">
 
             <div class="pv-slide-photo">
 
-              <img
-                src="communion.webp"
-                alt="A communion service"
-                loading="eager"
-                decoding="async"
-                draggable="false">
+              <img src="communion.webp"
+                   alt="A communion service"
+                   loading="eager"
+                   decoding="async"
+                   draggable="false">
 
             </div>
 
             <figcaption>
+
               <h3>Prayer.</h3>
               <p>Remember Christ's sacrifice.</p>
+
             </figcaption>
 
           </figure>
+
 
           <figure class="pv-slide">
 
             <div class="pv-slide-photo">
 
-              <img
-                src="plan-your-visit.webp"
-                alt="Church members greeting one another"
-                loading="eager"
-                decoding="async"
-                draggable="false">
+              <img src="plan-your-visit.webp"
+                   alt="Church members greeting one another"
+                   loading="eager"
+                   decoding="async"
+                   draggable="false">
 
             </div>
 
             <figcaption>
+
               <h3>Community.</h3>
               <p>Find a place to belong.</p>
+
             </figcaption>
 
           </figure>
+
 
           <figure class="pv-slide">
 
             <div class="pv-slide-photo">
 
-              <img
-                src="get-connected.webp"
-                alt="Church members embracing"
-                loading="eager"
-                decoding="async"
-                draggable="false">
+              <img src="boysfellowship.webp"
+                   alt="Church members together in fellowship"
+                   loading="eager"
+                   decoding="async"
+                   draggable="false">
 
             </div>
 
             <figcaption>
-              <h3>Community.</h3>
-              <p>Build meaningful connections.</p>
-            </figcaption>
 
-          </figure>
-
-          <figure class="pv-slide">
-
-            <div class="pv-slide-photo">
-
-              <img
-                src="boysfellowship.webp"
-                alt="Church members together in fellowship"
-                loading="eager"
-                decoding="async"
-                draggable="false">
-
-            </div>
-
-            <figcaption>
               <h3>Community.</h3>
               <p>Grow together in faith.</p>
+
             </figcaption>
 
           </figure>
@@ -691,9 +743,9 @@
 
   </section>
 
-  <!-- Getting Settled -->
 
   <section class="pv-arrival" id="visit-details">
+
     <div class="pv-wrap pv-arrival-grid">
 
       <h2 class="pv-heading">
@@ -722,11 +774,12 @@
       </div>
 
     </div>
+
   </section>
 
-  <!-- Children -->
 
   <section class="pv-family">
+
     <div class="pv-wrap pv-arrival-grid">
 
       <h2 class="pv-heading">
@@ -745,11 +798,12 @@
       </div>
 
     </div>
+
   </section>
 
-  <!-- FAQ -->
 
   <section class="pv-faq">
+
     <div class="pv-wrap">
 
       <h2 class="pv-heading">
@@ -807,11 +861,12 @@
       </div>
 
     </div>
+
   </section>
 
-  <!-- Closing -->
 
   <section class="pv-final navy-band">
+
     <div class="pv-wrap">
 
       <h2 class="pv-heading">
@@ -853,6 +908,7 @@
       </div>
 
     </div>
+
   </section>
 
 </main>
@@ -866,38 +922,58 @@
   const viewport = document.getElementById("worshipGallery");
   const track = document.getElementById("galleryTrack");
   const group = track.firstElementChild;
+  const controls = document.getElementById("galleryControls");
 
   const motion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   );
 
+  function stepWidth() {
+
+    return group.children[0].getBoundingClientRect().width +
+      (parseFloat(getComputedStyle(group).gap) || 0);
+
+  }
+
+  function nativeMove(direction) {
+
+    viewport.scrollBy({
+      left: direction * stepWidth(),
+      behavior: motion.matches ? "instant" : "smooth"
+    });
+
+  }
+
+  let move = nativeMove;
+
+  document.getElementById("galleryPrev")
+    .addEventListener("click", () => move(-1));
+
+  document.getElementById("galleryNext")
+    .addEventListener("click", () => move(1));
+
+  controls.hidden = false;
+
   if (motion.matches || !track.animate) return;
 
   const images = [...group.querySelectorAll("img")];
 
-  await Promise.all(
-    images.map(img =>
-      img.decode
-        ? img.decode().catch(() => {})
-        : new Promise(resolve => {
+  await Promise.all(images.map(img =>
 
-            if (img.complete) {
-              resolve();
-            } else {
+    img.decode ? img.decode().catch(() => {}) :
 
-              img.addEventListener("load", resolve, {
-                once: true
-              });
+    new Promise(resolve => {
 
-              img.addEventListener("error", resolve, {
-                once: true
-              });
+      if (img.complete) resolve();
 
-            }
+      else {
+        img.addEventListener("load", resolve, { once: true });
+        img.addEventListener("error", resolve, { once: true });
+      }
 
-          })
-    )
-  );
+    })
+
+  ));
 
   if (
     images.some(img => !img.naturalWidth) ||
@@ -908,38 +984,38 @@
 
   copy.setAttribute("aria-hidden", "true");
 
-  copy.querySelectorAll("img").forEach(img => {
-    img.alt = "";
-  });
+  copy.querySelectorAll("img")
+    .forEach(img => img.alt = "");
 
   track.appendChild(copy);
 
   viewport.scrollLeft = 0;
   viewport.classList.add("is-ready");
 
-  const duration = 55000;
+  const duration = 48000;
 
-  const animation = track.animate(
+  const animation = track.animate([
 
-    [
-      { transform: "translate3d(0,0,0)" },
-      { transform: "translate3d(-50%,0,0)" }
-    ],
+    { transform: "translate3d(0,0,0)" },
 
-    {
-      duration,
-      iterations: Infinity,
-      easing: "linear"
-    }
+    { transform: "translate3d(-50%,0,0)" }
 
-  );
+  ], {
+
+    duration,
+    iterations: Infinity,
+    easing: "linear"
+
+  });
 
   animation.pause();
 
   let visible = !("IntersectionObserver" in window);
+
   let hovered = false;
   let focused = false;
   let drag = null;
+  let steering = 0;
 
   function update() {
 
@@ -948,6 +1024,7 @@
       hovered ||
       focused ||
       drag ||
+      steering ||
       document.hidden ||
       motion.matches
     ) {
@@ -969,32 +1046,88 @@
 
   }
 
-  if ("IntersectionObserver" in window) {
+  function cancelSteering() {
 
-    new IntersectionObserver(
+    if (steering) cancelAnimationFrame(steering);
 
-      ([entry]) => {
-
-        visible = entry.isIntersecting;
-        update();
-
-      },
-
-      { threshold: 0.05 }
-
-    ).observe(viewport);
+    steering = 0;
 
   }
 
-  /* Hover to pause */
+  move = function (direction) {
+
+    if (
+      motion.matches ||
+      !viewport.classList.contains("is-ready")
+    ) {
+
+      nativeMove(direction);
+      return;
+
+    }
+
+    cancelSteering();
+
+    animation.pause();
+
+    const from = Number(animation.currentTime || 0);
+
+    const distance =
+      direction * stepWidth() /
+      group.getBoundingClientRect().width * duration;
+
+    const start = performance.now();
+
+    function tick(now) {
+
+      const progress = Math.min(1, (now - start) / 340);
+
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      seek(from + distance * eased);
+
+      if (progress < 1) {
+
+        steering = requestAnimationFrame(tick);
+
+      } else {
+
+        steering = 0;
+        update();
+
+      }
+
+    }
+
+    steering = requestAnimationFrame(tick);
+
+  };
+
+  if ("IntersectionObserver" in window) {
+
+    new IntersectionObserver(([entry]) => {
+
+      visible = entry.isIntersecting;
+
+      update();
+
+    }, {
+
+      threshold: 0.05
+
+    }).observe(viewport);
+
+  }
 
   track.querySelectorAll(".pv-slide-photo").forEach(photo => {
 
     photo.addEventListener("pointerenter", e => {
 
       if (e.pointerType === "mouse") {
+
         hovered = true;
         update();
+
       }
 
     });
@@ -1002,8 +1135,10 @@
     photo.addEventListener("pointerleave", e => {
 
       if (e.pointerType === "mouse") {
+
         hovered = false;
         update();
+
       }
 
     });
@@ -1016,8 +1151,6 @@
     update();
 
   });
-
-  /* Keyboard accessibility */
 
   viewport.addEventListener("focus", () => {
 
@@ -1040,26 +1173,17 @@
       e.key !== "ArrowRight"
     ) return;
 
+    if (motion.matches) return;
+
     e.preventDefault();
 
     focused = true;
+
     update();
 
-    const step =
-      group.children[0].getBoundingClientRect().width +
-      parseFloat(getComputedStyle(group).gap);
-
-    seek(
-      Number(animation.currentTime || 0) +
-      (e.key === "ArrowRight" ? 1 : -1) *
-      step /
-      group.getBoundingClientRect().width *
-      duration
-    );
+    move(e.key === "ArrowRight" ? 1 : -1);
 
   });
-
-  /* Manual swiping */
 
   viewport.addEventListener("pointerdown", e => {
 
@@ -1069,12 +1193,16 @@
       motion.matches
     ) return;
 
+    cancelSteering();
+
     focused = false;
 
     drag = {
+
       id: e.pointerId,
       x: e.clientX,
       time: Number(animation.currentTime || 0)
+
     };
 
     viewport.setPointerCapture(e.pointerId);
@@ -1088,10 +1216,12 @@
     if (!drag || drag.id !== e.pointerId) return;
 
     seek(
+
       drag.time +
       (drag.x - e.clientX) /
       group.getBoundingClientRect().width *
       duration
+
     );
 
   });
@@ -1108,7 +1238,9 @@
   }
 
   viewport.addEventListener("pointerup", endDrag);
+
   viewport.addEventListener("pointercancel", endDrag);
+
   viewport.addEventListener("lostpointercapture", endDrag);
 
   document.addEventListener("visibilitychange", update);
@@ -1117,14 +1249,20 @@
 
     if (motion.matches) {
 
+      cancelSteering();
+
       animation.pause();
+
       copy.hidden = true;
+
       viewport.classList.remove("is-ready");
 
     } else {
 
       copy.hidden = false;
+
       viewport.scrollLeft = 0;
+
       viewport.classList.add("is-ready");
 
       update();

@@ -13,10 +13,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="site.css">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="./site.css">
+<script src="./site.js" defer></script>
 
 <style>
+
+.ministry-hero-copy .page-title {
+  font-size: clamp(55px, 7.8vw, 128px);
+}
+
 .ministry-index {
   display: flex;
   flex-wrap: wrap;
@@ -49,24 +54,19 @@
 
 .ministry-grid {
   display: grid;
-  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
-  column-gap: clamp(30px,5vw,65px);
-  row-gap: 30px;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: clamp(25px,6vw,80px);
   align-items: start;
-}
-
-.ministry-heading {
-  grid-column: 1 / -1;
 }
 
 .ministry-name {
   font-size: clamp(48px,6.5vw,88px);
-  line-height: .9;
+  line-height: .86;
   letter-spacing: -.02em;
 }
 
 .ministry-subtitle {
-  margin-top: 16px;
+  margin-top: 18px;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: .08em;
@@ -74,46 +74,18 @@
   text-transform: uppercase;
 }
 
-.ministry-visual {
-  width: 100%;
-  min-width: 0;
+.ministry-photo {
+  width: min(100%,390px);
+  margin: 24px 0 0;
+  overflow: hidden;
 }
 
-.ministry-entry .ministry-photo {
+.ministry-photo img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 2 / 3;
   object-fit: cover;
-  object-position: center;
-  margin: 0;
-  border-radius: 0;
-  box-shadow: none;
-  opacity: 1 !important;
-  filter: none !important;
-  transform: none !important;
-  transition: none !important;
-  animation: none !important;
-}
-
-#men .ministry-photo {
-  object-position: center 15%;
-}
-
-#women .ministry-photo {
-  object-position: center 40%;
-}
-
-#youth .ministry-photo {
-  object-position: center 40%;
-}
-
-#children .ministry-photo {
-  object-position: center 45%;
-}
-
-#evangelism .ministry-photo {
-  object-position: center 75%;
+  object-position: 50% 48%;
 }
 
 .ministry-scripture {
@@ -228,7 +200,13 @@
   margin-top: 25px;
 }
 
-@media (max-width:800px) {
+@media (max-width: 760px) {
+  .ministry-hero-copy .page-title {
+    font-size: clamp(50px,12vw,90px);
+  }
+}
+
+@media (max-width: 650px) {
 
   .ministry-entry {
     padding: 45px 0;
@@ -237,21 +215,28 @@
 
   .ministry-grid {
     grid-template-columns: 1fr;
-    gap: 25px;
+    gap: 24px;
   }
 
   .ministry-name {
-    font-size: clamp(42px,9vw,70px);
+    font-size: clamp(45px,11vw,70px);
   }
 
-  .ministry-visual {
-    max-width: 400px;
+  .ministry-photo {
+    width: min(100%,430px);
+    margin-top: 16px;
+  }
+
+  .ministry-photo img {
+    aspect-ratio: 4 / 5;
   }
 
   .ministry-final {
     padding: 60px 0;
   }
+
 }
+
 </style>
 
 </head>
@@ -264,7 +249,7 @@
 
   <section class="page-hero">
 
-    <div class="content-wrap">
+    <div class="content-wrap ministry-hero-copy">
 
       <h1 class="page-title">
         FIND YOUR<br>
@@ -278,11 +263,13 @@
       </p>
 
       <nav class="ministry-index" aria-label="Explore ministries">
+
         <a href="#men">Men</a>
         <a href="#women">Women</a>
         <a href="#youth">Youth &amp; PENSA</a>
         <a href="#children">Children</a>
         <a href="#evangelism">Evangelism &amp; Outreach</a>
+
       </nav>
 
     </div>
@@ -297,26 +284,25 @@
 
       <div class="content-wrap ministry-grid">
 
-        <header class="ministry-heading">
+        <div>
 
           <h2 class="ministry-name">
-            MEN'S <span class="gold">MINISTRY.</span>
+            MEN'S<br>
+            <span class="gold">MINISTRY.</span>
           </h2>
 
           <p class="ministry-subtitle">
             Strong and Courageous.
           </p>
 
-        </header>
+          <figure class="ministry-photo">
 
-        <div class="ministry-visual">
+            <img src="mens-ministry.webp"
+                 alt="A man pointing upward during worship"
+                 loading="eager"
+                 decoding="async">
 
-          <img
-            class="ministry-photo"
-            src="mens-ministry.webp"
-            alt="Men's Ministry worship at PIWC Victory Montréal"
-            loading="eager"
-          >
+          </figure>
 
         </div>
 
@@ -332,31 +318,41 @@
           </p>
 
           <div class="ministry-scripture">
+
             <p>
               Finding courage and strength through
               God's presence in every situation.
             </p>
+
             <p class="scripture-reference">Joshua 1:9</p>
+
           </div>
 
           <div class="ministry-leader">
+
             <strong>Ministry Leader</strong>
             <p>Elder Jean DeFirst</p>
+
           </div>
 
           <div class="ministry-meeting">
+
             <strong>Weekly Meeting</strong>
             <p>Thursday · 7:00 PM · Microsoft Teams</p>
+
           </div>
 
           <details class="ministry-focus">
+
             <summary>Areas of Focus</summary>
+
             <ul>
               <li>Spiritual growth and discipleship</li>
               <li>Marriage and parenting</li>
               <li>Leadership development</li>
               <li>Financial stewardship</li>
             </ul>
+
           </details>
 
           <a class="button"
@@ -370,32 +366,32 @@
 
     </article>
 
+
     <!-- Women's Ministry -->
 
     <article class="ministry-entry" id="women">
 
       <div class="content-wrap ministry-grid">
 
-        <header class="ministry-heading">
+        <div>
 
           <h2 class="ministry-name">
-            WOMEN'S <span class="gold">MINISTRY.</span>
+            WOMEN'S<br>
+            <span class="gold">MINISTRY.</span>
           </h2>
 
           <p class="ministry-subtitle">
             Holiness Unto the Lord.
           </p>
 
-        </header>
+          <figure class="ministry-photo">
 
-        <div class="ministry-visual">
+            <img src="womens-ministry.webp"
+                 alt="Women worshipping in blue ministry attire"
+                 loading="lazy"
+                 decoding="async">
 
-          <img
-            class="ministry-photo"
-            src="womens-ministry.webp"
-            alt="Women's Ministry members worshipping together"
-            loading="eager"
-          >
+          </figure>
 
         </div>
 
@@ -411,28 +407,40 @@
           </p>
 
           <div class="ministry-scripture">
-            <p>Living with strength, dignity, wisdom and kindness.</p>
+
+            <p>
+              Living with strength, dignity, wisdom and kindness.
+            </p>
+
             <p class="scripture-reference">Proverbs 31:25–26</p>
+
           </div>
 
           <div class="ministry-leader">
+
             <strong>Ministry Leader</strong>
             <p>Deaconess Edlyn Huno</p>
+
           </div>
 
           <div class="ministry-meeting">
+
             <strong>Weekly Meeting</strong>
             <p>Tuesday · 7:00 PM · Microsoft Teams</p>
+
           </div>
 
           <details class="ministry-focus">
+
             <summary>Areas of Focus</summary>
+
             <ul>
               <li>Prayer and Bible study</li>
               <li>Mentorship across generations</li>
               <li>Personal and spiritual development</li>
               <li>Community service</li>
             </ul>
+
           </details>
 
           <a class="button"
@@ -446,32 +454,30 @@
 
     </article>
 
+
     <!-- Youth & PENSA -->
 
     <article class="ministry-entry" id="youth">
 
       <div class="content-wrap ministry-grid">
 
-        <header class="ministry-heading">
+        <div>
 
           <h2 class="ministry-name">
-            YOUTH &amp; <span class="gold">PENSA.</span>
+            YOUTH &amp;<br>
+            <span class="gold">PENSA.</span>
           </h2>
 
-          <p class="ministry-subtitle">
-            Arise and Shine.
-          </p>
+          <p class="ministry-subtitle">Arise and Shine.</p>
 
-        </header>
+          <figure class="ministry-photo">
 
-        <div class="ministry-visual">
+            <img src="youth-pensa.webp"
+                 alt="Young men seated together in conversation"
+                 loading="lazy"
+                 decoding="async">
 
-          <img
-            class="ministry-photo"
-            src="youth-pensa.webp"
-            alt="Youth and PENSA members sharing fellowship"
-            loading="eager"
-          >
+          </figure>
 
         </div>
 
@@ -487,28 +493,40 @@
           </p>
 
           <div class="ministry-scripture">
-            <p>Rising in faith and reflecting God's light in the world.</p>
+
+            <p>
+              Rising in faith and reflecting God's light in the world.
+            </p>
+
             <p class="scripture-reference">Isaiah 60:1</p>
+
           </div>
 
           <div class="ministry-leader">
+
             <strong>Ministry Leader</strong>
             <p>Elder Justice Opoku</p>
+
           </div>
 
           <div class="ministry-meeting">
+
             <strong>Weekly Meeting</strong>
             <p>Monday · 7:00 PM · Microsoft Teams</p>
+
           </div>
 
           <details class="ministry-focus">
+
             <summary>Areas of Focus</summary>
+
             <ul>
               <li>Bible study and discipleship</li>
               <li>Leadership development</li>
               <li>Evangelism</li>
               <li>Fellowship and community engagement</li>
             </ul>
+
           </details>
 
           <a class="button"
@@ -522,32 +540,30 @@
 
     </article>
 
+
     <!-- Children's Ministry -->
 
     <article class="ministry-entry" id="children">
 
       <div class="content-wrap ministry-grid">
 
-        <header class="ministry-heading">
+        <div>
 
           <h2 class="ministry-name">
-            CHILDREN'S <span class="gold">MINISTRY.</span>
+            CHILDREN'S<br>
+            <span class="gold">MINISTRY.</span>
           </h2>
 
-          <p class="ministry-subtitle">
-            Growing in Christ.
-          </p>
+          <p class="ministry-subtitle">Growing in Christ.</p>
 
-        </header>
+          <figure class="ministry-photo">
 
-        <div class="ministry-visual">
+            <img src="childrens-ministry.webp"
+                 alt="A child taking part in a church activity"
+                 loading="lazy"
+                 decoding="async">
 
-          <img
-            class="ministry-photo"
-            src="childrens-ministry.webp"
-            alt="Children participating in a church presentation"
-            loading="eager"
-          >
+          </figure>
 
         </div>
 
@@ -563,31 +579,41 @@
           </p>
 
           <div class="ministry-scripture">
+
             <p>
               Welcoming children into a growing
               relationship with Jesus Christ.
             </p>
+
             <p class="scripture-reference">Matthew 19:14</p>
+
           </div>
 
           <div class="ministry-leader">
+
             <strong>Ministry Leader</strong>
             <p>Mrs. Beatrice Oduro</p>
+
           </div>
 
           <div class="ministry-meeting">
+
             <strong>Sunday School</strong>
             <p>During Sunday Worship</p>
+
           </div>
 
           <details class="ministry-focus">
+
             <summary>Areas of Focus</summary>
+
             <ul>
               <li>Bible stories and Scripture memorization</li>
               <li>Praise and worship</li>
               <li>Creative learning activities</li>
               <li>Christian values and character</li>
             </ul>
+
           </details>
 
           <a class="button"
@@ -601,32 +627,32 @@
 
     </article>
 
+
     <!-- Evangelism & Outreach -->
 
     <article class="ministry-entry" id="evangelism">
 
       <div class="content-wrap ministry-grid">
 
-        <header class="ministry-heading">
+        <div>
 
           <h2 class="ministry-name">
-            EVANGELISM <span class="gold">&amp; OUTREACH.</span>
+            EVANGELISM<br>
+            <span class="gold">&amp; OUTREACH.</span>
           </h2>
 
           <p class="ministry-subtitle">
             Sons of God, March Forward.
           </p>
 
-        </header>
+          <figure class="ministry-photo">
 
-        <div class="ministry-visual">
+            <img src="evangelism-outreach.webp"
+                 alt="A person reading Scripture on a phone"
+                 loading="lazy"
+                 decoding="async">
 
-          <img
-            class="ministry-photo"
-            src="evangelism-outreach.webp"
-            alt="Reading the Bible on a phone"
-            loading="eager"
-          >
+          </figure>
 
         </div>
 
@@ -642,33 +668,43 @@
           </p>
 
           <div class="ministry-scripture">
+
             <p>
               Making disciples and demonstrating
               the love of Christ through service
               to others.
             </p>
+
             <p class="scripture-reference">Matthew 28:19–20</p>
             <p class="scripture-reference">Matthew 25:34–40</p>
+
           </div>
 
           <div class="ministry-leader">
+
             <strong>Ministry Leader</strong>
             <p>Deacon James Atoklo</p>
+
           </div>
 
           <div class="ministry-meeting">
+
             <strong>Feeding for Christ</strong>
             <p>Third week of every month</p>
+
           </div>
 
           <details class="ministry-focus">
+
             <summary>Areas of Focus</summary>
+
             <ul>
               <li>Evangelism and discipleship</li>
               <li>Community outreach</li>
               <li>Feeding for Christ</li>
               <li>Follow-up and spiritual support</li>
             </ul>
+
           </details>
 
           <a class="button"
@@ -683,6 +719,7 @@
     </article>
 
   </div>
+
 
   <section class="ministry-final navy-band">
 
