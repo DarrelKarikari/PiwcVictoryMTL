@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFFFFF">
@@ -17,7 +16,6 @@
 <script src="./site.js" defer></script>
 
 <style>
-
 .visit-page {
   padding-top: 95px;
 }
@@ -35,8 +33,15 @@
   padding: 65px 0 55px;
 }
 
+.pv-photo-hero {
+  display: grid;
+  grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr);
+  align-items: center;
+  gap: clamp(20px,4vw,56px);
+}
+
 .pv-title {
-  font-size: clamp(75px,13vw,165px);
+  font-size: clamp(68px,9vw,130px);
   line-height: .82;
   letter-spacing: -.025em;
   margin-bottom: 28px;
@@ -53,7 +58,29 @@
   margin-top: 25px;
 }
 
-/* Essential Information */
+.pv-welcome-photo,
+.pv-experience-photo,
+.pv-family-photo {
+  margin: 0;
+  overflow: hidden;
+}
+
+.pv-welcome-photo {
+  aspect-ratio: 4 / 5;
+}
+
+.pv-welcome-photo img,
+.pv-experience-photo img,
+.pv-family-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pv-welcome-photo img {
+  object-position: 50% 56%;
+}
 
 .pv-facts {
   padding-bottom: 65px;
@@ -91,8 +118,6 @@
   font-weight: 700;
 }
 
-/* What to Expect */
-
 .pv-experience {
   padding: 80px 0;
 }
@@ -106,7 +131,7 @@
 .pv-experience-grid {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 0 55px;
+  gap: 20px 55px;
   margin-top: 40px;
 }
 
@@ -126,7 +151,14 @@
   color: #E4E8EE;
 }
 
-/* Getting Settled */
+.pv-experience-photo {
+  aspect-ratio: 4 / 3;
+  margin-top: 18px;
+}
+
+.pv-experience-photo img {
+  object-position: 50% 48%;
+}
 
 .pv-arrival {
   padding: 80px 0;
@@ -153,14 +185,20 @@
   text-underline-offset: 4px;
 }
 
-/* Sunday School */
-
 .pv-family {
   background: #F2F1EE;
   padding: 80px 0;
 }
 
-/* FAQ */
+.pv-family-photo {
+  grid-column: 1 / -1;
+  width: min(100%,550px);
+  aspect-ratio: 4 / 3;
+}
+
+.pv-family-photo img {
+  object-position: 50% 50%;
+}
 
 .pv-faq {
   padding: 65px 0;
@@ -214,8 +252,6 @@
   text-underline-offset: 4px;
 }
 
-/* Closing Section */
-
 .pv-final {
   text-align: center;
   padding: 85px 0;
@@ -246,10 +282,7 @@
   border-color: var(--gold);
 }
 
-/* Mobile */
-
 @media (max-width:650px) {
-
   .visit-page {
     padding-top: 82px;
   }
@@ -262,12 +295,20 @@
     padding: 40px 0;
   }
 
+  .pv-photo-hero {
+    grid-template-columns: 1fr;
+  }
+
   .pv-title {
     font-size: clamp(58px,16vw,100px);
   }
 
   .pv-heading {
     font-size: clamp(45px,11vw,72px);
+  }
+
+  .pv-welcome-photo {
+    aspect-ratio: 4 / 3;
   }
 
   .pv-facts-grid,
@@ -302,11 +343,8 @@
   .pv-final-actions .button {
     flex: 1 1 140px;
   }
-
 }
-
 </style>
-
 </head>
 
 <body>
@@ -315,40 +353,37 @@
 
 <main class="visit-page" id="top">
 
-  <!-- Hero -->
-
   <section class="pv-hero">
 
-    <div class="pv-wrap">
+    <div class="pv-wrap pv-photo-hero">
 
-      <h1 class="pv-title">
+      <div>
+        <h1 class="pv-title">
+          PLAN MY<br>
+          <span class="gold">VISIT.</span>
+        </h1>
 
-        PLAN MY<br>
-        <span class="gold">VISIT.</span>
+        <p class="pv-description">
+          Come as you are. Worship with us, grow in faith
+          and discover a community where you belong.
+        </p>
 
-      </h1>
+        <a class="button" href="#what-to-expect">
+          What to expect ↓
+        </a>
+      </div>
 
-      <p class="pv-description">
-
-        Come as you are. Worship with us, grow in faith
-        and discover a community where you belong.
-
-      </p>
-
-      <a class="button" href="#what-to-expect">
-
-        What to expect ↓
-
-      </a>
+      <figure class="pv-welcome-photo">
+        <img src="assets/piwc-photos/plan-your-visit.webp"
+             alt="Church members welcoming one another"
+             loading="eager"
+             decoding="async">
+      </figure>
 
     </div>
-
   </section>
 
-  <!-- Essential Information -->
-
   <section class="pv-facts">
-
     <div class="pv-wrap pv-facts-grid">
 
       <article class="pv-fact">
@@ -356,279 +391,214 @@
         <h3>Service Times.</h3>
 
         <div class="pv-service">
-
           <strong>Sunday Worship</strong>
-
           <p>11:00 AM – 1:00 PM</p>
-
         </div>
 
         <div class="pv-service">
-
           <strong>Friday Prayer Service</strong>
-
           <p>7:30 PM – 9:00 PM</p>
-
         </div>
 
       </article>
 
       <article class="pv-fact">
-
         <h3>Come As You Are.</h3>
-
         <p>
           Wherever you are in your journey of faith,
           you are welcome here.
         </p>
-
       </article>
 
       <article class="pv-fact">
-
         <h3>Bring The Family.</h3>
-
         <p>
           Sunday School is available for children
           during our Sunday Worship service.
         </p>
-
       </article>
 
     </div>
-
   </section>
 
-  <!-- What to Expect -->
-
   <section class="pv-experience navy-band" id="what-to-expect">
-
     <div class="pv-wrap">
 
       <h2 class="pv-heading">
-
         WORSHIP AT<br>
         <span class="gold">VICTORY.</span>
-
       </h2>
 
       <div class="pv-experience-grid">
 
         <article class="pv-experience-card">
-
           <h3>Worship.</h3>
-
           <p>Lift your voice in praise and worship.</p>
 
+          <figure class="pv-experience-photo">
+            <img src="assets/piwc-photos/worship.webp"
+                 alt="A member leading praise and worship"
+                 loading="lazy"
+                 decoding="async">
+          </figure>
         </article>
 
         <article class="pv-experience-card">
-
           <h3>The Word.</h3>
-
           <p>Grow in faith through biblical teaching.</p>
 
+          <figure class="pv-experience-photo">
+            <img src="assets/piwc-photos/evangelism-outreach.webp"
+                 alt="A person reading Scripture"
+                 loading="lazy"
+                 decoding="async">
+          </figure>
         </article>
 
         <article class="pv-experience-card">
-
           <h3>Prayer.</h3>
-
           <p>Seek God together through prayer.</p>
 
+          <figure class="pv-experience-photo">
+            <img src="assets/piwc-photos/prayer.webp"
+                 alt="Women holding hands in prayer"
+                 loading="lazy"
+                 decoding="async">
+          </figure>
         </article>
 
         <article class="pv-experience-card">
-
           <h3>Community.</h3>
-
           <p>Build meaningful connections and fellowship.</p>
 
+          <figure class="pv-experience-photo">
+            <img src="assets/piwc-photos/get-connected.webp"
+                 alt="Church members embracing"
+                 loading="lazy"
+                 decoding="async">
+          </figure>
         </article>
 
       </div>
-
     </div>
-
   </section>
 
-  <!-- Getting Settled -->
-
   <section class="pv-arrival" id="visit-details">
-
     <div class="pv-wrap pv-arrival-grid">
 
       <h2 class="pv-heading">
-
         GETTING<br>
         <span class="gold">SETTLED.</span>
-
       </h2>
 
       <div class="pv-copy">
 
         <p>
-
           Give yourself a few extra minutes to arrive
           and get comfortable. Our designated parking
           and ushering teams will help you find your way.
-
         </p>
 
         <p>
-
           For parking or accessibility assistance,
           call us at
-
-          <a href="tel:+15142789716">
-            (514) 278-9716
-          </a>
-
+          <a href="tel:+15142789716">(514) 278-9716</a>
           or contact us on
-
           <a href="https://wa.me/15147271147"
              target="_blank"
-             rel="noopener noreferrer">
-
-            WhatsApp
-
-          </a>.
-
+             rel="noopener noreferrer">WhatsApp</a>.
         </p>
 
       </div>
-
     </div>
-
   </section>
 
-  <!-- Sunday School -->
-
   <section class="pv-family">
-
     <div class="pv-wrap pv-arrival-grid">
 
       <h2 class="pv-heading">
-
         WHAT ABOUT<br>
         <span class="gold">MY KIDS?</span>
-
       </h2>
 
       <div class="pv-copy">
-
         <p>
-
           Children are welcome to attend Sunday School,
           where they can learn about God and grow in
           their faith while you participate in Sunday Worship.
-
         </p>
-
       </div>
 
-    </div>
+      <figure class="pv-family-photo">
+        <img src="assets/piwc-photos/childrens-ministry.webp"
+             alt="A child participating in a church activity"
+             loading="lazy"
+             decoding="async">
+      </figure>
 
+    </div>
   </section>
 
-  <!-- Frequently Asked Questions -->
-
   <section class="pv-faq">
-
     <div class="pv-wrap">
 
       <h2 class="pv-heading">
-
         GOOD TO <span class="gold">KNOW.</span>
-
       </h2>
 
       <div class="pv-faq-list">
 
         <details>
-
           <summary>What should I wear?</summary>
-
           <p>
-
             Come as you are. We are simply glad
             you are joining us.
-
           </p>
-
         </details>
 
         <details>
-
           <summary>Can I watch online first?</summary>
-
           <p>
-
             Yes! Visit our
-
             <a href="https://www.youtube.com/@piwcvictorymtl"
                target="_blank"
-               rel="noopener noreferrer">
-
-              YouTube channel
-
-            </a>
-
+               rel="noopener noreferrer">YouTube channel</a>
             to watch our services.
-
           </p>
-
         </details>
 
         <details>
-
           <summary>Do you have Bible study during the week?</summary>
 
           <p>
-
             Yes! Join us every Wednesday from
             7:00 PM to 8:00 PM on Microsoft Teams.
-
           </p>
 
           <p>
-
             <a href="https://teams.microsoft.com/meet/2180811406408?p=DVtjaVa5V27wHsFigA"
                target="_blank"
                rel="noopener noreferrer">
-
               Join Bible Study on Microsoft Teams ↗
-
             </a>
-
           </p>
-
         </details>
 
       </div>
-
     </div>
-
   </section>
 
-  <!-- Closing Section -->
-
   <section class="pv-final navy-band">
-
     <div class="pv-wrap">
 
       <h2 class="pv-heading">
-
         SEE YOU AT<br>
         <span class="gold">CHURCH.</span>
-
       </h2>
 
       <p>
-
         8586 10e Avenue<br>
         Montréal, QC H1Z 3B6
-
       </p>
 
       <div class="pv-final-actions">
@@ -637,38 +607,27 @@
            href="https://www.google.com/maps/search/?api=1&amp;query=8586+10e+Avenue+Montreal+QC+H1Z+3B6"
            target="_blank"
            rel="noopener noreferrer">
-
           Get Directions ↗
-
         </a>
 
-        <a class="button button-outline"
-           href="tel:+15142789716">
-
+        <a class="button button-outline" href="tel:+15142789716">
           Call (514) 278-9716
-
         </a>
 
         <a class="button button-outline"
            href="https://wa.me/15147271147"
            target="_blank"
            rel="noopener noreferrer">
-
           WhatsApp Us ↗
-
         </a>
 
         <a class="button button-outline"
            href="mailto:victoryassembly@pentecost.ca">
-
           Email Us
-
         </a>
 
       </div>
-
     </div>
-
   </section>
 
 </main>

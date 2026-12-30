@@ -1,8 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFFFFF">
@@ -15,9 +13,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="site.css">
-
 <script src="site.js" defer></script>
 
+<style>
+.about-congregation-photo {
+  width: 100%;
+  margin: clamp(24px,4vw,44px) 0 0;
+  overflow: hidden;
+}
+
+.about-congregation-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.2 / 1;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+@media (max-width:650px) {
+  .about-congregation-photo img {
+    aspect-ratio: auto;
+    height: auto;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -26,441 +45,307 @@
 
 <main class="inner-page">
 
-
-  <!-- Introduction -->
-
   <section class="page-hero">
-
     <div class="content-wrap">
 
       <h1 class="page-title">
-
         WHO WE<br>
         <span class="gold">ARE.</span>
-
       </h1>
 
       <p class="copy">
-
         PIWC Victory Montréal is part of The Church
         of Pentecost Canada and the Montréal District.
         We are a community united by faith, dedicated
         to worship, discipleship, fellowship and service.
-
       </p>
 
       <div style="margin-top:25px;">
-
         <a class="button" href="#beliefs">
           OUR BELIEFS &amp; TENETS ↓
         </a>
-
       </div>
 
-    </div>
+      <figure class="about-congregation-photo">
+        <img src="assets/piwc-photos/about-congregation.webp"
+             alt="The PIWC Victory Montréal congregation gathered together"
+             width="1600"
+             height="1066"
+             loading="eager"
+             decoding="async">
+      </figure>
 
+    </div>
   </section>
 
-
-  <!-- Mission and Vision -->
-
   <section class="section navy-band">
-
     <div class="content-wrap info-grid">
 
       <article>
-
         <h3>OUR <span class="gold">MISSION.</span></h3>
 
         <p class="copy">
-
           To develop Spirit-filled believers of Christian
           character, build responsible Church communities
           and positively impact society through the Gospel.
-
         </p>
-
       </article>
 
       <article>
-
         <h3>OUR <span class="gold">VISION.</span></h3>
 
         <p class="copy">
-
           To be a Christ-centred Pentecostal Church
           advancing God's Kingdom through evangelism,
           discipleship, Church planting and ministry
           that serves the whole person.
-
         </p>
-
       </article>
 
     </div>
-
   </section>
 
-
-  <!-- Our Beliefs -->
-
   <section class="section" id="beliefs">
-
     <div class="content-wrap">
 
       <div class="section-heading">
-
         <h2 class="display">
-
           WHAT WE<br>
           <span class="gold">BELIEVE.</span>
-
         </h2>
-
       </div>
 
       <p class="copy beliefs-intro">
-
         The eleven tenets of The Church of Pentecost
         form the foundation of our faith. Explore a
         summary of our beliefs and their supporting
         Scriptures.
-
       </p>
 
       <div class="beliefs-list">
 
-
         <details class="belief-item">
-
-          <summary>
-            <h3>The Bible</h3>
-          </summary>
+          <summary><h3>The Bible</h3></summary>
 
           <div class="belief-content">
-
             <p class="copy">
-
               We believe Scripture is inspired by God
               and provides the authoritative foundation
               for Christian faith and conduct.
-
             </p>
 
             <p class="belief-scripture">
               2 Timothy 3:16–17 · 2 Peter 1:20–21
             </p>
-
           </div>
-
         </details>
 
-
         <details class="belief-item">
-
-          <summary>
-            <h3>The One True God</h3>
-          </summary>
+          <summary><h3>The One True God</h3></summary>
 
           <div class="belief-content">
-
             <p class="copy">
-
               We believe in one eternal God, the Creator,
               revealed as Father, Son and Holy Spirit.
-
             </p>
 
             <p class="belief-scripture">
               Genesis 1:1 · Matthew 28:19 · 2 Corinthians 13:14
             </p>
-
           </div>
-
         </details>
 
-
         <details class="belief-item">
-
-          <summary>
-            <h3>The Depraved Nature of Humanity</h3>
-          </summary>
+          <summary><h3>The Depraved Nature of Humanity</h3></summary>
 
           <div class="belief-content">
-
             <p class="copy">
-
               We believe humanity is affected by sin
               and needs repentance, salvation and
               spiritual renewal.
-
             </p>
 
             <p class="belief-scripture">
               Romans 3:23 · Romans 6:23 · John 3:3–5
             </p>
-
           </div>
-
         </details>
 
-
         <details class="belief-item">
-
-          <summary>
-            <h3>The Savior</h3>
-          </summary>
+          <summary><h3>The Savior</h3></summary>
 
           <div class="belief-content">
-
             <p class="copy">
-
               We believe Jesus Christ is divine,
               was born of a virgin, lived without sin,
               died for our salvation, rose from death,
               ascended to heaven and will return.
-
             </p>
 
             <p class="belief-scripture">
               Matthew 1:21–23 · Philippians 2:6–11
               · 1 Corinthians 15:3–4
             </p>
-
           </div>
-
         </details>
 
-
         <details class="belief-item">
-
           <summary>
             <h3>Repentance, Justification and Sanctification</h3>
           </summary>
 
           <div class="belief-content">
-
             <p class="copy">
-
               We believe repentance and faith in Christ
               bring justification, that the Holy Spirit
               sanctifies believers, and that eternal life
               is God's gift.
-
             </p>
 
             <p class="belief-scripture">
               Acts 2:38 · Romans 5:1 · Romans 6:23
               · 1 Corinthians 6:11
             </p>
-
           </div>
-
         </details>
 
-
         <details class="belief-item">
-
           <summary>
             <h3>The Ordinances of Baptism and the Lord's Supper or Communion</h3>
           </summary>
 
           <div class="belief-content">
-
             <p class="copy">
-
               We practise believers' baptism by immersion,
               child dedication and Communion for members
               in full fellowship.
-
             </p>
 
             <p class="belief-scripture">
               Matthew 28:19–20 · Mark 10:13–16
               · 1 Corinthians 11:23–33
             </p>
-
           </div>
-
         </details>
 
-
         <details class="belief-item">
-
           <summary>
             <h3>Baptism, Gifts and Fruit of the Holy Spirit</h3>
           </summary>
 
           <div class="belief-content">
-
             <p class="copy">
-
               We believe in Spirit baptism with speaking
               in tongues as its initial evidence,
               and in the Spirit's gifts and fruit
               in believers' lives.
-
             </p>
 
             <p class="belief-scripture">
               Acts 2:4 · 1 Corinthians 12:8–11
               · Galatians 5:22–23
             </p>
-
           </div>
-
         </details>
 
-
         <details class="belief-item">
-
-          <summary>
-            <h3>Divine Healing</h3>
-          </summary>
+          <summary><h3>Divine Healing</h3></summary>
 
           <div class="belief-content">
-
             <p class="copy">
-
               We believe in God's healing through Christ
               and recognize that seeking qualified medical
               care is compatible with this faith.
-
             </p>
 
             <p class="belief-scripture">
               Isaiah 53:4–5 · Matthew 9:12 · James 5:14–16
             </p>
-
           </div>
-
         </details>
 
-
         <details class="belief-item">
-
-          <summary>
-            <h3>Tithes and Offerings</h3>
-          </summary>
+          <summary><h3>Tithes and Offerings</h3></summary>
 
           <div class="belief-content">
-
             <p class="copy">
-
               We practise tithing and voluntary offerings
               to support God's work, encouraging
               generosity and joyful giving.
-
             </p>
 
             <p class="belief-scripture">
               Malachi 3:10 · Acts 20:35
               · 2 Corinthians 9:6–7
             </p>
-
           </div>
-
         </details>
 
-
         <details class="belief-item">
-
-          <summary>
-            <h3>The Second Coming and the Next Life</h3>
-          </summary>
+          <summary><h3>The Second Coming and the Next Life</h3></summary>
 
           <div class="belief-content">
-
             <p class="copy">
-
               We believe Jesus will return,
               the dead will rise, and humanity
               will face God's final judgment.
-
             </p>
 
             <p class="belief-scripture">
               Daniel 12:2 · John 5:28–29 · Acts 1:11
             </p>
-
           </div>
-
         </details>
 
-
         <details class="belief-item">
-
-          <summary>
-            <h3>Marriage and Family Life</h3>
-          </summary>
+          <summary><h3>Marriage and Family Life</h3></summary>
 
           <div class="belief-content">
-
             <p class="copy">
-
               Our Church teaches marriage as a lifelong
               union of a man and a woman, emphasizing
               mutual care, faithfulness and Christian
               family life.
-
             </p>
 
             <p class="belief-scripture">
               Genesis 2:18–25 · Matthew 19:4–6
               · 1 Corinthians 7:1–2
             </p>
-
           </div>
-
         </details>
-
 
       </div>
 
       <div class="section-action">
-
         <a class="button button-outline"
            href="https://pentecost.ca/statement-of-faith-core-values/"
            target="_blank"
            rel="noopener noreferrer">
-
           READ THE FULL TENETS ↗
-
         </a>
-
       </div>
 
     </div>
-
   </section>
 
-
-  <!-- Closing -->
-
   <section class="section navy-band center">
-
     <div class="content-wrap">
 
       <h2 class="display">
-
         ONE FAITH.<br>
         ONE FAMILY.<br>
         <span class="gold">ONE VICTORY.</span>
-
       </h2>
 
       <div class="section-action">
-
         <a class="button" href="plan-my-visit.html">
           PLAN MY VISIT →
         </a>
-
       </div>
 
     </div>
-
   </section>
-
 
 </main>
 

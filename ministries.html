@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFFFFF">
@@ -17,7 +16,6 @@
 <script src="./site.js" defer></script>
 
 <style>
-
 .ministry-index {
   display: flex;
   flex-wrap: wrap;
@@ -50,7 +48,7 @@
 
 .ministry-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
   gap: clamp(25px,6vw,80px);
   align-items: start;
 }
@@ -68,6 +66,20 @@
   letter-spacing: .08em;
   line-height: 1.6;
   text-transform: uppercase;
+}
+
+.ministry-photo {
+  width: min(100%,390px);
+  margin: 24px 0 0;
+  overflow: hidden;
+}
+
+.ministry-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: 50% 48%;
 }
 
 .ministry-scripture {
@@ -183,7 +195,6 @@
 }
 
 @media (max-width:650px) {
-
   .ministry-entry {
     padding: 45px 0;
     scroll-margin-top: 90px;
@@ -198,14 +209,20 @@
     font-size: clamp(45px,11vw,70px);
   }
 
+  .ministry-photo {
+    width: min(100%,430px);
+    margin-top: 16px;
+  }
+
+  .ministry-photo img {
+    aspect-ratio: 4 / 5;
+  }
+
   .ministry-final {
     padding: 60px 0;
   }
-
 }
-
 </style>
-
 </head>
 
 <body>
@@ -214,10 +231,7 @@
 
 <main class="inner-page">
 
-  <!-- Hero -->
-
   <section class="page-hero">
-
     <div class="content-wrap">
 
       <h1 class="page-title">
@@ -232,42 +246,38 @@
       </p>
 
       <nav class="ministry-index" aria-label="Explore ministries">
-
         <a href="#men">Men</a>
         <a href="#women">Women</a>
         <a href="#youth">Youth &amp; PENSA</a>
         <a href="#children">Children</a>
         <a href="#evangelism">Evangelism &amp; Outreach</a>
-
       </nav>
 
     </div>
-
   </section>
 
   <div class="ministry-entries">
 
-    <!-- Men's Ministry -->
-
     <article class="ministry-entry" id="men">
-
       <div class="content-wrap ministry-grid">
 
         <div>
-
           <h2 class="ministry-name">
             MEN'S<br>
             <span class="gold">MINISTRY.</span>
           </h2>
 
-          <p class="ministry-subtitle">
-            Strong and Courageous.
-          </p>
+          <p class="ministry-subtitle">Strong and Courageous.</p>
 
+          <figure class="ministry-photo">
+            <img src="assets/piwc-photos/mens-ministry.webp"
+                 alt="A man pointing upward during worship"
+                 loading="eager"
+                 decoding="async">
+          </figure>
         </div>
 
         <div>
-
           <p class="copy">
             The Pentecost Men's Ministry (PEMEM)
             equips men to live out their Christian faith
@@ -278,79 +288,62 @@
           </p>
 
           <div class="ministry-scripture">
-
             <p>
               Finding courage and strength through
               God's presence in every situation.
             </p>
-
-            <p class="scripture-reference">
-              Joshua 1:9
-            </p>
-
+            <p class="scripture-reference">Joshua 1:9</p>
           </div>
 
           <div class="ministry-leader">
-
             <strong>Ministry Leader</strong>
-
             <p>Elder Jean DeFirst</p>
-
           </div>
 
           <div class="ministry-meeting">
-
             <strong>Weekly Meeting</strong>
-
             <p>Thursday · 7:00 PM · Microsoft Teams</p>
-
           </div>
 
           <details class="ministry-focus">
-
             <summary>Areas of Focus</summary>
-
             <ul>
               <li>Spiritual growth and discipleship</li>
               <li>Marriage and parenting</li>
               <li>Leadership development</li>
               <li>Financial stewardship</li>
             </ul>
-
           </details>
 
           <a class="button"
              href="mailto:victoryassembly@pentecost.ca?subject=Men%27s%20Ministry%20Enquiry">
             Contact Ministry →
           </a>
-
         </div>
 
       </div>
-
     </article>
 
-    <!-- Women's Ministry -->
-
     <article class="ministry-entry" id="women">
-
       <div class="content-wrap ministry-grid">
 
         <div>
-
           <h2 class="ministry-name">
             WOMEN'S<br>
             <span class="gold">MINISTRY.</span>
           </h2>
 
-          <p class="ministry-subtitle">
-            Holiness Unto the Lord.
-          </p>
+          <p class="ministry-subtitle">Holiness Unto the Lord.</p>
 
+          <figure class="ministry-photo">
+            <img src="assets/piwc-photos/womens-ministry.webp"
+                 alt="Women worshipping in blue ministry attire"
+                 loading="lazy"
+                 decoding="async">
+          </figure>
         </div>
 
         <div>
-
           <p class="copy">
             The Women's Ministry empowers women to
             grow spiritually, discover their God-given
@@ -361,79 +354,59 @@
           </p>
 
           <div class="ministry-scripture">
-
-            <p>
-              Living with strength, dignity, wisdom
-              and kindness.
-            </p>
-
-            <p class="scripture-reference">
-              Proverbs 31:25–26
-            </p>
-
+            <p>Living with strength, dignity, wisdom and kindness.</p>
+            <p class="scripture-reference">Proverbs 31:25–26</p>
           </div>
 
           <div class="ministry-leader">
-
             <strong>Ministry Leader</strong>
-
             <p>Deaconess Edlyn Huno</p>
-
           </div>
 
           <div class="ministry-meeting">
-
             <strong>Weekly Meeting</strong>
-
             <p>Tuesday · 7:00 PM · Microsoft Teams</p>
-
           </div>
 
           <details class="ministry-focus">
-
             <summary>Areas of Focus</summary>
-
             <ul>
               <li>Prayer and Bible study</li>
               <li>Mentorship across generations</li>
               <li>Personal and spiritual development</li>
               <li>Community service</li>
             </ul>
-
           </details>
 
           <a class="button"
              href="mailto:victoryassembly@pentecost.ca?subject=Women%27s%20Ministry%20Enquiry">
             Contact Ministry →
           </a>
-
         </div>
 
       </div>
-
     </article>
 
-    <!-- Youth and PENSA -->
-
     <article class="ministry-entry" id="youth">
-
       <div class="content-wrap ministry-grid">
 
         <div>
-
           <h2 class="ministry-name">
             YOUTH &amp;<br>
             <span class="gold">PENSA.</span>
           </h2>
 
-          <p class="ministry-subtitle">
-            Arise and Shine.
-          </p>
+          <p class="ministry-subtitle">Arise and Shine.</p>
 
+          <figure class="ministry-photo">
+            <img src="assets/piwc-photos/youth-pensa.webp"
+                 alt="Young men seated together in conversation"
+                 loading="lazy"
+                 decoding="async">
+          </figure>
         </div>
 
         <div>
-
           <p class="copy">
             The Youth and Pentecost Students &amp; Associates
             Ministry equips young people, students and
@@ -444,79 +417,59 @@
           </p>
 
           <div class="ministry-scripture">
-
-            <p>
-              Rising in faith and reflecting God's
-              light in the world.
-            </p>
-
-            <p class="scripture-reference">
-              Isaiah 60:1
-            </p>
-
+            <p>Rising in faith and reflecting God's light in the world.</p>
+            <p class="scripture-reference">Isaiah 60:1</p>
           </div>
 
           <div class="ministry-leader">
-
             <strong>Ministry Leader</strong>
-
             <p>Elder Justice Opoku</p>
-
           </div>
 
           <div class="ministry-meeting">
-
             <strong>Weekly Meeting</strong>
-
             <p>Monday · 7:00 PM · Microsoft Teams</p>
-
           </div>
 
           <details class="ministry-focus">
-
             <summary>Areas of Focus</summary>
-
             <ul>
               <li>Bible study and discipleship</li>
               <li>Leadership development</li>
               <li>Evangelism</li>
               <li>Fellowship and community engagement</li>
             </ul>
-
           </details>
 
           <a class="button"
              href="mailto:victoryassembly@pentecost.ca?subject=Youth%20and%20PENSA%20Enquiry">
             Contact Ministry →
           </a>
-
         </div>
 
       </div>
-
     </article>
 
-    <!-- Children's Ministry -->
-
     <article class="ministry-entry" id="children">
-
       <div class="content-wrap ministry-grid">
 
         <div>
-
           <h2 class="ministry-name">
             CHILDREN'S<br>
             <span class="gold">MINISTRY.</span>
           </h2>
 
-          <p class="ministry-subtitle">
-            Growing in Christ.
-          </p>
+          <p class="ministry-subtitle">Growing in Christ.</p>
 
+          <figure class="ministry-photo">
+            <img src="assets/piwc-photos/childrens-ministry.webp"
+                 alt="A child taking part in a church activity"
+                 loading="lazy"
+                 decoding="async">
+          </figure>
         </div>
 
         <div>
-
           <p class="copy">
             The Children's Ministry nurtures children
             in the knowledge of God and helps establish
@@ -527,79 +480,62 @@
           </p>
 
           <div class="ministry-scripture">
-
             <p>
               Welcoming children into a growing
               relationship with Jesus Christ.
             </p>
-
-            <p class="scripture-reference">
-              Matthew 19:14
-            </p>
-
+            <p class="scripture-reference">Matthew 19:14</p>
           </div>
 
           <div class="ministry-leader">
-
             <strong>Ministry Leader</strong>
-
             <p>Mrs. Beatrice Oduro</p>
-
           </div>
 
           <div class="ministry-meeting">
-
             <strong>Sunday School</strong>
-
             <p>During Sunday Worship</p>
-
           </div>
 
           <details class="ministry-focus">
-
             <summary>Areas of Focus</summary>
-
             <ul>
               <li>Bible stories and Scripture memorization</li>
               <li>Praise and worship</li>
               <li>Creative learning activities</li>
               <li>Christian values and character</li>
             </ul>
-
           </details>
 
           <a class="button"
              href="mailto:victoryassembly@pentecost.ca?subject=Children%27s%20Ministry%20Enquiry">
             Contact Ministry →
           </a>
-
         </div>
 
       </div>
-
     </article>
 
-    <!-- Evangelism and Outreach -->
-
     <article class="ministry-entry" id="evangelism">
-
       <div class="content-wrap ministry-grid">
 
         <div>
-
           <h2 class="ministry-name">
             EVANGELISM<br>
             <span class="gold">&amp; OUTREACH.</span>
           </h2>
 
-          <p class="ministry-subtitle">
-            Sons of God, March Forward.
-          </p>
+          <p class="ministry-subtitle">Sons of God, March Forward.</p>
 
+          <figure class="ministry-photo">
+            <img src="assets/piwc-photos/evangelism-outreach.webp"
+                 alt="A person reading Scripture on a phone"
+                 loading="lazy"
+                 decoding="async">
+          </figure>
         </div>
 
         <div>
-
           <p class="copy">
             The Evangelism &amp; Outreach Ministry shares
             the Gospel and demonstrates the love of Christ
@@ -610,69 +546,47 @@
           </p>
 
           <div class="ministry-scripture">
-
             <p>
               Making disciples and demonstrating
               the love of Christ through service
               to others.
             </p>
-
-            <p class="scripture-reference">
-              Matthew 28:19–20
-            </p>
-
-            <p class="scripture-reference">
-              Matthew 25:34–40
-            </p>
-
+            <p class="scripture-reference">Matthew 28:19–20</p>
+            <p class="scripture-reference">Matthew 25:34–40</p>
           </div>
 
           <div class="ministry-leader">
-
             <strong>Ministry Leader</strong>
-
             <p>Deacon James Atoklo</p>
-
           </div>
 
           <div class="ministry-meeting">
-
             <strong>Feeding for Christ</strong>
-
             <p>Third week of every month</p>
-
           </div>
 
           <details class="ministry-focus">
-
             <summary>Areas of Focus</summary>
-
             <ul>
               <li>Evangelism and discipleship</li>
               <li>Community outreach</li>
               <li>Feeding for Christ</li>
               <li>Follow-up and spiritual support</li>
             </ul>
-
           </details>
 
           <a class="button"
              href="mailto:victoryassembly@pentecost.ca?subject=Evangelism%20and%20Outreach%20Enquiry">
             Contact Ministry →
           </a>
-
         </div>
 
       </div>
-
     </article>
 
   </div>
 
-  <!-- Closing -->
-
   <section class="ministry-final navy-band">
-
     <div class="content-wrap">
 
       <h2 class="display">
@@ -687,19 +601,17 @@
 
       <div class="ministry-final-actions">
 
-       <a class="button"
-   href="mailto:victoryassembly@pentecost.ca?subject=Ministry%20Enquiry">
-  Email Us →
-</a>
+        <a class="button"
+           href="mailto:victoryassembly@pentecost.ca?subject=Ministry%20Enquiry">
+          Email Us →
+        </a>
 
         <a class="button" href="plan-my-visit.html">
           Plan My Visit →
         </a>
 
       </div>
-
     </div>
-
   </section>
 
 </main>
