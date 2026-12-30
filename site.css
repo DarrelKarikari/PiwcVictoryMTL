@@ -1699,8 +1699,6 @@ body:has(#menuOverlay.curtain-menu.is-closing) .menu-button {
 
 }
 
-@media (max-width: 650px) {
-  #menuOverlay .curtain-socials {
-    justify-content: flex-end;
-  }
+#menuOverlay .curtain-socials {
+  justify-content: flex-end;
 }
