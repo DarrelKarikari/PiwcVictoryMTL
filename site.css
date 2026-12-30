@@ -1806,3 +1806,8 @@ body:has(#menuOverlay.curtain-menu.is-closing) .menu-button {
   }
 
 }
+@media (max-width: 650px) {
+  footer {
+    border-top: none;
+  }
+}
