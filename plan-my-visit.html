@@ -372,6 +372,8 @@
   border-color: var(--gold);
 }
 
+/* Mobile */
+
 @media (max-width:650px) {
 
   .visit-page {
@@ -383,20 +385,23 @@
   }
 
   .pv-hero {
-    min-height: 0;
-    padding: 45px 0 clamp(185px,58vw,340px);
+    min-height: clamp(410px,108vw,520px);
+    padding: 55px 0;
     background-image:
       linear-gradient(
-        to bottom,
-        #162844 0%,
-        #162844 40%,
-        rgba(22,40,68,.9) 55%,
-        rgba(22,40,68,.15) 83%,
-        rgba(22,40,68,.15) 100%
+        90deg,
+        rgba(12,24,42,.82) 0%,
+        rgba(12,24,42,.72) 55%,
+        rgba(12,24,42,.64) 100%
       ),
       url("about-congregation.webp");
-    background-size: 100% 100%, 100% auto;
-    background-position: center, center bottom;
+    background-size: cover;
+    background-position: center, center;
+    background-repeat: no-repeat;
+  }
+
+  .pv-link-arrow {
+    display: none !important;
   }
 
   .pv-title {
@@ -480,7 +485,7 @@
       </p>
 
       <a class="button" href="#what-to-expect">
-        What to expect ↓
+        What to expect<span class="pv-link-arrow" aria-hidden="true">&nbsp;↓</span>
       </a>
 
     </div>
@@ -538,8 +543,6 @@
 
   </section>
 
-
-  <!-- Worship gallery -->
 
   <section class="pv-experience navy-band" id="what-to-expect">
 
@@ -852,7 +855,7 @@
             <a href="https://teams.microsoft.com/meet/2180811406408?p=DVtjaVa5V27wHsFigA"
                target="_blank"
                rel="noopener noreferrer">
-              Join Bible Study on Microsoft Teams ↗
+              Join Bible Study on Microsoft Teams<span class="pv-link-arrow" aria-hidden="true">&nbsp;↗</span>
             </a>
           </p>
 
@@ -885,7 +888,7 @@
            href="https://www.google.com/maps/search/?api=1&amp;query=8586+10e+Avenue+Montreal+QC+H1Z+3B6"
            target="_blank"
            rel="noopener noreferrer">
-          Get Directions ↗
+          Get Directions<span class="pv-link-arrow" aria-hidden="true">&nbsp;↗</span>
         </a>
 
         <a class="button button-outline"
@@ -897,7 +900,7 @@
            href="https://wa.me/15147271147"
            target="_blank"
            rel="noopener noreferrer">
-          WhatsApp Us ↗
+          WhatsApp Us<span class="pv-link-arrow" aria-hidden="true">&nbsp;↗</span>
         </a>
 
         <a class="button button-outline"
