@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFFFFF">
@@ -12,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="./site.css">
-<script src="./site.js" defer></script>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 
 <style>
 .ministry-index {
@@ -48,19 +49,24 @@
 
 .ministry-grid {
   display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
-  gap: clamp(25px,6vw,80px);
+  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+  column-gap: clamp(30px,5vw,65px);
+  row-gap: 30px;
   align-items: start;
+}
+
+.ministry-heading {
+  grid-column: 1 / -1;
 }
 
 .ministry-name {
   font-size: clamp(48px,6.5vw,88px);
-  line-height: .86;
+  line-height: .9;
   letter-spacing: -.02em;
 }
 
 .ministry-subtitle {
-  margin-top: 18px;
+  margin-top: 16px;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: .08em;
@@ -68,18 +74,46 @@
   text-transform: uppercase;
 }
 
-.ministry-photo {
-  width: min(100%,390px);
-  margin: 24px 0 0;
-  overflow: hidden;
+.ministry-visual {
+  width: 100%;
+  min-width: 0;
 }
 
-.ministry-photo img {
+.ministry-entry .ministry-photo {
   display: block;
   width: 100%;
-  aspect-ratio: 2 / 3;
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: 50% 48%;
+  object-position: center;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+#men .ministry-photo {
+  object-position: center 15%;
+}
+
+#women .ministry-photo {
+  object-position: center 40%;
+}
+
+#youth .ministry-photo {
+  object-position: center 40%;
+}
+
+#children .ministry-photo {
+  object-position: center 45%;
+}
+
+#evangelism .ministry-photo {
+  object-position: center 75%;
 }
 
 .ministry-scripture {
@@ -194,7 +228,8 @@
   margin-top: 25px;
 }
 
-@media (max-width:650px) {
+@media (max-width:800px) {
+
   .ministry-entry {
     padding: 45px 0;
     scroll-margin-top: 90px;
@@ -202,20 +237,15 @@
 
   .ministry-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 25px;
   }
 
   .ministry-name {
-    font-size: clamp(45px,11vw,70px);
+    font-size: clamp(42px,9vw,70px);
   }
 
-  .ministry-photo {
-    width: min(100%,430px);
-    margin-top: 16px;
-  }
-
-  .ministry-photo img {
-    aspect-ratio: 4 / 5;
+  .ministry-visual {
+    max-width: 400px;
   }
 
   .ministry-final {
@@ -223,6 +253,7 @@
   }
 }
 </style>
+
 </head>
 
 <body>
@@ -232,6 +263,7 @@
 <main class="inner-page">
 
   <section class="page-hero">
+
     <div class="content-wrap">
 
       <h1 class="page-title">
@@ -254,30 +286,42 @@
       </nav>
 
     </div>
+
   </section>
 
   <div class="ministry-entries">
 
+    <!-- Men's Ministry -->
+
     <article class="ministry-entry" id="men">
+
       <div class="content-wrap ministry-grid">
 
-        <div>
+        <header class="ministry-heading">
+
           <h2 class="ministry-name">
-            MEN'S<br>
-            <span class="gold">MINISTRY.</span>
+            MEN'S <span class="gold">MINISTRY.</span>
           </h2>
 
-          <p class="ministry-subtitle">Strong and Courageous.</p>
+          <p class="ministry-subtitle">
+            Strong and Courageous.
+          </p>
 
-          <figure class="ministry-photo">
-            <img src="assets/piwc-photos/mens-ministry.webp"
-                 alt="A man pointing upward during worship"
-                 loading="eager"
-                 decoding="async">
-          </figure>
+        </header>
+
+        <div class="ministry-visual">
+
+          <img
+            class="ministry-photo"
+            src="mens-ministry.webp"
+            alt="Men's Ministry worship at PIWC Victory Montréal"
+            loading="eager"
+          >
+
         </div>
 
         <div>
+
           <p class="copy">
             The Pentecost Men's Ministry (PEMEM)
             equips men to live out their Christian faith
@@ -319,31 +363,44 @@
              href="mailto:victoryassembly@pentecost.ca?subject=Men%27s%20Ministry%20Enquiry">
             Contact Ministry →
           </a>
+
         </div>
 
       </div>
+
     </article>
 
+    <!-- Women's Ministry -->
+
     <article class="ministry-entry" id="women">
+
       <div class="content-wrap ministry-grid">
 
-        <div>
+        <header class="ministry-heading">
+
           <h2 class="ministry-name">
-            WOMEN'S<br>
-            <span class="gold">MINISTRY.</span>
+            WOMEN'S <span class="gold">MINISTRY.</span>
           </h2>
 
-          <p class="ministry-subtitle">Holiness Unto the Lord.</p>
+          <p class="ministry-subtitle">
+            Holiness Unto the Lord.
+          </p>
 
-          <figure class="ministry-photo">
-            <img src="assets/piwc-photos/womens-ministry.webp"
-                 alt="Women worshipping in blue ministry attire"
-                 loading="lazy"
-                 decoding="async">
-          </figure>
+        </header>
+
+        <div class="ministry-visual">
+
+          <img
+            class="ministry-photo"
+            src="womens-ministry.webp"
+            alt="Women's Ministry members worshipping together"
+            loading="eager"
+          >
+
         </div>
 
         <div>
+
           <p class="copy">
             The Women's Ministry empowers women to
             grow spiritually, discover their God-given
@@ -382,31 +439,44 @@
              href="mailto:victoryassembly@pentecost.ca?subject=Women%27s%20Ministry%20Enquiry">
             Contact Ministry →
           </a>
+
         </div>
 
       </div>
+
     </article>
 
+    <!-- Youth & PENSA -->
+
     <article class="ministry-entry" id="youth">
+
       <div class="content-wrap ministry-grid">
 
-        <div>
+        <header class="ministry-heading">
+
           <h2 class="ministry-name">
-            YOUTH &amp;<br>
-            <span class="gold">PENSA.</span>
+            YOUTH &amp; <span class="gold">PENSA.</span>
           </h2>
 
-          <p class="ministry-subtitle">Arise and Shine.</p>
+          <p class="ministry-subtitle">
+            Arise and Shine.
+          </p>
 
-          <figure class="ministry-photo">
-            <img src="assets/piwc-photos/youth-pensa.webp"
-                 alt="Young men seated together in conversation"
-                 loading="lazy"
-                 decoding="async">
-          </figure>
+        </header>
+
+        <div class="ministry-visual">
+
+          <img
+            class="ministry-photo"
+            src="youth-pensa.webp"
+            alt="Youth and PENSA members sharing fellowship"
+            loading="eager"
+          >
+
         </div>
 
         <div>
+
           <p class="copy">
             The Youth and Pentecost Students &amp; Associates
             Ministry equips young people, students and
@@ -445,31 +515,44 @@
              href="mailto:victoryassembly@pentecost.ca?subject=Youth%20and%20PENSA%20Enquiry">
             Contact Ministry →
           </a>
+
         </div>
 
       </div>
+
     </article>
 
+    <!-- Children's Ministry -->
+
     <article class="ministry-entry" id="children">
+
       <div class="content-wrap ministry-grid">
 
-        <div>
+        <header class="ministry-heading">
+
           <h2 class="ministry-name">
-            CHILDREN'S<br>
-            <span class="gold">MINISTRY.</span>
+            CHILDREN'S <span class="gold">MINISTRY.</span>
           </h2>
 
-          <p class="ministry-subtitle">Growing in Christ.</p>
+          <p class="ministry-subtitle">
+            Growing in Christ.
+          </p>
 
-          <figure class="ministry-photo">
-            <img src="assets/piwc-photos/childrens-ministry.webp"
-                 alt="A child taking part in a church activity"
-                 loading="lazy"
-                 decoding="async">
-          </figure>
+        </header>
+
+        <div class="ministry-visual">
+
+          <img
+            class="ministry-photo"
+            src="childrens-ministry.webp"
+            alt="Children participating in a church presentation"
+            loading="eager"
+          >
+
         </div>
 
         <div>
+
           <p class="copy">
             The Children's Ministry nurtures children
             in the knowledge of God and helps establish
@@ -511,31 +594,44 @@
              href="mailto:victoryassembly@pentecost.ca?subject=Children%27s%20Ministry%20Enquiry">
             Contact Ministry →
           </a>
+
         </div>
 
       </div>
+
     </article>
 
+    <!-- Evangelism & Outreach -->
+
     <article class="ministry-entry" id="evangelism">
+
       <div class="content-wrap ministry-grid">
 
-        <div>
+        <header class="ministry-heading">
+
           <h2 class="ministry-name">
-            EVANGELISM<br>
-            <span class="gold">&amp; OUTREACH.</span>
+            EVANGELISM <span class="gold">&amp; OUTREACH.</span>
           </h2>
 
-          <p class="ministry-subtitle">Sons of God, March Forward.</p>
+          <p class="ministry-subtitle">
+            Sons of God, March Forward.
+          </p>
 
-          <figure class="ministry-photo">
-            <img src="assets/piwc-photos/evangelism-outreach.webp"
-                 alt="A person reading Scripture on a phone"
-                 loading="lazy"
-                 decoding="async">
-          </figure>
+        </header>
+
+        <div class="ministry-visual">
+
+          <img
+            class="ministry-photo"
+            src="evangelism-outreach.webp"
+            alt="Reading the Bible on a phone"
+            loading="eager"
+          >
+
         </div>
 
         <div>
+
           <p class="copy">
             The Evangelism &amp; Outreach Ministry shares
             the Gospel and demonstrates the love of Christ
@@ -579,14 +675,17 @@
              href="mailto:victoryassembly@pentecost.ca?subject=Evangelism%20and%20Outreach%20Enquiry">
             Contact Ministry →
           </a>
+
         </div>
 
       </div>
+
     </article>
 
   </div>
 
   <section class="ministry-final navy-band">
+
     <div class="content-wrap">
 
       <h2 class="display">
@@ -611,7 +710,9 @@
         </a>
 
       </div>
+
     </div>
+
   </section>
 
 </main>

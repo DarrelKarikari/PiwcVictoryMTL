@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFFFFF">
@@ -16,12 +17,13 @@
 <script src="./site.js" defer></script>
 
 <style>
+
 .visit-page {
   padding-top: 95px;
 }
 
 .pv-wrap {
-  width: min(1160px,90%);
+  width: min(1160px, 90%);
   margin: auto;
 }
 
@@ -29,66 +31,70 @@
   scroll-margin-top: 100px;
 }
 
-.pv-hero {
-  padding: 65px 0 55px;
-}
+/* Hero */
 
-.pv-photo-hero {
-  display: grid;
-  grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr);
+.pv-hero {
+  display: flex;
   align-items: center;
-  gap: clamp(20px,4vw,56px);
+  min-height: clamp(470px, 40vw, 650px);
+  box-sizing: border-box;
+  padding: 70px 0;
+  background-color: #162844;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(12,24,42,.95) 0%,
+      rgba(12,24,42,.77) 33%,
+      rgba(12,24,42,.25) 74%,
+      rgba(12,24,42,.13) 100%
+    ),
+    url("about-congregation.webp");
+  background-size: cover;
+  background-position: center, center 65%;
+  background-repeat: no-repeat;
 }
 
 .pv-title {
-  font-size: clamp(68px,9vw,130px);
+  font-size: clamp(75px, 10vw, 150px);
   line-height: .82;
   letter-spacing: -.025em;
   margin-bottom: 28px;
+  color: #fff;
+}
+
+.pv-title .gold {
+  color: var(--gold);
 }
 
 .pv-description {
-  max-width: 550px;
+  max-width: 480px;
   font-size: 18px;
   line-height: 1.65;
-  color: #4D5B6E;
+  color: #fff;
 }
 
 .pv-hero .button {
   margin-top: 25px;
+  color: #162844;
+  background: #C9A85F;
+  border-color: #C9A85F;
 }
 
-.pv-welcome-photo,
-.pv-experience-photo,
-.pv-family-photo {
-  margin: 0;
-  overflow: hidden;
+.pv-hero .button:hover {
+  color: #162844;
+  background: #fff;
+  border-color: #fff;
 }
 
-.pv-welcome-photo {
-  aspect-ratio: 4 / 5;
-}
-
-.pv-welcome-photo img,
-.pv-experience-photo img,
-.pv-family-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.pv-welcome-photo img {
-  object-position: 50% 56%;
-}
+/* Service Information */
 
 .pv-facts {
-  padding-bottom: 65px;
+  padding: 55px 0 65px;
 }
 
 .pv-facts-grid {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 40px;
 }
 
@@ -98,7 +104,7 @@
 }
 
 .pv-fact h3 {
-  font-size: clamp(30px,4vw,45px);
+  font-size: clamp(30px, 4vw, 45px);
   margin-bottom: 14px;
 }
 
@@ -118,47 +124,105 @@
   font-weight: 700;
 }
 
+/* Worship at Victory */
+
 .pv-experience {
   padding: 80px 0;
+  overflow: hidden;
+  background: #162844;
+  color: #fff;
 }
 
 .pv-heading {
-  font-size: clamp(50px,8vw,100px);
+  font-size: clamp(50px, 8vw, 100px);
   line-height: .88;
   letter-spacing: -.02em;
 }
 
-.pv-experience-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 20px 55px;
-  margin-top: 40px;
+.pv-gallery-heading {
+  margin-bottom: 36px;
 }
 
-.pv-experience-card {
-  padding: 28px 0;
-  border-top: 1px solid rgba(201,168,95,.4);
+.pv-gallery {
+  --gap: clamp(16px, 2vw, 28px);
+  padding-inline: max(5%, calc((100% - 1160px) / 2));
+  box-sizing: border-box;
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
-.pv-experience-card h3 {
-  font-size: clamp(32px,4vw,48px);
-  margin-bottom: 12px;
+.pv-gallery.is-ready {
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
 }
 
-.pv-experience-card p {
-  font-size: 16px;
-  line-height: 1.65;
+.pv-gallery.is-ready:active {
+  cursor: grabbing;
+}
+
+.pv-gallery:not(.is-ready) .pv-gallery-track {
+  transform: none !important;
+}
+
+.pv-gallery-track {
+  display: flex;
+  width: max-content;
+}
+
+.pv-gallery-set {
+  display: flex;
+  flex: none;
+  gap: var(--gap);
+  padding-right: var(--gap);
+}
+
+.pv-gallery-set[hidden] {
+  display: none;
+}
+
+.pv-slide {
+  flex: none;
+  width: clamp(240px, 26vw, 360px);
+  margin: 0;
+  user-select: none;
+}
+
+.pv-slide-photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #223754;
+}
+
+.pv-slide-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+
+.pv-slide figcaption {
+  padding-top: 16px;
+  border-top: 2px solid #C9A85F;
+}
+
+.pv-slide h3 {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1;
+}
+
+.pv-slide p {
+  margin: 0;
   color: #E4E8EE;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
-.pv-experience-photo {
-  aspect-ratio: 4 / 3;
-  margin-top: 18px;
-}
-
-.pv-experience-photo img {
-  object-position: 50% 48%;
-}
+/* Getting Settled */
 
 .pv-arrival {
   padding: 80px 0;
@@ -166,7 +230,7 @@
 
 .pv-arrival-grid {
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: 60px;
 }
@@ -185,20 +249,14 @@
   text-underline-offset: 4px;
 }
 
+/* Children */
+
 .pv-family {
   background: #F2F1EE;
   padding: 80px 0;
 }
 
-.pv-family-photo {
-  grid-column: 1 / -1;
-  width: min(100%,550px);
-  aspect-ratio: 4 / 3;
-}
-
-.pv-family-photo img {
-  object-position: 50% 50%;
-}
+/* FAQ */
 
 .pv-faq {
   padding: 65px 0;
@@ -252,6 +310,8 @@
   text-underline-offset: 4px;
 }
 
+/* Closing */
+
 .pv-final {
   text-align: center;
   padding: 85px 0;
@@ -282,7 +342,10 @@
   border-color: var(--gold);
 }
 
-@media (max-width:650px) {
+/* Mobile */
+
+@media (max-width: 650px) {
+
   .visit-page {
     padding-top: 82px;
   }
@@ -292,35 +355,48 @@
   }
 
   .pv-hero {
-    padding: 40px 0;
-  }
+    min-height: 0;
+    padding: 45px 0 clamp(185px, 58vw, 340px);
 
-  .pv-photo-hero {
-    grid-template-columns: 1fr;
+    background-image:
+      linear-gradient(
+        to bottom,
+        #162844 0%,
+        #162844 40%,
+        rgba(22,40,68,.9) 55%,
+        rgba(22,40,68,.15) 83%,
+        rgba(22,40,68,.15) 100%
+      ),
+      url("about-congregation.webp");
+
+    background-size: 100% 100%, 100% auto;
+    background-position: center, center bottom;
   }
 
   .pv-title {
-    font-size: clamp(58px,16vw,100px);
+    font-size: clamp(58px, 16vw, 100px);
   }
 
   .pv-heading {
-    font-size: clamp(45px,11vw,72px);
-  }
-
-  .pv-welcome-photo {
-    aspect-ratio: 4 / 3;
+    font-size: clamp(45px, 11vw, 72px);
   }
 
   .pv-facts-grid,
-  .pv-experience-grid,
   .pv-arrival-grid {
     grid-template-columns: 1fr;
     gap: 25px;
   }
 
-  .pv-experience-grid {
-    gap: 0;
-    margin-top: 25px;
+  .pv-gallery-heading {
+    margin-bottom: 24px;
+  }
+
+  .pv-slide {
+    width: min(76vw, 320px);
+  }
+
+  .pv-slide h3 {
+    font-size: 32px;
   }
 
   .pv-description,
@@ -329,7 +405,7 @@
   }
 
   .pv-facts {
-    padding-bottom: 45px;
+    padding: 40px 0 45px;
   }
 
   .pv-experience,
@@ -343,7 +419,9 @@
   .pv-final-actions .button {
     flex: 1 1 140px;
   }
+
 }
+
 </style>
 </head>
 
@@ -353,35 +431,29 @@
 
 <main class="visit-page" id="top">
 
+  <!-- Hero -->
+
   <section class="pv-hero">
+    <div class="pv-wrap">
 
-    <div class="pv-wrap pv-photo-hero">
+      <h1 class="pv-title">
+        PLAN MY<br>
+        <span class="gold">VISIT.</span>
+      </h1>
 
-      <div>
-        <h1 class="pv-title">
-          PLAN MY<br>
-          <span class="gold">VISIT.</span>
-        </h1>
+      <p class="pv-description">
+        Come as you are. Worship with us, grow in faith
+        and discover a community where you belong.
+      </p>
 
-        <p class="pv-description">
-          Come as you are. Worship with us, grow in faith
-          and discover a community where you belong.
-        </p>
-
-        <a class="button" href="#what-to-expect">
-          What to expect ↓
-        </a>
-      </div>
-
-      <figure class="pv-welcome-photo">
-        <img src="assets/piwc-photos/plan-your-visit.webp"
-             alt="Church members welcoming one another"
-             loading="eager"
-             decoding="async">
-      </figure>
+      <a class="button" href="#what-to-expect">
+        What to expect ↓
+      </a>
 
     </div>
   </section>
+
+  <!-- Service Information -->
 
   <section class="pv-facts">
     <div class="pv-wrap pv-facts-grid">
@@ -403,85 +475,223 @@
       </article>
 
       <article class="pv-fact">
+
         <h3>Come As You Are.</h3>
+
         <p>
           Wherever you are in your journey of faith,
           you are welcome here.
         </p>
+
       </article>
 
       <article class="pv-fact">
+
         <h3>Bring The Family.</h3>
+
         <p>
           Sunday School is available for children
           during our Sunday Worship service.
         </p>
+
       </article>
 
     </div>
   </section>
 
+  <!-- Worship at Victory -->
+
   <section class="pv-experience navy-band" id="what-to-expect">
-    <div class="pv-wrap">
+
+    <div class="pv-wrap pv-gallery-heading">
 
       <h2 class="pv-heading">
         WORSHIP AT<br>
         <span class="gold">VICTORY.</span>
       </h2>
 
-      <div class="pv-experience-grid">
+    </div>
 
-        <article class="pv-experience-card">
-          <h3>Worship.</h3>
-          <p>Lift your voice in praise and worship.</p>
+    <div
+      class="pv-gallery"
+      id="worshipGallery"
+      tabindex="0"
+      role="region"
+      aria-label="Worship at Victory photo gallery">
 
-          <figure class="pv-experience-photo">
-            <img src="assets/piwc-photos/worship.webp"
-                 alt="A member leading praise and worship"
-                 loading="lazy"
-                 decoding="async">
+      <div class="pv-gallery-track" id="galleryTrack">
+
+        <div class="pv-gallery-set">
+
+          <figure class="pv-slide">
+
+            <div class="pv-slide-photo">
+
+              <img
+                src="worship.webp"
+                alt="A worship leader singing"
+                loading="eager"
+                decoding="async"
+                draggable="false">
+
+            </div>
+
+            <figcaption>
+              <h3>Worship.</h3>
+              <p>Lift your voice in praise.</p>
+            </figcaption>
+
           </figure>
-        </article>
 
-        <article class="pv-experience-card">
-          <h3>The Word.</h3>
-          <p>Grow in faith through biblical teaching.</p>
+          <figure class="pv-slide">
 
-          <figure class="pv-experience-photo">
-            <img src="assets/piwc-photos/evangelism-outreach.webp"
-                 alt="A person reading Scripture"
-                 loading="lazy"
-                 decoding="async">
+            <div class="pv-slide-photo">
+
+              <img
+                src="bass-guitar.webp"
+                alt="A musician playing bass guitar"
+                loading="eager"
+                decoding="async"
+                draggable="false">
+
+            </div>
+
+            <figcaption>
+              <h3>Worship.</h3>
+              <p>Glorify God through music.</p>
+            </figcaption>
+
           </figure>
-        </article>
 
-        <article class="pv-experience-card">
-          <h3>Prayer.</h3>
-          <p>Seek God together through prayer.</p>
+          <figure class="pv-slide">
 
-          <figure class="pv-experience-photo">
-            <img src="assets/piwc-photos/prayer.webp"
-                 alt="Women holding hands in prayer"
-                 loading="lazy"
-                 decoding="async">
+            <div class="pv-slide-photo">
+
+              <img
+                src="preaching.webp"
+                alt="A speaker preaching at church"
+                loading="eager"
+                decoding="async"
+                draggable="false">
+
+            </div>
+
+            <figcaption>
+              <h3>The Word.</h3>
+              <p>Grow through biblical teaching.</p>
+            </figcaption>
+
           </figure>
-        </article>
 
-        <article class="pv-experience-card">
-          <h3>Community.</h3>
-          <p>Build meaningful connections and fellowship.</p>
+          <figure class="pv-slide">
 
-          <figure class="pv-experience-photo">
-            <img src="assets/piwc-photos/get-connected.webp"
-                 alt="Church members embracing"
-                 loading="lazy"
-                 decoding="async">
+            <div class="pv-slide-photo">
+
+              <img
+                src="praying.webp"
+                alt="Church members standing in prayer"
+                loading="eager"
+                decoding="async"
+                draggable="false">
+
+            </div>
+
+            <figcaption>
+              <h3>Prayer.</h3>
+              <p>Seek God together.</p>
+            </figcaption>
+
           </figure>
-        </article>
+
+          <figure class="pv-slide">
+
+            <div class="pv-slide-photo">
+
+              <img
+                src="communion.webp"
+                alt="A communion service"
+                loading="eager"
+                decoding="async"
+                draggable="false">
+
+            </div>
+
+            <figcaption>
+              <h3>Prayer.</h3>
+              <p>Remember Christ's sacrifice.</p>
+            </figcaption>
+
+          </figure>
+
+          <figure class="pv-slide">
+
+            <div class="pv-slide-photo">
+
+              <img
+                src="plan-your-visit.webp"
+                alt="Church members greeting one another"
+                loading="eager"
+                decoding="async"
+                draggable="false">
+
+            </div>
+
+            <figcaption>
+              <h3>Community.</h3>
+              <p>Find a place to belong.</p>
+            </figcaption>
+
+          </figure>
+
+          <figure class="pv-slide">
+
+            <div class="pv-slide-photo">
+
+              <img
+                src="get-connected.webp"
+                alt="Church members embracing"
+                loading="eager"
+                decoding="async"
+                draggable="false">
+
+            </div>
+
+            <figcaption>
+              <h3>Community.</h3>
+              <p>Build meaningful connections.</p>
+            </figcaption>
+
+          </figure>
+
+          <figure class="pv-slide">
+
+            <div class="pv-slide-photo">
+
+              <img
+                src="boysfellowship.webp"
+                alt="Church members together in fellowship"
+                loading="eager"
+                decoding="async"
+                draggable="false">
+
+            </div>
+
+            <figcaption>
+              <h3>Community.</h3>
+              <p>Grow together in faith.</p>
+            </figcaption>
+
+          </figure>
+
+        </div>
 
       </div>
+
     </div>
+
   </section>
+
+  <!-- Getting Settled -->
 
   <section class="pv-arrival" id="visit-details">
     <div class="pv-wrap pv-arrival-grid">
@@ -510,8 +720,11 @@
         </p>
 
       </div>
+
     </div>
   </section>
+
+  <!-- Children -->
 
   <section class="pv-family">
     <div class="pv-wrap pv-arrival-grid">
@@ -522,22 +735,19 @@
       </h2>
 
       <div class="pv-copy">
+
         <p>
           Children are welcome to attend Sunday School,
           where they can learn about God and grow in
           their faith while you participate in Sunday Worship.
         </p>
-      </div>
 
-      <figure class="pv-family-photo">
-        <img src="assets/piwc-photos/childrens-ministry.webp"
-             alt="A child participating in a church activity"
-             loading="lazy"
-             decoding="async">
-      </figure>
+      </div>
 
     </div>
   </section>
+
+  <!-- FAQ -->
 
   <section class="pv-faq">
     <div class="pv-wrap">
@@ -549,15 +759,20 @@
       <div class="pv-faq-list">
 
         <details>
+
           <summary>What should I wear?</summary>
+
           <p>
             Come as you are. We are simply glad
             you are joining us.
           </p>
+
         </details>
 
         <details>
+
           <summary>Can I watch online first?</summary>
+
           <p>
             Yes! Visit our
             <a href="https://www.youtube.com/@piwcvictorymtl"
@@ -565,10 +780,14 @@
                rel="noopener noreferrer">YouTube channel</a>
             to watch our services.
           </p>
+
         </details>
 
         <details>
-          <summary>Do you have Bible study during the week?</summary>
+
+          <summary>
+            Do you have Bible study during the week?
+          </summary>
 
           <p>
             Yes! Join us every Wednesday from
@@ -582,11 +801,15 @@
               Join Bible Study on Microsoft Teams ↗
             </a>
           </p>
+
         </details>
 
       </div>
+
     </div>
   </section>
+
+  <!-- Closing -->
 
   <section class="pv-final navy-band">
     <div class="pv-wrap">
@@ -610,7 +833,8 @@
           Get Directions ↗
         </a>
 
-        <a class="button button-outline" href="tel:+15142789716">
+        <a class="button button-outline"
+           href="tel:+15142789716">
           Call (514) 278-9716
         </a>
 
@@ -627,12 +851,293 @@
         </a>
 
       </div>
+
     </div>
   </section>
 
 </main>
 
 <div id="siteFooter"></div>
+
+<script>
+
+(async function () {
+
+  const viewport = document.getElementById("worshipGallery");
+  const track = document.getElementById("galleryTrack");
+  const group = track.firstElementChild;
+
+  const motion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  if (motion.matches || !track.animate) return;
+
+  const images = [...group.querySelectorAll("img")];
+
+  await Promise.all(
+    images.map(img =>
+      img.decode
+        ? img.decode().catch(() => {})
+        : new Promise(resolve => {
+
+            if (img.complete) {
+              resolve();
+            } else {
+
+              img.addEventListener("load", resolve, {
+                once: true
+              });
+
+              img.addEventListener("error", resolve, {
+                once: true
+              });
+
+            }
+
+          })
+    )
+  );
+
+  if (
+    images.some(img => !img.naturalWidth) ||
+    motion.matches
+  ) return;
+
+  const copy = group.cloneNode(true);
+
+  copy.setAttribute("aria-hidden", "true");
+
+  copy.querySelectorAll("img").forEach(img => {
+    img.alt = "";
+  });
+
+  track.appendChild(copy);
+
+  viewport.scrollLeft = 0;
+  viewport.classList.add("is-ready");
+
+  const duration = 55000;
+
+  const animation = track.animate(
+
+    [
+      { transform: "translate3d(0,0,0)" },
+      { transform: "translate3d(-50%,0,0)" }
+    ],
+
+    {
+      duration,
+      iterations: Infinity,
+      easing: "linear"
+    }
+
+  );
+
+  animation.pause();
+
+  let visible = !("IntersectionObserver" in window);
+  let hovered = false;
+  let focused = false;
+  let drag = null;
+
+  function update() {
+
+    if (
+      !visible ||
+      hovered ||
+      focused ||
+      drag ||
+      document.hidden ||
+      motion.matches
+    ) {
+
+      animation.pause();
+
+    } else {
+
+      animation.play();
+
+    }
+
+  }
+
+  function seek(time) {
+
+    animation.currentTime =
+      ((time % duration) + duration) % duration;
+
+  }
+
+  if ("IntersectionObserver" in window) {
+
+    new IntersectionObserver(
+
+      ([entry]) => {
+
+        visible = entry.isIntersecting;
+        update();
+
+      },
+
+      { threshold: 0.05 }
+
+    ).observe(viewport);
+
+  }
+
+  /* Hover to pause */
+
+  track.querySelectorAll(".pv-slide-photo").forEach(photo => {
+
+    photo.addEventListener("pointerenter", e => {
+
+      if (e.pointerType === "mouse") {
+        hovered = true;
+        update();
+      }
+
+    });
+
+    photo.addEventListener("pointerleave", e => {
+
+      if (e.pointerType === "mouse") {
+        hovered = false;
+        update();
+      }
+
+    });
+
+  });
+
+  viewport.addEventListener("pointerleave", () => {
+
+    hovered = false;
+    update();
+
+  });
+
+  /* Keyboard accessibility */
+
+  viewport.addEventListener("focus", () => {
+
+    focused = viewport.matches(":focus-visible");
+    update();
+
+  });
+
+  viewport.addEventListener("blur", () => {
+
+    focused = false;
+    update();
+
+  });
+
+  viewport.addEventListener("keydown", e => {
+
+    if (
+      e.key !== "ArrowLeft" &&
+      e.key !== "ArrowRight"
+    ) return;
+
+    e.preventDefault();
+
+    focused = true;
+    update();
+
+    const step =
+      group.children[0].getBoundingClientRect().width +
+      parseFloat(getComputedStyle(group).gap);
+
+    seek(
+      Number(animation.currentTime || 0) +
+      (e.key === "ArrowRight" ? 1 : -1) *
+      step /
+      group.getBoundingClientRect().width *
+      duration
+    );
+
+  });
+
+  /* Manual swiping */
+
+  viewport.addEventListener("pointerdown", e => {
+
+    if (
+      !e.isPrimary ||
+      e.button !== 0 ||
+      motion.matches
+    ) return;
+
+    focused = false;
+
+    drag = {
+      id: e.pointerId,
+      x: e.clientX,
+      time: Number(animation.currentTime || 0)
+    };
+
+    viewport.setPointerCapture(e.pointerId);
+
+    update();
+
+  });
+
+  viewport.addEventListener("pointermove", e => {
+
+    if (!drag || drag.id !== e.pointerId) return;
+
+    seek(
+      drag.time +
+      (drag.x - e.clientX) /
+      group.getBoundingClientRect().width *
+      duration
+    );
+
+  });
+
+  function endDrag(e) {
+
+    if (drag && drag.id === e.pointerId) {
+
+      drag = null;
+      update();
+
+    }
+
+  }
+
+  viewport.addEventListener("pointerup", endDrag);
+  viewport.addEventListener("pointercancel", endDrag);
+  viewport.addEventListener("lostpointercapture", endDrag);
+
+  document.addEventListener("visibilitychange", update);
+
+  motion.addEventListener("change", () => {
+
+    if (motion.matches) {
+
+      animation.pause();
+      copy.hidden = true;
+      viewport.classList.remove("is-ready");
+
+    } else {
+
+      copy.hidden = false;
+      viewport.scrollLeft = 0;
+      viewport.classList.add("is-ready");
+
+      update();
+
+    }
+
+  });
+
+  update();
+
+})();
+
+</script>
 
 </body>
 </html>

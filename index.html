@@ -30,7 +30,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="./site.css">
 <script src="./site.js" defer></script>
 
@@ -286,43 +285,6 @@ body:not(.menu-open) {
   color: var(--gold);
 }
 
-/* Congregation and community photos */
-
-.piwc-about-photo {
-  margin: 24px auto 0;
-  overflow: hidden;
-}
-
-.piwc-about-photo img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 2.2 / 1;
-  object-fit: cover;
-  object-position: center 58%;
-}
-
-.piwc-photo-heading {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,.7fr);
-  align-items: center;
-  gap: 28px;
-}
-
-.piwc-heading-photo {
-  margin: 0;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-}
-
-.piwc-heading-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 46%;
-}
-
 /* Ministry cards */
 
 .home-ministry-links.piwc-photo-cards {
@@ -393,17 +355,6 @@ body:not(.menu-open) {
   outline-offset: 3px;
 }
 
-#media .youtube-placeholder {
-  position: relative;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  background:
-    linear-gradient(rgba(15,24,40,.65),rgba(15,24,40,.65)),
-    url("assets/piwc-photos/communion.webp") center 58% / cover no-repeat;
-  min-height: inherit;
-}
-
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .piwc-photo-cards a:hover img {
     transform: scale(1.045);
@@ -455,6 +406,7 @@ body:not(.menu-open) {
 }
 
 @media (max-width:650px) {
+
   .piwc-intro-logo {
     width: 115px;
     margin-bottom: 25px;
@@ -525,16 +477,6 @@ body:not(.menu-open) {
     margin-top: 20px;
   }
 
-  .piwc-photo-heading {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .piwc-about-photo img {
-    aspect-ratio: auto;
-    height: auto;
-  }
-
   .home-ministry-links.piwc-photo-cards {
     grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 10px;
@@ -555,6 +497,7 @@ body:not(.menu-open) {
 }
 
 @media (prefers-reduced-motion:reduce) {
+
   html.piwc-intro-active .piwc-intro {
     display: none;
   }
@@ -721,40 +664,22 @@ body:not(.menu-open) {
       </div>
 
     </div>
-
-    <figure class="content-wrap piwc-about-photo">
-      <img src="assets/piwc-photos/about-congregation.webp"
-           alt="PIWC Victory Montréal congregation"
-           width="1600"
-           height="1066"
-           loading="lazy"
-           decoding="async">
-    </figure>
   </section>
 
   <section class="section light-band" id="ministries">
     <div class="content-wrap">
 
-      <div class="section-heading piwc-photo-heading">
-
+      <div class="section-heading">
         <h2 class="display">
           FIND YOUR<br>
           <span class="gold">COMMUNITY.</span>
         </h2>
-
-        <figure class="piwc-heading-photo">
-          <img src="assets/piwc-photos/get-connected.webp"
-               alt="Church members sharing fellowship"
-               loading="lazy"
-               decoding="async">
-        </figure>
-
       </div>
 
       <div class="home-ministry-links piwc-photo-cards">
 
         <a href="ministries.html#men">
-          <img src="assets/piwc-photos/mens-ministry.webp"
+          <img src="mens-ministry.webp"
                alt=""
                loading="eager"
                decoding="async">
@@ -763,7 +688,7 @@ body:not(.menu-open) {
         </a>
 
         <a href="ministries.html#women">
-          <img src="assets/piwc-photos/womens-ministry.webp"
+          <img src="womens-ministry.webp"
                alt=""
                loading="eager"
                decoding="async">
@@ -772,7 +697,7 @@ body:not(.menu-open) {
         </a>
 
         <a href="ministries.html#youth">
-          <img src="assets/piwc-photos/youth-pensa.webp"
+          <img src="youth-pensa.webp"
                alt=""
                loading="eager"
                decoding="async">
@@ -781,7 +706,7 @@ body:not(.menu-open) {
         </a>
 
         <a href="ministries.html#children">
-          <img src="assets/piwc-photos/childrens-ministry.webp"
+          <img src="childrens-ministry.webp"
                alt=""
                loading="eager"
                decoding="async">
@@ -790,7 +715,7 @@ body:not(.menu-open) {
         </a>
 
         <a href="ministries.html#evangelism">
-          <img src="assets/piwc-photos/evangelism-outreach.webp"
+          <img src="evangelism-outreach.webp"
                alt=""
                loading="eager"
                decoding="async">
@@ -933,6 +858,7 @@ body:not(.menu-open) {
       <p class="small-label">INTERAC E-TRANSFER</p>
 
       <p class="etransfer-email">
+
         <a href="mailto:montrealpiwc@gmail.com"
            id="givingEmail"
            title="Click to copy email"
@@ -941,28 +867,17 @@ body:not(.menu-open) {
         </a>
 
         <span id="givingCopyStatus" role="status" aria-live="polite"></span>
-      </p>
 
+      </p>
     </div>
   </section>
 
   <section class="section contact" id="contact">
     <div class="container">
 
-      <div class="piwc-photo-heading">
-
-        <h2 class="display">
-          COME AS<br>YOU ARE.
-        </h2>
-
-        <figure class="piwc-heading-photo">
-          <img src="assets/piwc-photos/plan-your-visit.webp"
-               alt="Church members greeting one another"
-               loading="lazy"
-               decoding="async">
-        </figure>
-
-      </div>
+      <h2 class="display">
+        COME AS<br>YOU ARE.
+      </h2>
 
       <div class="contact-grid">
 
@@ -1002,6 +917,7 @@ body:not(.menu-open) {
             </a>
 
             <br><br>
+
             <strong>Friday Prayer Meeting</strong><br>
             7:30 PM – 9:00 PM
           </p>
@@ -1016,10 +932,12 @@ body:not(.menu-open) {
             </a>
 
             <br><br>
+
             Montréal Church Office<br>
             <a href="tel:+15142789716">(514) 278-9716</a>
 
             <br><br>
+
             WhatsApp<br>
             <a href="https://wa.me/15147271147"
                target="_blank"
