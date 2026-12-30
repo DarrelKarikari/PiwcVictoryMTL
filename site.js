@@ -13,9 +13,9 @@ if (headerContainer) {
            href="index.html#home"
            aria-label="PIWC Victory Montréal home">
 
-          <img src="top-logo1.png"
+          <img src="top-logo1.webp"
                class="logo-mark"
-               alt="Church of Pentecost and PIWC Victory Montréal logo"
+               alt="PIWC Victory Montréal"
                width="320"
                height="95"
                fetchpriority="high">
@@ -135,10 +135,10 @@ if (footerContainer) {
              href="index.html#home"
              aria-label="PIWC Victory Montréal home">
 
-            <img src="piwc-logo2.png"
-                 alt="Original PIWC Montréal logo"
+            <img src="piwc-logo2.webp"
+                 alt="PIWC Victory Montréal"
                  width="300"
-                 height="130"
+                 height="240"
                  loading="lazy">
 
           </a>
