@@ -10,6 +10,36 @@
 
 <title>PIWC Victory Montréal</title>
 
+<script>
+(() => {
+
+  try {
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (
+      !reducedMotion &&
+      !sessionStorage.getItem("piwcIntroSeen") &&
+      (!location.hash || location.hash === "#home")
+    ) {
+
+      sessionStorage.setItem("piwcIntroSeen", "true");
+
+      document.documentElement.classList.add(
+        "piwc-intro-active"
+      );
+
+    }
+
+  } catch (error) {
+    // Skip introduction if session storage is unavailable.
+  }
+
+})();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -23,6 +53,152 @@
 
 :root {
   --gold: #C9A85F;
+}
+
+
+/* Opening Animation */
+
+.piwc-intro {
+  display: none;
+}
+
+html.piwc-intro-active .piwc-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  background: #FBFAF7;
+  color: #162844;
+  overflow: hidden;
+  animation: piwcIntroExit .42s cubic-bezier(.77, 0, .18, 1)
+             1.08s forwards;
+}
+
+.piwc-intro-content {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 24px;
+  text-align: center;
+}
+
+.piwc-intro-logo {
+  display: block;
+  width: 140px;
+  height: auto;
+  margin: 0 auto 35px;
+  opacity: 0;
+  animation: piwcLogoReveal .35s ease forwards;
+}
+
+.piwc-intro-title {
+  display: flex;
+  justify-content: center;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(60px, 17vw, 165px);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -.035em;
+}
+
+.piwc-intro-title span {
+  display: block;
+  overflow: hidden;
+}
+
+.piwc-intro-title b {
+  display: block;
+  transform: translateY(110%);
+  animation: piwcLetterReveal .45s cubic-bezier(.16, 1, .3, 1)
+             forwards;
+  animation-delay: calc(120ms + var(--i) * 60ms);
+}
+
+.piwc-intro-title .intro-gold {
+  color: var(--gold);
+}
+
+.piwc-intro-tagline {
+  margin-top: 18px;
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(10px, 1.2vw, 13px);
+  font-weight: 700;
+  letter-spacing: 2px;
+  opacity: 0;
+  animation: piwcLogoReveal .3s ease .65s forwards;
+}
+
+
+/* Segmented Loading Bar */
+
+.piwc-intro-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  overflow: hidden;
+}
+
+.piwc-intro-progress span {
+  background: #162844;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: piwcProgress .45s ease forwards;
+}
+
+.piwc-intro-progress span:nth-child(2) {
+  background: var(--gold);
+  animation-delay: .28s;
+}
+
+.piwc-intro-progress span:nth-child(3) {
+  animation-delay: .56s;
+}
+
+
+/* Opening Animation Keyframes */
+
+@keyframes piwcLogoReveal {
+
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+@keyframes piwcLetterReveal {
+
+  to {
+    transform: translateY(0);
+  }
+
+}
+
+@keyframes piwcProgress {
+
+  to {
+    transform: scaleX(1);
+  }
+
+}
+
+@keyframes piwcIntroExit {
+
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+
 }
 
 
@@ -250,6 +426,21 @@ body:not(.menu-open) {
 
 @media (max-width: 650px) {
 
+  .piwc-intro-logo {
+    width: 115px;
+    margin-bottom: 25px;
+  }
+
+  .piwc-intro-tagline {
+    letter-spacing: 1px;
+    margin-top: 12px;
+  }
+
+  .piwc-intro-progress {
+    height: 5px;
+    gap: 4px;
+  }
+
   #home.hero-scroll::after {
     height: 0;
   }
@@ -325,6 +516,10 @@ body:not(.menu-open) {
 
 @media (prefers-reduced-motion: reduce) {
 
+  html.piwc-intro-active .piwc-intro {
+    display: none;
+  }
+
   #home.hero-scroll::after {
     height: 0;
   }
@@ -355,9 +550,96 @@ body:not(.menu-open) {
 
 <body>
 
+
+<!-- Opening Animation -->
+
+<div class="piwc-intro" id="piwcIntro" aria-hidden="true">
+
+  <div class="piwc-intro-content">
+
+    <img class="piwc-intro-logo"
+         src="top-logo1.webp"
+         width="720"
+         height="240"
+         alt=""
+         fetchpriority="high">
+
+    <div class="piwc-intro-title">
+
+      <span style="--i:0"><b>V</b></span>
+      <span style="--i:1"><b>I</b></span>
+      <span style="--i:2"><b>C</b></span>
+      <span style="--i:3"><b>T</b></span>
+      <span style="--i:4"><b>O</b></span>
+      <span style="--i:5"><b>R</b></span>
+      <span style="--i:6"><b>Y</b></span>
+      <span style="--i:7" class="intro-gold"><b>.</b></span>
+
+    </div>
+
+    <p class="piwc-intro-tagline">
+      FUEL THE FIRE. WALK IN VICTORY.
+    </p>
+
+  </div>
+
+  <div class="piwc-intro-progress" aria-hidden="true">
+
+    <span></span>
+    <span></span>
+    <span></span>
+
+  </div>
+
+</div>
+
+<script>
+(() => {
+
+  const intro = document.getElementById("piwcIntro");
+
+  function removeIntro() {
+
+    document.documentElement.classList.remove(
+      "piwc-intro-active"
+    );
+
+    intro?.remove();
+
+  }
+
+  if (
+    !document.documentElement.classList.contains(
+      "piwc-intro-active"
+    )
+  ) {
+
+    removeIntro();
+
+    return;
+
+  }
+
+  intro.addEventListener("animationend", event => {
+
+    if (event.animationName === "piwcIntroExit") {
+
+      removeIntro();
+
+    }
+
+  });
+
+  setTimeout(removeIntro, 1700);
+
+})();
+</script>
+
+
 <div id="siteHeader"></div>
 
 <main>
+
 
   <!-- Hero -->
 
