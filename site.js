@@ -1,10 +1,8 @@
-
 /* Shared Header */
 
 const headerContainer = document.getElementById("siteHeader");
 
 if (headerContainer) {
-
   headerContainer.innerHTML = `
     <header class="header">
       <div class="container header-inner">
@@ -61,7 +59,6 @@ if (headerContainer) {
 
     </nav>
   `;
-
 }
 
 
@@ -70,7 +67,6 @@ if (headerContainer) {
 const footerContainer = document.getElementById("siteFooter");
 
 if (footerContainer) {
-
   footerContainer.innerHTML = `
     <footer>
 
@@ -132,8 +128,8 @@ if (footerContainer) {
         <div class="footer-bottom">
 
           <a class="footer-logo"
-             href="index.html#home"
-             aria-label="PIWC Victory Montréal home">
+             href="#"
+             aria-label="Back to top">
 
             <img src="piwc-logo2.webp"
                  alt="PIWC Victory Montréal"
@@ -153,8 +149,154 @@ if (footerContainer) {
 
     </footer>
   `;
-
 }
+
+
+/* Back to Top */
+
+(() => {
+
+  const link = footerContainer?.querySelector(".footer-logo");
+
+  if (!link) return;
+
+  const root = document.documentElement;
+
+  let frame = 0;
+  let restore = null;
+
+  function stopScrolling() {
+
+    if (frame) cancelAnimationFrame(frame);
+
+    frame = 0;
+
+    if (restore) {
+      restore();
+      restore = null;
+    }
+
+  }
+
+  link.addEventListener("click", event => {
+
+    event.preventDefault();
+
+    stopScrolling();
+
+    const start = Math.max(0, window.scrollY);
+
+    const previous =
+      root.style.getPropertyValue("scroll-behavior");
+
+    const priority =
+      root.style.getPropertyPriority("scroll-behavior");
+
+    root.style.setProperty(
+      "scroll-behavior",
+      "auto",
+      "important"
+    );
+
+    restore = () => {
+
+      if (previous) {
+
+        root.style.setProperty(
+          "scroll-behavior",
+          previous,
+          priority
+        );
+
+      } else {
+
+        root.style.removeProperty("scroll-behavior");
+
+      }
+
+    };
+
+    function finish() {
+
+      window.scrollTo(0, 0);
+
+      document.querySelector(".header")?.classList.remove(
+        "header-hidden",
+        "header-scrolled"
+      );
+
+      stopScrolling();
+
+      if (event.detail === 0) {
+
+        document.querySelector(".header .logo")
+          ?.focus({ preventScroll: true });
+
+      }
+
+    }
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      start === 0
+    ) {
+
+      finish();
+      return;
+
+    }
+
+    const duration = 950;
+    const started = performance.now();
+
+    function step(now) {
+
+      const progress = Math.max(
+        0,
+        Math.min((now - started) / duration, 1)
+      );
+
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      if (progress < 1) {
+
+        window.scrollTo(
+          0,
+          Math.round(start * (1 - eased))
+        );
+
+        frame = requestAnimationFrame(step);
+
+      } else {
+
+        finish();
+
+      }
+
+    }
+
+    frame = requestAnimationFrame(step);
+
+  });
+
+  window.addEventListener(
+    "wheel",
+    stopScrolling,
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "touchstart",
+    stopScrolling,
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "keydown",
+    stopScrolling
+  );
+
+})();
 
 
 /* Navigation */
@@ -167,8 +309,8 @@ if (menuButton && menuOverlay && menuWord) {
 
   function setMenu(open) {
 
-    menuOverlay.classList.toggle("open",open);
-    document.body.classList.toggle("menu-open",open);
+    menuOverlay.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
 
     menuWord.textContent = open ? "CLOSE" : "MENU";
 
@@ -185,12 +327,12 @@ if (menuButton && menuOverlay && menuWord) {
     if (open) {
       menuOverlay.removeAttribute("inert");
     } else {
-      menuOverlay.setAttribute("inert","");
+      menuOverlay.setAttribute("inert", "");
     }
 
   }
 
-  menuButton.addEventListener("click",() => {
+  menuButton.addEventListener("click", () => {
 
     setMenu(!menuOverlay.classList.contains("open"));
 
@@ -198,11 +340,11 @@ if (menuButton && menuOverlay && menuWord) {
 
   menuOverlay.querySelectorAll("a").forEach(link => {
 
-    link.addEventListener("click",() => setMenu(false));
+    link.addEventListener("click", () => setMenu(false));
 
   });
 
-  document.addEventListener("keydown",event => {
+  document.addEventListener("keydown", event => {
 
     if (event.key === "Escape") setMenu(false);
 
@@ -219,9 +361,9 @@ if (header) {
 
   let lastScroll = window.scrollY;
 
-  window.addEventListener("scroll",() => {
+  window.addEventListener("scroll", () => {
 
-    const currentScroll = Math.max(0,window.scrollY);
+    const currentScroll = Math.max(0, window.scrollY);
 
     header.classList.toggle(
       "header-scrolled",
@@ -234,12 +376,14 @@ if (header) {
     ) {
 
       header.classList.remove("header-hidden");
+
       lastScroll = currentScroll;
+
       return;
 
     }
 
-    if (Math.abs(currentScroll-lastScroll)<10) return;
+    if (Math.abs(currentScroll - lastScroll) < 10) return;
 
     header.classList.toggle(
       "header-hidden",
@@ -248,7 +392,7 @@ if (header) {
 
     lastScroll = currentScroll;
 
-  },{passive:true});
+  }, { passive: true });
 
 }
 
@@ -256,9 +400,9 @@ if (header) {
 /* Active Navigation */
 
 const normalize = path =>
-  path.replace(/\.html$/,"")
-      .replace(/\/index$/,"/")
-      .replace(/\/$/,"") || "/";
+  path.replace(/\.html$/, "")
+      .replace(/\/index$/, "/")
+      .replace(/\/$/, "") || "/";
 
 function updateActiveMenu() {
 
@@ -276,7 +420,7 @@ function updateActiveMenu() {
 
     if (samePage && sameSection) {
 
-      link.setAttribute("aria-current","page");
+      link.setAttribute("aria-current", "page");
 
     } else {
 
@@ -290,7 +434,7 @@ function updateActiveMenu() {
 
 updateActiveMenu();
 
-window.addEventListener("hashchange",updateActiveMenu);
+window.addEventListener("hashchange", updateActiveMenu);
 
 
 /* YouTube */
@@ -338,8 +482,8 @@ if (youtubeState && youtubeVideo && youtubeCaption) {
 
     try {
 
-      const response = await fetch("/api/youtube",{
-        cache:"no-store"
+      const response = await fetch("/api/youtube", {
+        cache: "no-store"
       });
 
       if (!response.ok) {
@@ -352,7 +496,9 @@ if (youtubeState && youtubeVideo && youtubeCaption) {
         !data.videoId ||
         !/^[a-zA-Z0-9_-]{11}$/.test(data.videoId)
       ) {
+
         throw new Error("Invalid YouTube video");
+
       }
 
       youtubeState.textContent =
@@ -371,13 +517,13 @@ if (youtubeState && youtubeVideo && youtubeCaption) {
         const iframe = document.createElement("iframe");
 
         iframe.src =
-          "https://www.youtube-nocookie.com/embed/"+data.videoId;
+          "https://www.youtube-nocookie.com/embed/" + data.videoId;
 
         iframe.title =
           data.title || "PIWC Victory Montréal service";
 
         iframe.allow =
-          "accelerometer; autoplay; clipboard-write; "+
+          "accelerometer; autoplay; clipboard-write; " +
           "encrypted-media; gyroscope; picture-in-picture; web-share";
 
         iframe.allowFullscreen = true;
@@ -399,7 +545,7 @@ if (youtubeState && youtubeVideo && youtubeCaption) {
 
   updateYouTube();
 
-  setInterval(updateYouTube,5*60*1000);
+  setInterval(updateYouTube, 5 * 60 * 1000);
 
 }
 
@@ -411,7 +557,7 @@ const givingCopyStatus = document.getElementById("givingCopyStatus");
 
 if (givingEmail && givingCopyStatus) {
 
-  givingEmail.addEventListener("click",async event => {
+  givingEmail.addEventListener("click", async event => {
 
     event.preventDefault();
 
@@ -427,7 +573,7 @@ if (givingEmail && givingCopyStatus) {
 
         givingCopyStatus.textContent = "";
 
-      },2200);
+      }, 2200);
 
     } catch (error) {
 
@@ -464,7 +610,7 @@ if (!reduceMotion) {
 
     if (!img) return;
 
-    portrait.addEventListener("pointerup",event => {
+    portrait.addEventListener("pointerup", event => {
 
       if (
         event.pointerType !== "touch" &&
@@ -479,7 +625,7 @@ if (!reduceMotion) {
 
     });
 
-    img.addEventListener("animationend",event => {
+    img.addEventListener("animationend", event => {
 
       if (event.animationName === "portraitTapBounce") {
 
@@ -493,7 +639,8 @@ if (!reduceMotion) {
 
 }
 
-/* PIWC CURTAIN MENU V2 */
+
+/* PIWC Curtain Menu */
 
 (() => {
 
@@ -507,7 +654,6 @@ if (!reduceMotion) {
 
     if (menu.classList.contains("curtain-menu")) return true;
 
-
     const hover = matchMedia(
       "(min-width: 1050px) and (hover: hover) and (pointer: fine)"
     );
@@ -517,7 +663,7 @@ if (!reduceMotion) {
     );
 
 
-    /* Navigation links */
+    /* Navigation Links */
 
     const pages = [
 
@@ -526,9 +672,7 @@ if (!reduceMotion) {
       ["ABOUT US", "about.html", [
 
         ["Our Beliefs & Tenets", "about.html#beliefs"],
-
         ["Leadership", "leadership.html"],
-
         ["2027 Theme", "theme.html"]
 
       ]],
@@ -536,13 +680,9 @@ if (!reduceMotion) {
       ["MINISTRIES", "ministries.html", [
 
         ["Men’s Ministry", "ministries.html#men"],
-
         ["Women’s Ministry", "ministries.html#women"],
-
         ["Youth & PENSA", "ministries.html#youth"],
-
         ["Children’s Ministry", "ministries.html#children"],
-
         ["Evangelism & Outreach", "ministries.html#evangelism"]
 
       ]],
@@ -550,7 +690,6 @@ if (!reduceMotion) {
       ["PLAN MY VISIT", "plan-my-visit.html", [
 
         ["What to Expect", "plan-my-visit.html#what-to-expect"],
-
         ["Parking & Accessibility", "plan-my-visit.html#visit-details"]
 
       ]],
@@ -566,9 +705,7 @@ if (!reduceMotion) {
       ["CONTACT", "index.html#contact", [
 
         ["Email the Church", "mailto:victoryassembly@pentecost.ca"],
-
         ["Church Office", "tel:+15142789716"],
-
         ["WhatsApp", "https://wa.me/15147271147"]
 
       ]]
@@ -576,7 +713,7 @@ if (!reduceMotion) {
     ];
 
 
-    /* Preserve existing navigation links */
+    /* Preserve Existing Navigation Links */
 
     const oldLinks = new Map(
 
@@ -585,7 +722,6 @@ if (!reduceMotion) {
       )
 
     );
-
 
     function makeLink(label, href) {
 
@@ -606,13 +742,12 @@ if (!reduceMotion) {
 
     }
 
-
     list.replaceChildren();
 
     menu.classList.add("curtain-menu");
 
 
-    /* Build the navigation */
+    /* Build Navigation */
 
     const entries = pages.map(([title, href, subpages], i) => {
 
@@ -630,35 +765,30 @@ if (!reduceMotion) {
         (235 + (pages.length - 1 - i) * 38) + "ms"
       );
 
-
       const mask = document.createElement("div");
 
       mask.className = "curtain-mask";
-
 
       const head = document.createElement("div");
 
       head.className = "curtain-head";
 
-
       const primary = makeLink(title, href);
 
       primary.classList.add("curtain-primary");
-
 
       head.append(primary);
       mask.append(head);
       entry.append(mask);
 
 
-      /* Secondary links */
+      /* Secondary Links */
 
       if (subpages.length) {
 
         const toggle = document.createElement("button");
 
         toggle.type = "button";
-
         toggle.className = "curtain-toggle";
 
         toggle.setAttribute(
@@ -678,15 +808,11 @@ if (!reduceMotion) {
 
         head.append(toggle);
 
-
         const subnav = document.createElement("div");
 
         subnav.className = "curtain-subnav";
-
         subnav.id = "curtain-subnav-" + i;
-
         subnav.inert = true;
-
 
         subpages.forEach(([label, url]) => {
 
@@ -696,15 +822,12 @@ if (!reduceMotion) {
 
         entry.append(subnav);
 
-
         toggle.addEventListener("click", () => {
 
           expand(
-
             entry.classList.contains("is-expanded")
               ? null
               : entry
-
           );
 
         });
@@ -712,7 +835,7 @@ if (!reduceMotion) {
       }
 
 
-      /* Desktop hover */
+      /* Desktop Hover */
 
       entry.addEventListener("pointerenter", e => {
 
@@ -724,15 +847,12 @@ if (!reduceMotion) {
 
       });
 
-
       entry.addEventListener("pointerleave", e => {
 
         if (
-
           hover.matches &&
           e.pointerType === "mouse" &&
           !entry.contains(document.activeElement)
-
         ) {
 
           if (entry.classList.contains("is-expanded")) {
@@ -745,16 +865,13 @@ if (!reduceMotion) {
 
       });
 
-
       entry.addEventListener("focusout", e => {
 
         if (
-
           hover.matches &&
           !entry.contains(e.relatedTarget) &&
           !entry.matches(":hover") &&
           entry.classList.contains("is-expanded")
-
         ) {
 
           expand(null);
@@ -763,7 +880,6 @@ if (!reduceMotion) {
 
       });
 
-
       list.append(entry);
 
       return entry;
@@ -771,7 +887,7 @@ if (!reduceMotion) {
     });
 
 
-    /* Expand one submenu at a time */
+    /* Expand One Submenu */
 
     function expand(target) {
 
@@ -800,11 +916,10 @@ if (!reduceMotion) {
 
     }
 
-
     hover.addEventListener("change", () => expand(null));
 
 
-    /* Social media icons */
+    /* Social Media Icons */
 
     const socials = document.createElement("div");
 
@@ -836,7 +951,6 @@ if (!reduceMotion) {
 
       </a>
 
-
       <a href="https://www.youtube.com/@piwcvictorymtl/"
          target="_blank"
          rel="noopener noreferrer"
@@ -853,7 +967,6 @@ if (!reduceMotion) {
         </svg>
 
       </a>
-
 
       <a href="https://www.facebook.com/101355061618367/"
          target="_blank"
@@ -872,12 +985,8 @@ if (!reduceMotion) {
 
     `;
 
-
-    /* Social icons follow the final navigation title */
-
     const socialStart =
       160 + (pages.length - 1) * 100 + 380 + 40;
-
 
     socials.querySelectorAll("a").forEach((a, i, links) => {
 
@@ -893,13 +1002,12 @@ if (!reduceMotion) {
 
     });
 
-
     menu.querySelector(".menu-socials")?.remove();
 
     menu.append(socials);
 
 
-    /* Consistent active-page highlighting */
+    /* Active Page Highlighting */
 
     function route(value) {
 
@@ -908,11 +1016,8 @@ if (!reduceMotion) {
       if (url.origin !== location.origin) return null;
 
       const path = url.pathname
-
         .replace(/\/index(?:\.html)?$/i, "/")
-
         .replace(/\.html$/i, "")
-
         .replace(/\/+$/, "") || "/";
 
       return {
@@ -925,7 +1030,6 @@ if (!reduceMotion) {
 
     }
 
-
     function updateCurrent() {
 
       const current = route(location.href);
@@ -933,11 +1037,8 @@ if (!reduceMotion) {
       const links = [...list.querySelectorAll("a")];
 
       const local = links
-
         .map(a => ({ a, r: route(a.href) }))
-
         .filter(x => x.r);
-
 
       const match = local.find(x =>
 
@@ -951,7 +1052,6 @@ if (!reduceMotion) {
 
       );
 
-
       links.forEach(a => a.removeAttribute("aria-current"));
 
       entries.forEach(entry => {
@@ -959,7 +1059,6 @@ if (!reduceMotion) {
         entry.classList.remove("has-current");
 
       });
-
 
       if (match) {
 
@@ -972,21 +1071,18 @@ if (!reduceMotion) {
 
     }
 
-
     updateCurrent();
 
     window.addEventListener("hashchange", updateCurrent);
 
 
-    /* Close when a navigation link is selected */
+    /* Close Menu on Navigation */
 
     menu.addEventListener("click", e => {
 
       if (
-
         e.target.closest("a[href]") &&
         menu.classList.contains("open")
-
       ) {
 
         button.click();
@@ -996,12 +1092,11 @@ if (!reduceMotion) {
     });
 
 
-    /* Replay and reverse animations */
+    /* Replay and Reverse Animations */
 
     let wasOpen = menu.classList.contains("open");
 
     let closeTimer;
-
 
     function syncMenu(first = false) {
 
@@ -1015,7 +1110,6 @@ if (!reduceMotion) {
 
       expand(null);
 
-
       if (open) {
 
         menu.classList.remove("is-closing");
@@ -1024,7 +1118,6 @@ if (!reduceMotion) {
 
         menu.scrollTop = 0;
         list.scrollTop = 0;
-
 
         if (!reduced.matches) {
 
@@ -1040,13 +1133,11 @@ if (!reduceMotion) {
 
         menu.classList.add("is-closing");
 
-
         closeTimer = setTimeout(() => {
 
           menu.classList.remove("is-closing");
 
         }, 1110);
-
 
       } else {
 
@@ -1056,7 +1147,6 @@ if (!reduceMotion) {
 
     }
 
-
     new MutationObserver(() => syncMenu()).observe(menu, {
 
       attributes: true,
@@ -1065,21 +1155,17 @@ if (!reduceMotion) {
 
     });
 
-
     syncMenu(true);
 
 
-    /* Keyboard accessibility */
+    /* Keyboard Accessibility */
 
     document.addEventListener("keydown", e => {
 
       if (
-
         e.key !== "Tab" ||
         !menu.classList.contains("open")
-
       ) return;
-
 
       const items = [
 
@@ -1097,50 +1183,37 @@ if (!reduceMotion) {
 
       );
 
-
       if (!items.length) return;
 
-
       const i = items.indexOf(document.activeElement);
-
 
       const next = i < 0
 
         ? (e.shiftKey ? items.length - 1 : 0)
 
         : (
-
             i +
             (e.shiftKey ? -1 : 1) +
             items.length
-
           ) % items.length;
 
-
       e.preventDefault();
-
       e.stopImmediatePropagation();
 
       items[next].focus();
 
     }, true);
 
-
     return true;
 
   }
 
-
   if (!installCurtain()) {
 
     document.addEventListener(
-
       "DOMContentLoaded",
-
       installCurtain,
-
       { once: true }
-
     );
 
   }
