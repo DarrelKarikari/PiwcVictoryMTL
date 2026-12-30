@@ -25,7 +25,8 @@
   --gold: #C9A85F;
 }
 
-/* Hero Split Animation */
+
+/* Hero */
 
 body:not(.menu-open) {
   overflow-x: clip;
@@ -33,11 +34,14 @@ body:not(.menu-open) {
 
 .hero-scroll {
   position: relative;
-  padding-bottom: 35svh;
   --hero-p: 0;
 }
 
-.hero-scroll .hero-sticky {
+#home.hero-scroll {
+  padding-bottom: 0;
+}
+
+#home .hero-sticky {
   position: sticky;
   top: 0;
   overflow-x: clip;
@@ -47,6 +51,17 @@ body:not(.menu-open) {
   display: block;
   white-space: nowrap;
 }
+
+#home .hero-title > span {
+  color: var(--navy);
+}
+
+#home .hero-title > span.gold {
+  color: var(--gold);
+}
+
+
+/* Desktop Hero Split */
 
 .hero-scroll .hero-title > span:nth-child(1) {
   transform: translateX(calc(var(--hero-p) * -14vw));
@@ -61,8 +76,87 @@ body:not(.menu-open) {
 }
 
 .hero-scroll .hero-title > span:nth-child(4) {
-  color: var(--gold);
   transform: translateX(calc(var(--hero-p) * 13vw));
+}
+
+#home.hero-scroll::after {
+  content: "";
+  display: block;
+  height: 22svh;
+}
+
+
+/* Hero Service Times */
+
+#home .hero-services {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 28px auto 0;
+  padding: 10px 22px;
+  background: var(--gold);
+  color: var(--navy);
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(13px, 1.5vw, 20px);
+  font-weight: 800;
+  text-align: center;
+}
+
+#home .hero-services span {
+  white-space: nowrap;
+}
+
+#home .service-separator {
+  opacity: .65;
+}
+
+
+/* Hero Address */
+
+#home .hero-address {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 18px auto 0;
+  color: var(--navy);
+  font-size: clamp(14px, 1.5vw, 20px);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+#home .hero-address:hover {
+  color: var(--gold);
+}
+
+#home .hero-address:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 5px;
+}
+
+
+/* Hero Buttons */
+
+#home .hero-bottom {
+  margin-top: 24px;
+}
+
+#home .bracket-link {
+  color: var(--navy);
+}
+
+#home .bracket-link::before,
+#home .bracket-link::after {
+  color: var(--gold);
+}
+
+#home .bracket-link:hover {
+  color: var(--gold);
 }
 
 
@@ -129,8 +223,8 @@ body:not(.menu-open) {
 
 @media (max-width: 850px) {
 
-  .hero-scroll {
-    padding-bottom: 22svh;
+  #home.hero-scroll::after {
+    height: 16svh;
   }
 
   .hero-scroll .hero-title > span:nth-child(1) {
@@ -152,9 +246,59 @@ body:not(.menu-open) {
 }
 
 
-/* Mobile Ministries */
+/* Mobile */
 
 @media (max-width: 650px) {
+
+  #home.hero-scroll::after {
+    height: 0;
+  }
+
+  #home .hero-sticky {
+    position: relative;
+    top: auto;
+  }
+
+  #home.hero-scroll .hero-title {
+    font-size: clamp(50px, 16vw, 104px);
+  }
+
+  #home.hero-scroll .hero-title > span:nth-child(1) {
+    transform: translateX(calc(var(--hero-p) * -13vw));
+  }
+
+  #home.hero-scroll .hero-title > span:nth-child(2) {
+    transform: translateX(calc(var(--hero-p) * 11vw));
+  }
+
+  #home.hero-scroll .hero-title > span:nth-child(3) {
+    transform: translateX(calc(var(--hero-p) * -9vw));
+  }
+
+  #home.hero-scroll .hero-title > span:nth-child(4) {
+    transform: translateX(calc(var(--hero-p) * 13vw));
+  }
+
+  #home .hero-services {
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 20px;
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+
+  #home .service-separator {
+    display: none;
+  }
+
+  #home .hero-address {
+    margin-top: 14px;
+    font-size: 13px;
+  }
+
+  #home .hero-bottom {
+    margin-top: 20px;
+  }
 
   .home-ministry-links {
     grid-template-columns: 1fr;
@@ -181,12 +325,13 @@ body:not(.menu-open) {
 
 @media (prefers-reduced-motion: reduce) {
 
-  .hero-scroll {
-    padding-bottom: 0;
+  #home.hero-scroll::after {
+    height: 0;
   }
 
-  .hero-scroll .hero-sticky {
+  #home .hero-sticky {
     position: relative;
+    top: auto;
   }
 
   .hero-scroll .hero-title > span {
@@ -200,71 +345,6 @@ body:not(.menu-open) {
 
   .home-ministry-links a:hover .ministry-arrow {
     transform: none;
-  }
-
-}
-
-
-/* Hero Spacing */
-
-#home.hero-scroll {
-  padding-bottom: 0;
-}
-
-#home.hero-scroll::after {
-  content: "";
-  display: block;
-  height: 22svh;
-}
-
-@media (max-width: 850px) {
-
-  #home.hero-scroll::after {
-    height: 16svh;
-  }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  #home.hero-scroll::after {
-    height: 0;
-  }
-
-}
-
-
-/* Phone Hero Animation */
-
-@media (max-width: 650px) {
-
-  #home.hero-scroll::after {
-    height: 0;
-  }
-
-  #home.hero-scroll .hero-sticky {
-    position: relative;
-    top: auto;
-  }
-
-  #home.hero-scroll .hero-title {
-    font-size: clamp(50px, 16vw, 104px);
-  }
-
-  #home.hero-scroll .hero-title > span:nth-child(1) {
-    transform: translateX(calc(var(--hero-p) * -13vw));
-  }
-
-  #home.hero-scroll .hero-title > span:nth-child(2) {
-    transform: translateX(calc(var(--hero-p) * 11vw));
-  }
-
-  #home.hero-scroll .hero-title > span:nth-child(3) {
-    transform: translateX(calc(var(--hero-p) * -9vw));
-  }
-
-  #home.hero-scroll .hero-title > span:nth-child(4) {
-    transform: translateX(calc(var(--hero-p) * 13vw));
   }
 
 }
@@ -294,24 +374,63 @@ body:not(.menu-open) {
         <h1 class="hero-title">
 
           <span>FUEL THE</span>
+
           <span>FIRE.</span>
+
           <span>WALK IN</span>
+
           <span class="gold">VICTORY.</span>
 
         </h1>
 
+
+        <!-- Service Times -->
+
+        <div class="hero-services">
+
+          <span>SUNDAYS 11 AM – 1 PM</span>
+
+          <span class="service-separator" aria-hidden="true">
+            /
+          </span>
+
+          <span>FRIDAYS 7:30 – 9 PM</span>
+
+        </div>
+
+
+        <!-- Address -->
+
+        <a class="hero-address"
+           href="https://www.google.com/maps/search/?api=1&amp;query=8586+10e+Avenue+Montreal+QC+H1Z+3B6"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          8586 10e Avenue, Montréal, QC
+
+        </a>
+
+
+        <!-- Hero Buttons -->
+
         <div class="hero-bottom">
 
           <a class="bracket-link" href="plan-my-visit.html">
-            PLAN YOUR VISIT
+
+            PLAN MY VISIT
+
           </a>
 
           <a class="bracket-link" href="ministries.html">
+
             GET CONNECTED
+
           </a>
 
           <a class="bracket-link" href="#media">
+
             WATCH SERMONS
+
           </a>
 
         </div>
@@ -329,11 +448,18 @@ body:not(.menu-open) {
 
     <div class="content-wrap">
 
-      <p class="small-label">2027 THEME</p>
+      <p class="small-label">
+        2027 THEME
+      </p>
 
       <h2>
+
         WORSHIP GOD IN<br>
-        <span class="gold">SPIRIT AND IN TRUTH.</span>
+
+        <span class="gold">
+          SPIRIT AND IN TRUTH.
+        </span>
+
       </h2>
 
       <p>
@@ -341,7 +467,9 @@ body:not(.menu-open) {
       </p>
 
       <a class="button" href="theme.html">
+
         EXPLORE THE THEME →
+
       </a>
 
     </div>
@@ -358,7 +486,9 @@ body:not(.menu-open) {
       <h2 class="display">
 
         ONE FAITH.<br>
+
         ONE FAMILY.<br>
+
         <span class="gold">ONE VICTORY.</span>
 
       </h2>
@@ -366,13 +496,17 @@ body:not(.menu-open) {
       <div>
 
         <p class="copy">
+
           Welcome to PIWC Victory Montréal.
           A community united by faith, growing together
           in Christ, and walking in victory.
+
         </p>
 
         <a class="button button-outline" href="about.html">
+
           ABOUT US →
+
         </a>
 
       </div>
@@ -393,6 +527,7 @@ body:not(.menu-open) {
         <h2 class="display">
 
           FIND YOUR<br>
+
           <span class="gold">COMMUNITY.</span>
 
         </h2>
@@ -457,7 +592,9 @@ body:not(.menu-open) {
       <div class="section-action">
 
         <a class="button button-outline" href="ministries.html">
+
           EXPLORE OUR MINISTRIES →
+
         </a>
 
       </div>
@@ -478,6 +615,7 @@ body:not(.menu-open) {
         <h2 class="display">
 
           CALLED<br>
+
           <span class="gold">TO SERVE.</span>
 
         </h2>
@@ -548,7 +686,9 @@ body:not(.menu-open) {
       <div class="section-action">
 
         <a class="button button-outline" href="leadership.html">
+
           MEET OUR LEADERS →
+
         </a>
 
       </div>
@@ -569,6 +709,7 @@ body:not(.menu-open) {
         <h2 class="display">
 
           WATCH<br>
+
           <span class="gold">SERMONS.</span>
 
         </h2>
@@ -603,7 +744,9 @@ body:not(.menu-open) {
              aria-label="PIWC Victory Montréal YouTube player">
 
           <div class="youtube-placeholder">
+
             Loading Church videos…
+
           </div>
 
         </div>
@@ -635,8 +778,10 @@ body:not(.menu-open) {
       </h2>
 
       <p class="copy">
+
         Thank you for supporting the mission
         and ministry of PIWC Victory Montréal.
+
       </p>
 
       <img class="interac-logo"
@@ -644,7 +789,11 @@ body:not(.menu-open) {
            alt="Interac e-Transfer"
            loading="lazy">
 
-      <p class="small-label">INTERAC E-TRANSFER</p>
+      <p class="small-label">
+
+        INTERAC E-TRANSFER
+
+      </p>
 
       <p class="etransfer-email">
 
@@ -687,9 +836,11 @@ body:not(.menu-open) {
           <h3>VISIT US.</h3>
 
           <p>
+
             8586 10e Avenue<br>
             Montréal, QC H1Z 3B6<br>
             Canada
+
           </p>
 
           <a class="contact-link"
@@ -710,11 +861,13 @@ body:not(.menu-open) {
           <p>
 
             <strong>Sunday Worship</strong><br>
+
             11:00 AM – 1:00 PM
 
             <br><br>
 
             <strong>Wednesday Bible Study</strong><br>
+
             7:00 PM – 8:00 PM<br>
 
             <a class="contact-link"
@@ -729,6 +882,7 @@ body:not(.menu-open) {
             <br><br>
 
             <strong>Friday Prayer Meeting</strong><br>
+
             7:30 PM – 9:00 PM
 
           </p>
@@ -877,4 +1031,5 @@ body:not(.menu-open) {
 </script>
 
 </body>
+
 </html>
