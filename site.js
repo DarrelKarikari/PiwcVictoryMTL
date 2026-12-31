@@ -705,7 +705,6 @@ if (!reduceMotion) {
       ["CONTACT", "index.html#contact", [
 
         ["Email the Church", "mailto:victoryassembly@pentecost.ca"],
-        ["Church Office", "tel:+15142789716"],
         ["WhatsApp", "https://wa.me/15147271147"]
 
       ]]
