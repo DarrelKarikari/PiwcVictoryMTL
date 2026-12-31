@@ -521,6 +521,14 @@ body:not(.menu-open) {
     transform: none;
   }
 }
+
+/* Hide external-link arrows on phones and tablets */
+
+@media (any-pointer: coarse) and (max-width: 1440px) {
+  .desktop-arrow {
+    display: none !important;
+  }
+}
 </style>
 </head>
 
@@ -815,7 +823,7 @@ body:not(.menu-open) {
            href="https://www.youtube.com/@piwcvictorymtl"
            target="_blank"
            rel="noopener noreferrer">
-          VISIT OUR YOUTUBE CHANNEL ↗
+          VISIT OUR YOUTUBE CHANNEL <span class="desktop-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
 
@@ -913,7 +921,7 @@ body:not(.menu-open) {
                href="https://teams.microsoft.com/meet/2180811406408?p=DVtjaVa5V27wHsFigA"
                target="_blank"
                rel="noopener noreferrer">
-              JOIN ON TEAMS ↗
+              JOIN ON TEAMS <span class="desktop-arrow" aria-hidden="true">↗</span>
             </a>
 
             <br><br>
@@ -931,7 +939,6 @@ body:not(.menu-open) {
             <a href="mailto:victoryassembly@pentecost.ca">
               victoryassembly@pentecost.ca
             </a>
-
 
             <br><br>
 
